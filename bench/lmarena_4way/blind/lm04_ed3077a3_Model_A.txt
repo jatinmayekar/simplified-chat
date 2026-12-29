@@ -1,0 +1,110 @@
+Transitioning from a 15-year M&A legal career to launching an AI startup gives you a massive unfair advantage—provided you avoid the classic pitfalls lawyers face when becoming founders. 
+
+Your superpower is **deep domain expertise, high-stakes deal intuition, and an executive network**. Your biggest hurdle will be **unlearning legal perfectionism** and **avoiding the "law firm sales trap."**
+
+Here is a step-by-step roadmap to make this pivot successfully.
+
+---
+
+### Phase 1: Strategy & Problem Discovery (Months 1–2)
+*Do not resign yet. Do not write a line of code yet.*
+
+**1. Pick Your Target Buyer Carefully (Crucial M&A Insight)**
+*   **The Trap:** Building for BigLaw M&A partners. Law firms operate on the billable hour; tools that make associates 10x faster can threaten their revenue model unless positioned carefully.
+*   **The Opportunity:** Target buyers with aligned incentives—**Corporate Development teams (in-house M&A), Private Equity/VC deal teams, Investment Banks, or R&W (Reps & Warranties) Insurance underwriters**. They want speed, lower outside counsel spend, and higher accuracy. (Alternatively, target boutique/mid-market law firms doing fixed-fee deals).
+
+**2. Identify an Acute, Narrow "Hair-on-Fire" Pain Point**
+Avoid building a generic "AI for M&A" platform. Focus on one high-friction workflow where LLMs excel (unstructured text extraction, cross-referencing, synthesis):
+*   *Example A:* Automated "Red Flag" Due Diligence across 5,000+ Virtual Data Room (VDR) docs—specifically extracting Change-of-Control, Assignment, and MFN clauses with exact page/line citations.
+*   *Example B:* Post-Merger Integration (PMI) playbook generation—mapping target company obligations, vendor renewals, and HR policies extracted from the deal room into an operational roadmap.
+*   *Example C:* Automated Disclosure Schedule generation by cross-referencing the draft SPA/APA against VDR folders.
+
+**3. Run 40+ "Mom Test" Discovery Interviews**
+Tap your 15-year network (PE associates, General Counsels, Corp Dev VPs). Do *not* pitch an idea. Ask:
+*   *"Walk me through the most annoying, manual part of your last transaction."*
+*   *"Where do junior associates or analysts drop the ball?"*
+*   *"How much did you pay outside counsel or consultants for that specific task?"*
+*   You are looking for a problem people are already spending money or burning weekend hours trying to solve.
+
+---
+
+### Phase 2: Ethics, Runway & Finding a Technical Co-Founder (Months 2–4)
+
+**4. Clean Ethical & Legal Separation**
+*   Check your partnership agreement or employment contract for IP assignment clauses, non-competes, and moonlighting restrictions.
+*   **Golden Rule:** Never use your firm’s laptop, email, proprietary precedents, or client data to train, test, or build your prototype. Build using publicly available SEC/EDGAR filings (e.g., Exhibit 10 material contracts and publicly filed merger agreements).
+
+**5. Financial & Mindset De-risking**
+*   Set aside 18–24 months of personal living runway. Coming from a senior M&A income, the psychological shock of zero salary is real.
+*   **Mindset Shift:** As an M&A lawyer, your job is to eliminate 100% of risk and find edge cases. As a startup founder, your job is to ship an 80% solution fast, tolerate ambiguity, and let users tell you which edge cases actually matter.
+
+**6. Recruit a Technical Co-Founder (CTO)**
+Do **not** outsource your core AI product to a dev shop—investors won't fund it, and you can’t iterate fast enough.
+*   **Who to look for:** A senior software engineer or ML engineer who has built production enterprise apps—ideally someone familiar with RAG (Retrieval-Augmented Generation), document parsing (OCR/PDF tables), and enterprise security.
+*   **Where to find them:** Y Combinator Co-Founder Matching, South Park Commons, local AI hackathons, or via engineering leaders at your past corporate clients.
+*   **Your Pitch to a CTO:** *"I have 15 years of M&A domain mastery, access to 50 buyers who will pilot this tomorrow, and I will handle all GTM, fundraising, and legal. I need you to architect the tech."* (Standard early equity split: 50/50 or 55/45).
+
+---
+
+### Phase 3: Architecting the AI MVP (Months 4–6)
+*At this point, you likely give notice at your firm and go full-time.*
+
+**7. Solve the "Trust & Hallucination" Problem First**
+In M&A, one hallucinated liability cap kills the product’s credibility forever. Your MVP must include:
+*   **Strict RAG with Grounded Citations:** Every AI output must link directly to the highlighted sentence in the source PDF.
+*   **Confidence Scoring & "I Don't Know" Guardrails:** Train/prompt the system to flag ambiguity for human review rather than guessing.
+*   **Enterprise Security from Day 1:** M&A deals are MNPI (Material Non-Public Information). You must use enterprise LLM APIs (like Azure OpenAI or AWS Bedrock) with **Zero Data Retention** agreements—guaranteeing client data is *never* used to train base models.
+
+**8. Build the "Wedge" MVP**
+Your CTO builds a lightweight web app focused strictly on that *one* workflow from Phase 1. You act as the Product Manager and QA tester—writing the exact legal evaluation rubrics ("evals") to grade whether the AI's legal reasoning matches a 5th-year M&A associate's standard.
+
+---
+
+### Phase 4: Design Partners & Validation (Months 6–9)
+
+**9. Onboard 3–5 Design Partners**
+Go back to the warmest contacts from Phase 1. Offer them free or deeply discounted access for 90 days in exchange for:
+1.  Running real (or sanitized past) deals through the software.
+2.  A 30-minute feedback call every two weeks.
+3.  A written LOI (Letter of Intent) or paid conversion at a preset price if the tool meets agreed KPIs (e.g., *"reduces contract review time by 60%"*).
+
+**10. Measure Hard ROI**
+Document the metrics obsessively. *"Reviewed 450 commercial contracts in 42 minutes vs. 35 associate hours; caught 3 uncapped indemnity clauses that were missed in manual review."* This becomes your fundraising and sales ammunition.
+
+---
+
+### Phase 5: Corporate Setup & Seed Fundraising (Months 8–12)
+
+**11. Keep Your Own Legal Setup Boring**
+The irony of lawyer-founders is spending weeks over-engineering their own cap table. 
+*   Incorporate a Delaware C-Corp (using Stripe Atlas or Clerky).
+*   Set standard 4-year vesting with a 1-year cliff for both founders. File your **83(b) elections** within 30 days.
+*   Use standard YC Post-Money SAFEs for initial checks. Hire an outside startup lawyer for the actual financing so you can focus on the business.
+
+**12. Raise a Pre-Seed Round ($500K – $1.5M)**
+You have a rare advantage here: **Angel Investors from your own network.**
+*   M&A partners, investment bankers, PE principals, and exited founders you represented often write $25K–$50K angel checks. They invest in *you* because they’ve sat across the table from you and know your work ethic.
+*   Pair those angels with 1–2 specialized B2B/LegalTech/AI pre-seed funds.
+*   **Your Pitch Narrative:** *"M&A is a $3T+ market still running on Excel checklists and junior associates Ctrl+F-ing PDFs. I've lived this pain for 15 years. Here is our working product, here are our 3 design partners, and here is the ROI we just proved."*
+
+---
+
+### Phase 6: Commercialization & Scaling (Months 12–18)
+
+**13. Nail the Pricing Model**
+Avoid pure "per-seat" pricing early on—if AI makes 1 person do the work of 5, per-seat pricing penalizes your own efficiency. Consider:
+*   **Per-Deal / Data Room Volume Pricing:** Fits seamlessly into how M&A budgets are already allocated (deals are expensed to specific deal codes or passed through to portfolio companies).
+*   **Annual Platform Fee + Usage Tiers:** Better for recurring revenue (ARR) multiples when raising a Series A.
+
+**14. Get SOC 2 Type II Compliant Early**
+Normally startups wait on SOC 2, but in M&A, InfoSec teams at PE firms and Fortune 500 Corp Dev departments will block your purchase order without it. Use automated compliance platforms (like Vanta or Drata) around Month 9–10 to get compliant quickly.
+
+**15. Expand from the Wedge to the Platform**
+Once your initial wedge (e.g., Commercial Contract Diligence) is embedded inside a client's workflow, expand horizontally into adjacent workflows (e.g., Employment Diligence -> Disclosure Schedules -> Integration Checklists) to increase Annual Contract Value (ACV).
+
+---
+
+### Summary Checklist to Start This Week:
+1.  Write down the **top 5 most tedious, expensive, text-heavy bottlenecks** you’ve seen in your last 10 deals.
+2.  Schedule **5 coffee chats/Zooms** with former clients (GCs, Corp Dev, PE Principals) to ask them how they currently solve those 5 things.
+3.  Spend 3 hours playing directly with **Claude 3.5/3.7 Sonnet or GPT-4o** using a public SEC merger agreement—prompt it to extract material clauses and see firsthand where modern AI shines and where it breaks. That gap is where your company lives.

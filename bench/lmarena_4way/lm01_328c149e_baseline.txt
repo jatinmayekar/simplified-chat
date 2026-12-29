@@ -1,0 +1,19 @@
+Here is an original folk-style melody written as a traditional **double jig** in G major using ABC notation:
+
+```abc
+X:1
+T:The Meadowlark's Jig
+M:6/8
+L:1/8
+R:Jig
+K:G
+|: G2B d2B | c2e dBG | E2G c2A | dBG A2F |
+   G2B d2B | c2e dBG | c2A B2G | A2F G3 :|
+|: g2d B2d | e2c A2c | d2B G2B | A2G FED |
+   g2d B2d | e2c A2c | dBG cAF | G3 G3 :|
+```
+
+### Musical Notes
+* **Style & Meter:** Written in **6/8 time** (`M:6/8`) with an eighth-note default length (`L:1/8`), giving it the characteristic lilting *one-two-three, four-five-six* bounce of a Celtic jig.
+* **Form:** Standard **AABB** folk structure—an 8-bar A section in the lower/middle register, followed by a contrasting 8-bar B section that climbs into the upper octave (`g` = G5), with each section repeated.
+* **Play/Render:** You can paste this text directly into any ABC player or editor (such as **abcjs**, **EasyABC**, or **mandolintab.net**) to hear it played back and view the standard sheet music.

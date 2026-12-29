@@ -1,0 +1,52 @@
+Convert each image into a fixed-length embedding vector, then find the dataset vector with the highest cosine similarity (or smallest L2 distance) to your query image.
+
+### Which method to pick
+
+1. **Semantic / general visual similarity (recommended):** Extract embeddings with a pretrained vision model (e.g., `CLIP` or `DINOv2`) and compare with cosine similarity. Works across lighting, crop, and minor pose changes.
+2. **Near-duplicates / cropped copies:** Compute perceptual hashes (`pHash` via `imagehash`) and find the smallest Hamming distance. Very fast on CPU.
+3. **Strict pixel-level match:** Resize to identical dimensions and use SSIM or L2 pixel distance. Fails if images shift, rotate, or change brightness.
+4. **Large datasets (>50k images):** Store normalized embeddings in a vector index such as `FAISS` (`IndexFlatIP`) instead of brute-force comparison.
+
+### Example (PyTorch + Hugging Face CLIP)
+
+```python
+from pathlib import Path
+from PIL import Image
+import torch
+from transformers import CLIPModel, CLIPProcessor
+
+device = "cuda" if torch.cuda.is_available() else "cpu"
+model_id = "openai/clip-vit-base-patch32"
+model = CLIPModel.from_pretrained(model_id).to(device).eval()
+processor = CLIPProcessor.from_pretrained(model_id)
+
+def embed_images(image_paths: list[Path], batch_size: int = 32) -> torch.Tensor:
+    vectors = []
+    with torch.no_grad():
+        for i in range(0, len(image_paths), batch_size):
+            batch = [Image.open(p).convert("RGB") for p in image_paths[i : i + batch_size]]
+            inputs = processor(images=batch, return_tensors="pt").to(device)
+            feats = model.get_image_features(**inputs)
+            feats = feats / feats.norm(dim=-1, keepdim=True)  # L2-normalize for cosine similarity
+            vectors.append(feats.cpu())
+    return torch.cat(vectors, dim=0)
+
+# 1. Precompute dataset embeddings once (save to disk for reuse)
+dataset_paths = sorted(Path("dataset/").glob("*.jpg"))
+if not dataset_paths:
+    raise ValueError("No images found in dataset/")
+dataset_embs = embed_images(dataset_paths)
+
+# 2. Query with a new image
+query_emb = embed_images([Path("query.jpg")])
+similarities = (dataset_embs @ query_emb.T).squeeze(1)
+
+best_idx = int(torch.argmax(similarities).item())
+print(f"Closest: {dataset_paths[best_idx]} (cosine={similarities[best_idx]:.4f})")
+```
+
+### Key practical notes
+
+- **Cache dataset embeddings:** Save `dataset_embs` with `torch.save` or `numpy.save` so you only embed the query image at search time.
+- **Top-k results:** Replace `torch.argmax(similarities)` with `torch.topk(similarities, k=5)` to inspect multiple candidates.
+- **Grayscale or RGBA inputs:** Always call `.convert("RGB")` before passing images to RGB-trained models.

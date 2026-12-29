@@ -1,0 +1,59 @@
+{
+  "lm05_f54e99e9": {
+    "cluster": "AWS Cloud Services Essentials",
+    "Model_A": {
+      "score": 9,
+      "note": "Thorough, technically accurate, and well-structured with practical advice like bundle shrinking and Power Tuning, though noticeably longer than necessary."
+    },
+    "Model_B": {
+      "score": 6,
+      "note": "Technically accurate and concise, but penalized for broken telegraphic grammar throughout."
+    },
+    "Model_C": {
+      "score": 10,
+      "note": "Crisp, natural, and technically complete with zero bloat, covering the 1,769 MB single-thread ceiling, cold starts, V8 GC, I/O nuance, cost balance, and Power Tuning."
+    },
+    "Model_D": {
+      "score": 7,
+      "note": "Accurate core mechanics, but hindered by awkward rigid boilerplate (state/timer framing) and an abrupt unrequested CLI command."
+    }
+  },
+  "lm06_b26d8c58": {
+    "cluster": "Acrobat PDF Management Tips",
+    "Model_A": {
+      "score": 9,
+      "note": "Accurate diagnosis and two complete, practical solutions (Playwright handling goto download interrupts and Power BI ExportTo REST API) with clear decision guidance."
+    },
+    "Model_B": {
+      "score": 6,
+      "note": "Accurate diagnosis, useful Playwright code with a good profile-security warning, and notes the My Workspace licensing catch, but uses broken telegraphic grammar and omits REST API code."
+    },
+    "Model_C": {
+      "score": 10,
+      "note": "Concise, natural, and thorough: accurate diagnosis plus clean Playwright and ExportTo REST API scripts with timeouts, error checks, and PDF magic-byte validation."
+    },
+    "Model_D": {
+      "score": 5,
+      "note": "Correct diagnosis, but gives no working fix code (forcing a follow-up), uses rigid robotic boilerplate, and misses the Premium/PPU/Fabric requirement for ExportTo."
+    }
+  },
+  "lm07_379a490a": {
+    "cluster": "Advanced Algebra and Number Theory",
+    "Model_A": {
+      "score": 10,
+      "note": "Mathematically exact, clear step-by-step partial trace derivation giving both Dirac notation and 2x2 matrix form in natural prose."
+    },
+    "Model_B": {
+      "score": 8,
+      "note": "Mathematically exact and very concise with both Dirac and matrix forms, though slightly clipped and telegraphic in phrasing."
+    },
+    "Model_C": {
+      "score": 10,
+      "note": "Mathematically exact, concise, and crystal clear, evaluating each partial-trace term cleanly into matrices with natural tone."
+    },
+    "Model_D": {
+      "score": 7,
+      "note": "Mathematically exact derivation in both Dirac and matrix forms, but detracted by awkward rigid state and timer boilerplate."
+    }
+  }
+}

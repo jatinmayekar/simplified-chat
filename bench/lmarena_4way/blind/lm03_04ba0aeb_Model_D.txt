@@ -1,0 +1,58 @@
+Meaning of "closest" decide method. Three main ways:
+
+### 1. Pixel Match (Exact / Tiny Noise)
+Images must share exact dimensions and alignment. Brittle to shifts, rotation, lighting.
+* **Metric:** L2 (Euclidean) distance, MSE, or SSIM (`skimage.metrics.structural_similarity`).
+
+### 2. Near-Duplicate (Resized, Compressed, Slight Crop)
+* **Method:** Perceptual hashing (`pHash` or `dHash`). Convert image to compact binary hash, find smallest Hamming distance.
+* **Tool:** `imagehash` library.
+
+### 3. Semantic Match (Same Object / Scene / Style)
+Best for general similarity. Extract feature vectors with pretrained vision model (ResNet, CLIP, DINOv2), then find highest Cosine Similarity.
+
+**Runnable PyTorch + NumPy example:**
+
+```python
+import torch
+import torchvision.models as models
+import torchvision.transforms as T
+from PIL import Image
+import numpy as np
+
+# 1. Load pretrained model without classification head
+model = models.resnet50(weights=models.ResNet50_Weights.DEFAULT)
+model.fc = torch.nn.Identity()
+model.eval()
+
+transform = T.Compose([
+    T.Resize(256),
+    T.CenterCrop(224),
+    T.ToTensor(),
+    T.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
+])
+
+def get_embedding(img_path: str) -> np.ndarray:
+    img = Image.open(img_path).convert("RGB")
+    tensor = transform(img).unsqueeze(0)
+    with torch.no_grad():
+        vec = model(tensor).squeeze().numpy()
+    # L2-normalize so dot product == cosine similarity
+    return vec / np.linalg.norm(vec)
+
+# 2. Index dataset (do once, save to disk)
+dataset_paths = ["img1.jpg", "img2.jpg", "img3.jpg"]
+db_vectors = np.vstack([get_embedding(p) for p in dataset_paths])
+
+# 3. Query new image
+query_vec = get_embedding("query.jpg")
+similarities = db_vectors @ query_vec  # Cosine similarity
+best_idx = int(np.argmax(similarities))
+
+print(f"Closest: {dataset_paths[best_idx]} (score: {similarities[best_idx]:.4f})")
+```
+
+### Scaling Up
+* **< 50k images:** NumPy matrix multiply (`db_vectors @ query_vec`) fast enough (<10ms).
+* **> 50k images:** Linear scan too slow. Use vector index like `faiss` (`faiss.IndexFlatIP` for exact, `faiss.IndexHNSWFlat` for fast approximate search) or `hnswlib`.
+* **Text + Image / Concept matching:** Swap `resnet50` for `CLIP` (`open_clip` or HuggingFace `transformers`).

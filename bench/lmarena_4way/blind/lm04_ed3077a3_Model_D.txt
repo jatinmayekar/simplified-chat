@@ -1,0 +1,45 @@
+15 years M&A gives massive unfair advantage: domain expertise, high-net-worth network, capital. Do not waste it building generic AI wrapper.
+
+### Phase 1: Pick Problem & Validate (Months 1-2)
+* **Mine pain points:** Target high-value, soul-crushing M&A bottlenecks. Examples: Virtual Data Room (VDR) due diligence extraction, SPA/APA redlining against firm playbooks, disclosure schedule drafting, HSR antitrust filing prep, rep & warranty insurance underwriting.
+* **Customer discovery:** Call 30 former clients (PE deal partners, Corp Dev VPs, GCs, BigLaw partners). Ask about workflow friction, write-offs, deal delays. Never pitch product yet.
+* **Pick wedge:** Find one narrow, urgent problem where hallucination is fatal and time saved equals direct margin. Example: AI due diligence engine flagging change-of-control clauses and indemnities across 5,000 VDR PDFs.
+
+### Phase 2: Tech Upskilling & Co-Founder (Months 2-3)
+* **Learn stack basics:** Do not become coder, but learn language. Understand Python basics, LLM APIs, RAG (Retrieval-Augmented Generation), vector databases, chunking strategies, eval frameworks (e.g., RAGAS).
+* **Recruit technical co-founder (CTO):** You own domain, distribution, legal; CTO owns architecture, ML pipeline, security. Target senior ML engineer or full-stack architect from high-growth SaaS.
+* **Structure founder equity:** Standard 50/50 or 60/40 split. Mandatory 4-year vesting with 1-year cliff.
+
+### Phase 3: Legal, Entity & Security Foundation (Month 3)
+* **Corporate setup:** Form Delaware C-Corp. File 83(b) election within 30 days. Execute IP assignment agreements and founder stock purchase agreements.
+* **AI compliance & UPL:** Avoid Unauthorized Practice of Law (UPL). Position product as "workflow automation and decision support for counsel," never autonomous legal advice.
+* **Enterprise security day one:** M&A data is toxic if leaked.
+  * Use zero-data-retention enterprise LLM endpoints (Azure OpenAI, AWS Bedrock, Anthropic Enterprise). Never train base models on client data.
+  * Start SOC 2 Type II compliance immediately using automation (Vanta or Drata). Law firms and PE funds reject tools without SOC 2.
+
+### Phase 4: Build MVP & Golden Dataset (Months 4-6)
+* **Curate data:** Build "Golden Dataset" for testing. Never use confidential client files from old firm. Scrape SEC EDGAR public M&A exhibits (EX-2.1, EX-10.1) or generate synthetic contracts.
+* **Core architecture:**
+  * **Ingestion:** Complex legal PDFs break basic parsers. Use layout-aware OCR/parsing (LlamaParse, Unstructured, Azure Document Intelligence) to preserve tables and nested numbering.
+  * **Retrieval:** Hybrid search (Dense Vector + BM25 keyword search) + cross-encoder reranking. Legal citations require exact match on defined terms.
+  * **Generation & Citation:** Force LLM to output exact source document, page number, and verbatim quote. Zero tolerance for unverified claims.
+* **Deterministic Evals:** Build automated test suite checking extraction precision/recall across 100+ edge-case clauses before users touch UI.
+
+### Phase 5: Design Partners & Pilots (Months 6-9)
+* **Bypass BigLaw initially:** BigLaw procurement takes 12-18 months and billable-hour model resists speed. Target lean PE deal teams, mid-market M&A boutiques, or in-house Corp Dev teams.
+* **Convert network:** Sign 3-5 design partners from Phase 1 calls.
+* **Charge money:** Never give free pilots—free tools get ignored. Charge $2k-$5k/month pilot fee, or sign structured LOI converting to $50k+ ACV upon hitting accuracy/speed KPIs.
+* **Sit with users:** Watch associates use tool live. Fix latency, UI friction, and prompt edge cases daily.
+
+### Phase 6: Capital & Go-To-Market (Months 9-12)
+* **Self-fund initial build:** Use $50k-$150k M&A savings to fund incorporation, cloud compute, and prototype. Retains equity and leverage.
+* **Raise Pre-Seed/Seed:** Once 3+ paying pilots prove usage and retention, raise $1.5M-$3M via post-money SAFE.
+* **Strategic angels:** Take checks from PE partners and GCs in old network. They become warm distribution channels.
+* **Pricing:** Value-based or per-deal/workspace pricing, not cheap SaaS per-seat pricing. M&A deals move millions; price accordingly.
+
+### Phase 7: Build Moat & Scale (Year 2+)
+* **Defensibility:** Base LLMs commoditize fast. Real moat equals:
+  1. Deep integrations into system of record (iManage, NetDocuments, Datasite, Intralinks).
+  2. Firm-specific institutional memory (custom playbook rules, historical redline preferences).
+  3. Proprietary benchmark data on deal terms ("What's Market" analytics).
+* **Exit prep:** Use M&A instincts. Keep clean cap table, airtight IP chain of title, and organized data room from day one for future strategic acquisition (Thomson Reuters, LexisNexis, Datasite, or PE roll-up).

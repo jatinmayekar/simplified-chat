@@ -1,0 +1,14 @@
+Key: C major
+Tempo: 60–70 BPM
+
+Progression (1 bar each):
+`C - Em7 - Am7 - Fmaj7`
+(`I - iii7 - vi7 - IVmaj7`)
+
+Why it work:
+- `Em7` and `Am7` pull mood into minor melancholy.
+- `Fmaj7` avoids clean resolution, leaves sad ache before loop restarts on `C`.
+
+Tips:
+- Let notes ring. Arpeggiate slow instead of heavy strumming.
+- Want deeper grief? Swap last bar `Fmaj7` for `Fm` (borrowed minor `iv` chord). Classic heartbreak move.

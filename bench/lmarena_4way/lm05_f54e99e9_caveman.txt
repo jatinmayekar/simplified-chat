@@ -1,0 +1,19 @@
+AWS Lambda tie CPU, network bandwidth, and disk I/O linearly to allocated memory (`128 MB` to `10,240 MB`).
+
+* **CPU Scaling (`1,769 MB` Sweet Spot):**
+  `1,769 MB` give `1` full vCPU. `10,240 MB` give `6` vCPUs.
+  Node.js event loop single-threaded. Scaling memory from `128 MB` to `1,769 MB` speed up CPU-bound JS linearly. Above `1,769 MB`, single-threaded JS gain no CPU benefit—extra vCPUs sit idle unless code use `worker_threads`, child processes, or multi-threaded native C++ addons (e.g., `sharp`, `crypto`, `zlib`).
+
+* **V8 Heap & Garbage Collection (GC):**
+  Lambda runtime auto-configure V8 `--max-old-space-size` based on memory setting.
+  - Too low: Tight heap cause frequent GC pauses (freeze event loop) or `Runtime.OutOfMemory` crash.
+  - Higher memory: Larger heap reduce GC frequency and CPU overhead.
+
+* **Cold Starts:**
+  Higher memory allocate more CPU during `INIT` phase. Node.js load `node_modules`, parse JS, and compile V8 bytecode faster. More memory = shorter cold starts.
+
+* **Network & I/O:**
+  Higher memory increase network throughput. Help functions moving large S3 objects or big payloads. Does not speed up functions waiting on slow external APIs or DB queries.
+
+* **Cost vs. Performance:**
+  Cost per millisecond scale linearly with memory. Double memory = double cost/ms, but if execution time drop 50%, total cost stay identical. For Node.js, sweet spot usually `512 MB` to `1,769 MB`. Use **AWS Lambda Power Tuning** state machine to benchmark exact cost/speed curve.

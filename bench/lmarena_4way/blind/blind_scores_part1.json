@@ -1,0 +1,78 @@
+{
+  "lm01_328c149e": {
+    "cluster": "ABC Sequence Puzzles & Groups",
+    "Model_A": {
+      "score": 9,
+      "note": "Delivers a valid, musical 16-bar D-major folk jig with exact 6/8 bar lengths and zero unnecessary padding."
+    },
+    "Model_B": {
+      "score": 9,
+      "note": "Provides a valid, idiomatic G-major double jig paired with concise, genuinely helpful notes on form and playback."
+    },
+    "Model_C": {
+      "score": 7,
+      "note": "Writes a strong, valid jig with tempo and proper pickup bars, but wraps it in awkward, repetitive task-tracker boilerplate and artificial time estimates."
+    },
+    "Model_D": {
+      "score": 8,
+      "note": "Produces a valid, musical G-major jig with accurate range and bar counts, though the brief explanation is slightly terse and drops articles."
+    }
+  },
+  "lm02_1f07cf6d": {
+    "cluster": "AI & Sequence Alignment Challenges",
+    "Model_A": {
+      "score": 9,
+      "note": "Thorough, accurate, and well-written synopsis, analysis, and categorized bibliography, though slightly longer than needed."
+    },
+    "Model_B": {
+      "score": 10,
+      "note": "Exceptionally clear, concise, and technically rich synopsis, critical analysis, and bibliography (including primary research papers) with natural prose and zero bloat."
+    },
+    "Model_C": {
+      "score": 7,
+      "note": "Covers the book's structure, themes, analysis, and reading list accurately, but is degraded by rigid status-tracker boilerplate and artificial reading-time estimates."
+    },
+    "Model_D": {
+      "score": 6,
+      "note": "Substantive and accurate overview of the book and related reading, but heavily penalized for broken telegraphic grammar and missing articles throughout."
+    }
+  },
+  "lm03_04ba0aeb": {
+    "cluster": "AI Image Upscaling",
+    "Model_A": {
+      "score": 9,
+      "note": "Concise, well-structured guide covering semantic, near-duplicate, pixel, and FAISS scaling options, with clean batched CLIP code and practical caching notes."
+    },
+    "Model_B": {
+      "score": 9,
+      "note": "Clear, thorough comparison of similarity methods with working ResNet50 and FAISS code plus helpful guidance for 2D grayscale arrays, with only minor redundancy."
+    },
+    "Model_C": {
+      "score": 6,
+      "note": "Offers a working CLIP snippet, but omits key method trade-offs, embedding caching, and scaling while adding awkward task-status boilerplate."
+    },
+    "Model_D": {
+      "score": 7,
+      "note": "Technically sound overview with clean runnable ResNet50 code and strong scaling guidance, but weakened by broken telegraphic grammar."
+    }
+  },
+  "lm04_ed3077a3": {
+    "cluster": "AI Startup Business Strategies",
+    "Model_A": {
+      "score": 9,
+      "note": "Detailed, M&A-savvy 6-phase roadmap covering buyer incentives, ethical separation via SEC EDGAR filings, CTO recruiting, MNPI/ZDR security, and pricing."
+    },
+    "Model_B": {
+      "score": 6,
+      "note": "Contains concrete milestones, but dangerously suggests using redacted historical client deal documents and suffers from rigid status-tracker boilerplate and dense walls of text."
+    },
+    "Model_C": {
+      "score": 10,
+      "note": "Exceptionally realistic, M&A-grounded playbook addressing incumbent competition, concierge validation, real VDR/DMS integrations, lawyer-founder traps, and durable moats in crisp prose."
+    },
+    "Model_D": {
+      "score": 7,
+      "note": "Strong technical RAG/evaluation architecture and M&A commercialization advice, but undermined by choppy, broken telegraphic grammar throughout."
+    }
+  }
+}

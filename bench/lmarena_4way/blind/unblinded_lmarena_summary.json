@@ -1,0 +1,187 @@
+{
+  "summary": {
+    "simplified-chat-v4.2": {
+      "avg_score_10": 9.71,
+      "total_score_70": 68,
+      "avg_words": 450
+    },
+    "baseline": {
+      "avg_score_10": 9.14,
+      "total_score_70": 64,
+      "avg_words": 768
+    },
+    "i-have-adhd": {
+      "avg_score_10": 6.43,
+      "total_score_70": 45,
+      "avg_words": 289
+    },
+    "caveman": {
+      "avg_score_10": 6.86,
+      "total_score_70": 48,
+      "avg_words": 325
+    }
+  },
+  "per_task": {
+    "lm01_328c149e": {
+      "cluster": "ABC Sequence Puzzles & Groups",
+      "simplified-chat-v4.2": {
+        "score": 9,
+        "words": 60,
+        "note": "Delivers a valid, musical 16-bar D-major folk jig with exact 6/8 bar lengths and zero unnecessary padding."
+      },
+      "baseline": {
+        "score": 9,
+        "words": 172,
+        "note": "Provides a valid, idiomatic G-major double jig paired with concise, genuinely helpful notes on form and playback."
+      },
+      "i-have-adhd": {
+        "score": 7,
+        "words": 146,
+        "note": "Writes a strong, valid jig with tempo and proper pickup bars, but wraps it in awkward, repetitive task-tracker boilerplate and artificial time estimates."
+      },
+      "caveman": {
+        "score": 8,
+        "words": 91,
+        "note": "Produces a valid, musical G-major jig with accurate range and bar counts, though the brief explanation is slightly terse and drops articles."
+      }
+    },
+    "lm02_1f07cf6d": {
+      "cluster": "AI & Sequence Alignment Challenges",
+      "baseline": {
+        "score": 9,
+        "words": 1474,
+        "note": "Thorough, accurate, and well-written synopsis, analysis, and categorized bibliography, though slightly longer than needed."
+      },
+      "simplified-chat-v4.2": {
+        "score": 10,
+        "words": 788,
+        "note": "Exceptionally clear, concise, and technically rich synopsis, critical analysis, and bibliography (including primary research papers) with natural prose and zero bloat."
+      },
+      "i-have-adhd": {
+        "score": 7,
+        "words": 577,
+        "note": "Covers the book's structure, themes, analysis, and reading list accurately, but is degraded by rigid status-tracker boilerplate and artificial reading-time estimates."
+      },
+      "caveman": {
+        "score": 6,
+        "words": 683,
+        "note": "Substantive and accurate overview of the book and related reading, but heavily penalized for broken telegraphic grammar and missing articles throughout."
+      }
+    },
+    "lm03_04ba0aeb": {
+      "cluster": "AI Image Upscaling",
+      "simplified-chat-v4.2": {
+        "score": 9,
+        "words": 316,
+        "note": "Concise, well-structured guide covering semantic, near-duplicate, pixel, and FAISS scaling options, with clean batched CLIP code and practical caching notes."
+      },
+      "baseline": {
+        "score": 9,
+        "words": 700,
+        "note": "Clear, thorough comparison of similarity methods with working ResNet50 and FAISS code plus helpful guidance for 2D grayscale arrays, with only minor redundancy."
+      },
+      "i-have-adhd": {
+        "score": 6,
+        "words": 126,
+        "note": "Offers a working CLIP snippet, but omits key method trade-offs, embedding caching, and scaling while adding awkward task-status boilerplate."
+      },
+      "caveman": {
+        "score": 7,
+        "words": 273,
+        "note": "Technically sound overview with clean runnable ResNet50 code and strong scaling guidance, but weakened by broken telegraphic grammar."
+      }
+    },
+    "lm04_ed3077a3": {
+      "cluster": "AI Startup Business Strategies",
+      "baseline": {
+        "score": 9,
+        "words": 1365,
+        "note": "Detailed, M&A-savvy 6-phase roadmap covering buyer incentives, ethical separation via SEC EDGAR filings, CTO recruiting, MNPI/ZDR security, and pricing."
+      },
+      "i-have-adhd": {
+        "score": 6,
+        "words": 625,
+        "note": "Contains concrete milestones, but dangerously suggests using redacted historical client deal documents and suffers from rigid status-tracker boilerplate and dense walls of text."
+      },
+      "simplified-chat-v4.2": {
+        "score": 10,
+        "words": 1212,
+        "note": "Exceptionally realistic, M&A-grounded playbook addressing incumbent competition, concierge validation, real VDR/DMS integrations, lawyer-founder traps, and durable moats in crisp prose."
+      },
+      "caveman": {
+        "score": 7,
+        "words": 682,
+        "note": "Strong technical RAG/evaluation architecture and M&A commercialization advice, but undermined by choppy, broken telegraphic grammar throughout."
+      }
+    },
+    "lm05_f54e99e9": {
+      "cluster": "AWS Cloud Services Essentials",
+      "baseline": {
+        "score": 9,
+        "words": 725,
+        "note": "Thorough, technically accurate, and well-structured with practical advice like bundle shrinking and Power Tuning, though noticeably longer than necessary."
+      },
+      "caveman": {
+        "score": 6,
+        "words": 228,
+        "note": "Technically accurate and concise, but penalized for broken telegraphic grammar throughout."
+      },
+      "simplified-chat-v4.2": {
+        "score": 10,
+        "words": 195,
+        "note": "Crisp, natural, and technically complete with zero bloat, covering the 1,769 MB single-thread ceiling, cold starts, V8 GC, I/O nuance, cost balance, and Power Tuning."
+      },
+      "i-have-adhd": {
+        "score": 7,
+        "words": 243,
+        "note": "Accurate core mechanics, but hindered by awkward rigid boilerplate (state/timer framing) and an abrupt unrequested CLI command."
+      }
+    },
+    "lm06_b26d8c58": {
+      "cluster": "Acrobat PDF Management Tips",
+      "baseline": {
+        "score": 9,
+        "words": 724,
+        "note": "Accurate diagnosis and two complete, practical solutions (Playwright handling goto download interrupts and Power BI ExportTo REST API) with clear decision guidance."
+      },
+      "caveman": {
+        "score": 6,
+        "words": 247,
+        "note": "Accurate diagnosis, useful Playwright code with a good profile-security warning, and notes the My Workspace licensing catch, but uses broken telegraphic grammar and omits REST API code."
+      },
+      "simplified-chat-v4.2": {
+        "score": 10,
+        "words": 475,
+        "note": "Concise, natural, and thorough: accurate diagnosis plus clean Playwright and ExportTo REST API scripts with timeouts, error checks, and PDF magic-byte validation."
+      },
+      "i-have-adhd": {
+        "score": 5,
+        "words": 171,
+        "note": "Correct diagnosis, but gives no working fix code (forcing a follow-up), uses rigid robotic boilerplate, and misses the Premium/PPU/Fabric requirement for ExportTo."
+      }
+    },
+    "lm07_379a490a": {
+      "cluster": "Advanced Algebra and Number Theory",
+      "baseline": {
+        "score": 10,
+        "words": 218,
+        "note": "Mathematically exact, clear step-by-step partial trace derivation giving both Dirac notation and 2x2 matrix form in natural prose."
+      },
+      "caveman": {
+        "score": 8,
+        "words": 71,
+        "note": "Mathematically exact and very concise with both Dirac and matrix forms, though slightly clipped and telegraphic in phrasing."
+      },
+      "simplified-chat-v4.2": {
+        "score": 10,
+        "words": 102,
+        "note": "Mathematically exact, concise, and crystal clear, evaluating each partial-trace term cleanly into matrices with natural tone."
+      },
+      "i-have-adhd": {
+        "score": 7,
+        "words": 132,
+        "note": "Mathematically exact derivation in both Dirac and matrix forms, but detracted by awkward rigid state and timer boilerplate."
+      }
+    }
+  }
+}

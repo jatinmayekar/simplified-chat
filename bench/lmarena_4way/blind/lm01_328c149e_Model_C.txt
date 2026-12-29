@@ -1,0 +1,22 @@
+```abc
+X:1
+T:The Morning Mist
+M:6/8
+L:1/8
+R:Jig
+Q:3/8=110
+K:G
+|: D | G2B BAB | d2B BAG | A2B cBA | BGE E2D |
+G2B BAB | d2B BAG | A2B cAF | G3 G2 :|
+|: d | g2d edB | d2B BAG | A2B cBA | BGE E2d |
+g2d edB | d2B BAG | A2B cAF | G3 G2 :|
+```
+
+Completed: Wrote a 16-bar (AABB) folk jig in G major (`6/8`, 110 BPM dotted-quarter) with verified bar lengths.
+State: Tune is ready to render to sheet music and audio.
+
+1. Copy the ABC code block above (15 seconds).
+2. Open `https://abcjs.net/abcjs-editor.html` in your browser (20 seconds).
+3. Paste the code into the left pane to render sheet music and press Play (30 seconds).
+
+Next action: Copy the ABC snippet above and paste it into `https://abcjs.net/abcjs-editor.html` to hear the tune (1 minute).

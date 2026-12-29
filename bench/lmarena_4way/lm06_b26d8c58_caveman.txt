@@ -1,0 +1,48 @@
+Your guess right. `requests.get(full_url)` sends no login cookies or auth token. Power BI responds with HTML login page instead of PDF. Python writes HTML into `AriaPark.pdf`, causing Adobe Acrobat error.
+
+Verify: open `AriaPark.pdf` in Notepad (shows `<!DOCTYPE html>`), or print `response.headers.get("Content-Type")` (shows `text/html`).
+
+`app.powerbi.com` URL is web app, not direct file endpoint. Requires interactive Microsoft Entra ID login, MFA, JavaScript redirects, and session cookies.
+
+Two fixes:
+
+### 1. Browser automation with Playwright (simplest for exact URL)
+Runs real Edge browser, saves login session locally, captures PDF download.
+
+Install:
+```bash
+pip install playwright
+```
+
+Code:
+```python
+from playwright.sync_api import sync_playwright
+
+url = "https://app.powerbi.com/groups/me/rdlreports/1bdef01c-30a3-4150-aff2-b3ec4c9edf86?rp:AdviceDeathScriptMERGEDMonthStartDate=6/1/2023&rp:AdviceDeathScriptMERGEDIncomingcall=Aria%20Park&rdl:format=PDF"
+
+with sync_playwright() as p:
+    context = p.chromium.launch_persistent_context(
+        user_data_dir="./pbi_profile",
+        channel="msedge",
+        headless=False,
+        accept_downloads=True,
+    )
+    page = context.new_page()
+    with page.expect_download(timeout=120000) as download_info:
+        page.goto(url)
+    download = download_info.value
+    download.save_as("AriaPark.pdf")
+    context.close()
+
+print("Reports have been successfully downloaded.")
+```
+- First run opens Edge for login + MFA (120s timeout). Next runs reuse `./pbi_profile` session.
+- **Security warning:** `./pbi_profile` stores live session cookies/tokens. Keep folder private; never commit to git.
+
+### 2. Official Power BI REST API (`requests` + `msal`)
+No browser needed, but cannot use `app.powerbi.com` URL. Must:
+1. Register app in Microsoft Entra ID (`Client ID`).
+2. Get OAuth2 Bearer token via `msal` library.
+3. Call `POST https://api.powerbi.com/v1.0/myorg/reports/{reportId}/ExportTo` with `format: "PDF"` and `paginatedReportConfiguration` parameters, then poll export job status and download result.
+
+**Catch:** `ExportTo` REST API for paginated reports requires Premium, PPU, or Fabric capacity workspace. Fails on free or Pro-only `My Workspace` (`/groups/me/`). If no Premium capacity, use Option 1.

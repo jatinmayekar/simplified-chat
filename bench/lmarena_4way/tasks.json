@@ -1,0 +1,50 @@
+[
+  {
+    "question_id": "328c149ed45a41c0b9d6f14659e63599",
+    "cluster": "ABC Sequence Puzzles & Groups",
+    "category": "arena-hard-v0.1",
+    "prompt": "Use ABC notation to write a melody in the style of a folk tune."
+  },
+  {
+    "question_id": "1f07cf6d146d4038b2b93aaba3935ce0",
+    "cluster": "AI & Sequence Alignment Challenges",
+    "category": "arena-hard-v0.1",
+    "prompt": "Explain the book the Alignment problem by Brian Christian. Provide a synopsis of themes and analysis. Recommend a bibliography of related reading."
+  },
+  {
+    "question_id": "04ba0aeb79524f6c8520d47cada34f25",
+    "cluster": "AI Image Upscaling",
+    "category": "arena-hard-v0.1",
+    "prompt": "I have a dataset which contains a list of 2D images, given a new image, how to find the closest image in the dataset"
+  },
+  {
+    "question_id": "ed3077a3443a4cf88233f5bc636e7394",
+    "cluster": "AI Startup Business Strategies",
+    "category": "arena-hard-v0.1",
+    "prompt": "if you were a corporate law with 15 years of mergers and acquisitions experience, how would you pivot to launch an AI enable tech startup step by step and in detail?"
+  },
+  {
+    "question_id": "f54e99e9686549e7a096dd16dbab28e1",
+    "cluster": "AWS Cloud Services Essentials",
+    "category": "arena-hard-v0.1",
+    "prompt": "how does memory affect performance of aws lambda written in nodejs"
+  },
+  {
+    "question_id": "b26d8c58eaa04b1f8e7e88da9ddd4ed9",
+    "cluster": "Acrobat PDF Management Tips",
+    "category": "arena-hard-v0.1",
+    "prompt": "Hi. I have this URL which I can paste in my Microsoft Edge browser, and it downloads a PDF file for me from my Power BI online report. URL is: https://app.powerbi.com/groups/me/rdlreports/1bdef01c-30a3-4150-aff2-b3ec4c9edf86?rp:AdviceDeathScriptMERGEDMonthStartDate=6/1/2023&rp:AdviceDeathScriptMERGEDIncomingcall=Aria%20Park&rdl:format=PDF\n\nOf course, it first asks me to log in to my Power BI account when I first enter the URL, and then it goes directly to the report and downloads the PDF. I wrote a python code to do this for me. The code has managed to download a PDF. However, the PDF produced by the python code  won't open - it gives an error when I try to open it \"Adobe acrobat reader could not open 'AriaPark.pdf'...\". I am unsure what the issue is. Perhaps, the issue is that Python code doesn't know my Power-BI login details to access the PDF, or maybe it is something else? Can you please help? The Python code I'm using is below:\n\nimport requests\nimport os\n# Main Power BI report URL\nfull_url = \"https://app.powerbi.com/groups/me/rdlreports/1bdef01c-30a3-4150-aff2-b3ec4c9edf86?rp:AdviceDeathScriptMERGEDMonthStartDate=6/1/2023&rp:AdviceDeathScriptMERGEDIncomingcall=Aria%20Park&rdl:format=PDF\"\n\nresponse = requests.get(full_url)\nfilename = f\"AriaPark.pdf\"\nwith open(filename, 'wb') as file:\n    file.write(response.content)\n\nprint(\"Reports have been successfully downloaded.\")"
+  },
+  {
+    "question_id": "379a490a6eae40608abf3501807b2545",
+    "cluster": "Advanced Algebra and Number Theory",
+    "category": "arena-hard-v0.1",
+    "prompt": "Consider the state:\n$$\\ket{\\psi} = \\frac{\\ket{00} + \\ket{01} + \\ket{10}}{\\sqrt{3}}$$\n\n(a). Calculate the reduced density matrix of the second qubit of $\\ket{\\psi}$."
+  },
+  {
+    "question_id": "3f85bf93f18343dbb17e228a214a3800",
+    "cluster": "Advanced Guitar Chord Theory",
+    "category": "arena-hard-v0.1",
+    "prompt": "Write me a chord progression in the key of C major. Make it sound sad and slow."
+  }
+]

@@ -1,0 +1,12 @@
+```abc
+X:1
+T:The Morning Path
+R:Jig
+M:6/8
+L:1/8
+K:D
+|: D2F ABA | d2f edB | A2F FED | E2F GFE |
+   D2F ABA | d2f edB | ABA GFE | D3 D3 :|
+|: f2d dcd | e2c cBc | d2B BAB | A2F E3 |
+   f2d dcd | e2c cBc | ABA GFE | D3 D3 :|
+```

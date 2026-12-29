@@ -1,0 +1,147 @@
+Your suspicion is spot on! The problem is that **Python's `requests.get()` is not logged into your Power BI / Microsoft account**.
+
+Because it isn't authenticated, Power BI redirects your Python script to a Microsoft login web page (HTML), and your script is saving that **HTML page** with a `.pdf` file extension. When Adobe Acrobat Reader tries to open an HTML text file expecting PDF binary data, it throws an error.
+
+### How to verify this
+If you open `AriaPark.pdf` in **Notepad** (or print the response details in Python), you will see HTML code instead of a PDF header (`%PDF-1.x`):
+
+```python
+print("Status code:", response.status_code)
+print("Content-Type:", response.headers.get("Content-Type"))
+print(response.text[:300])  # Likely prints <!DOCTYPE html>...
+```
+
+---
+
+### Why you can't just pass a username/password to `requests`
+1. **Modern Auth (OAuth2 / MFA):** `app.powerbi.com` uses Microsoft Entra ID (Azure AD) with JavaScript redirects and typically Multi-Factor Authentication (MFA), which `requests` cannot handle on its own.
+2. **Web UI URL vs. API URL:** The URL you pasted (`https://app.powerbi.com/groups/me/rdlreports/...`) is a **web portal link** designed for a browser, not a direct API endpoint.
+
+To fix this, you have **two main options** depending on your permissions and setup.
+
+---
+
+### Option 1: Automate Microsoft Edge with Playwright (Easiest)
+If you don't have permission to register apps in Azure/Entra ID or don't have Power BI Premium capacity, the easiest method is to use **Playwright** to automate Microsoft Edge—essentially doing programmatically what you already do manually.
+
+Using a persistent browser profile means you only have to log in once (or it can pick up your organization's Single Sign-On).
+
+1. Install Playwright:
+   ```bash
+   pip install playwright
+   playwright install
+   ```
+
+2. Run this script:
+   ```python
+   from playwright.sync_api import sync_playwright
+
+   full_url = (
+       "https://app.powerbi.com/groups/me/rdlreports/1bdef01c-30a3-4150-aff2-b3ec4c9edf86"
+       "?rp:AdviceDeathScriptMERGEDMonthStartDate=6/1/2023"
+       "&rp:AdviceDeathScriptMERGEDIncomingcall=Aria%20Park"
+       "&rdl:format=PDF"
+   )
+
+   with sync_playwright() as p:
+       # Uses a persistent folder to remember your login session
+       browser = p.chromium.launch_persistent_context(
+           user_data_dir="./edge_session",
+           channel="msedge",   # Uses Microsoft Edge installed on your PC
+           headless=False,     # Keep False so you can log in / complete MFA if prompted
+           accept_downloads=True
+       )
+       page = browser.new_page()
+
+       # Wait for the PDF download triggered by the URL
+       with page.expect_download(timeout=120000) as download_info:
+           try:
+               page.goto(full_url)
+           except Exception:
+               # Direct file downloads often interrupt page.goto(), which is normal
+               pass
+
+       download = download_info.value
+       download.save_as("AriaPark.pdf")
+       print("Successfully downloaded:", download.suggested_filename)
+
+       browser.close()
+   ```
+   *The first time you run this, Edge will pop up and ask you to log in. Once logged in, the download will trigger and save `AriaPark.pdf`. Subsequent runs will reuse `./edge_session`.*
+
+---
+
+### Option 2: Use the Official Power BI REST API (`ExportTo`)
+If you want a clean, headless API script with no browser involved, Microsoft provides the **Power BI ExportTo REST API**. 
+
+**Requirements for this option:**
+- You need an **App Registration** (Client ID) in Microsoft Entra ID (Azure AD) with the `Report.Read.All` Power BI API permission.
+- The workspace holding the report generally requires a **Power BI Premium**, **Premium Per User (PPU)**, or **Fabric** capacity for the `ExportTo` API endpoint.
+
+If you have those, the workflow uses the `msal` library to authenticate and then calls the 3-step export API (Start Export $\rightarrow$ Poll Status $\rightarrow$ Download File):
+
+```python
+import time
+import msal
+import requests
+
+CLIENT_ID = "YOUR_AZURE_APP_CLIENT_ID"
+TENANT_ID = "YOUR_TENANT_ID"  # or "organizations"
+REPORT_ID = "1bdef01c-30a3-4150-aff2-b3ec4c9edf86"
+
+# 1. Authenticate interactively via MSAL (opens browser once to get token)
+app = msal.PublicClientApplication(
+    CLIENT_ID,
+    authority=f"https://login.microsoftonline.com/{TENANT_ID}"
+)
+result = app.acquire_token_interactive(
+    scopes=["https://analysis.windows.net/powerbi/api/Report.Read.All"]
+)
+access_token = result["access_token"]
+
+headers = {
+    "Authorization": f"Bearer {access_token}",
+    "Content-Type": "application/json"
+}
+
+# 2. Start the PDF export job with your report parameters
+export_url = f"https://api.powerbi.com/v1.0/myorg/reports/{REPORT_ID}/ExportTo"
+payload = {
+    "format": "PDF",
+    "paginatedReportConfiguration": {
+        "parameterValues": [
+            {"name": "AdviceDeathScriptMERGEDMonthStartDate", "value": "6/1/2023"},
+            {"name": "AdviceDeathScriptMERGEDIncomingcall", "value": "Aria Park"}
+        ]
+    }
+}
+
+resp = requests.post(export_url, headers=headers, json=payload)
+resp.raise_for_status()
+export_id = resp.json()["id"]
+
+# 3. Poll until the export finishes
+status_url = f"https://api.powerbi.com/v1.0/myorg/reports/{REPORT_ID}/exports/{export_id}"
+while True:
+    status_resp = requests.get(status_url, headers=headers).json()
+    status = status_resp["status"]
+    if status == "Succeeded":
+        break
+    elif status == "Failed":
+        raise RuntimeError(f"Export failed: {status_resp}")
+    time.sleep(2)
+
+# 4. Download the actual PDF file
+file_url = f"https://api.powerbi.com/v1.0/myorg/reports/{REPORT_ID}/exports/{export_id}/file"
+pdf_resp = requests.get(file_url, headers=headers)
+pdf_resp.raise_for_status()
+
+with open("AriaPark.pdf", "wb") as f:
+    f.write(pdf_resp.content)
+
+print("PDF successfully downloaded!")
+```
+
+### Which should you pick?
+- Use **Option 1 (Playwright)** if you just need this running quickly on your machine without asking IT to create an Azure App Registration or upgrade workspace licensing.
+- Use **Option 2 (Power BI REST API)** if you are building a production/server automation and already have Premium/PPU/Fabric licensing and an Entra ID app registration.

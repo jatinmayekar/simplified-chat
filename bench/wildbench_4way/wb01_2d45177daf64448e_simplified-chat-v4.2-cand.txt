@@ -1,0 +1,60 @@
+`tf.keras.layers.Attention` already implements Luong dot-product attention (`AdditiveAttention` is Bahdanau). Set `use_scale=False` for unscaled dot-product attention while preserving `mask_zero=True` padding masks.
+
+```python
+import tensorflow as tf
+from tensorflow.keras.layers import Attention, Concatenate, Dense, Embedding, Input, LSTM
+
+# Encoder
+encoder_inputs = Input(shape=(maxlen_questions,))
+encoder_embedding = Embedding(
+    VOCAB_SIZE, 300, mask_zero=True, weights=[embedding_matrix], trainable=False
+)(encoder_inputs)
+encoder_lstm = LSTM(32, return_sequences=True, return_state=True)
+encoder_outputs, state_h, state_c = encoder_lstm(encoder_embedding)
+encoder_states = [state_h, state_c]
+
+# Decoder (Autoencoder)
+decoder_inputs = Input(shape=(maxlen_answers,))
+decoder_embedding = Embedding(
+    VOCAB_SIZE, 300, mask_zero=True, weights=[embedding_matrix], trainable=False
+)(decoder_inputs)
+decoder_lstm = LSTM(32, return_sequences=True, return_state=True)
+decoder_outputs, _, _ = decoder_lstm(decoder_embedding, initial_state=encoder_states)
+
+# Luong Dot-Product Attention (use_scale=False for unscaled dot product)
+attention_layer = Attention(use_scale=False, name='dot_product_attention')
+attention_out = attention_layer([decoder_outputs, encoder_outputs])
+
+decoder_concat_input = Concatenate(axis=-1, name='concat_layer')(
+    [decoder_outputs, attention_out]
+)
+
+# Output layer
+decoder_dense = Dense(VOCAB_SIZE, activation='softmax')
+output = decoder_dense(decoder_concat_input)
+
+# Autoencoder Model
+model = tf.keras.models.Model([encoder_inputs, decoder_inputs], output)
+model.compile(optimizer=tf.keras.optimizers.RMSprop(), loss='categorical_crossentropy')
+```
+
+If you need explicit `Dot` layers instead of `Attention`, replace the two attention lines with this masked block:
+
+```python
+from tensorflow.keras.layers import Dot, Lambda, Softmax
+
+attention_scores = Dot(axes=[2, 2], name='attention_scores')(
+    [decoder_outputs, encoder_outputs]
+)
+encoder_mask = Lambda(
+    lambda x: tf.expand_dims(tf.not_equal(x, 0), axis=1),
+    output_shape=(1, maxlen_questions),
+    name='encoder_mask',
+)(encoder_inputs)
+attention_weights = Softmax(axis=-1, name='attention_weights')(
+    attention_scores, mask=encoder_mask
+)
+attention_out = Dot(axes=[2, 1], name='attention_context')(
+    [attention_weights, encoder_outputs]
+)
+```

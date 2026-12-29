@@ -1,0 +1,18 @@
+Run this command in your terminal to inspect the first 200 bytes of `AriaPark.pdf` (15 seconds):
+
+```bash
+python -c "print(open('AriaPark.pdf', 'rb').read(200))"
+```
+
+**Current state:** `AriaPark.pdf` downloads, but Adobe Acrobat cannot open it.
+
+**Error breakdown:**
+1. **Location:** `requests.get(full_url)` in your Python script.
+2. **Cause:** `requests` does not have your Microsoft Edge login session, so Power BI returns the HTML sign-in page instead of the PDF, and your script saves that HTML as `AriaPark.pdf`.
+3. **Fix:** Authenticate the request using either Edge browser automation (Playwright) or the Power BI REST API (`msal` + `ExportTo`).
+
+**Two paths forward (2–5 minutes to set up):**
+1. **Edge automation (Playwright):** Reuses your existing Edge sign-in without Azure admin setup.
+2. **Power BI REST API (`ExportTo`):** Downloads directly via `requests`, requires an Azure AD Client ID with `Report.Read.All` permission.
+
+**Next action (under 2 minutes):** Run the `python -c` command above, confirm you see `<!DOCTYPE html` or `<html`, and reply with whether you want to use **Edge automation** or have an **Azure AD Client ID** for the REST API.

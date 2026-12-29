@@ -1,0 +1,18 @@
+`aws lambda get-function-configuration --function-name <FUNCTION_NAME> --query '[MemorySize, Runtime]'`
+
+Current state: Reviewing Node.js AWS Lambda memory-to-performance mechanics (no benchmark run yet).
+
+How memory setting affects a Node.js Lambda (max 5 mechanics):
+1. **CPU scales linearly with memory:** 1,769 MB equals 1 full vCPU; below that you get fractional CPU, which slows down JSON parsing, TLS handshakes, and cold-start `require()`/`import` initialization.
+2. **Single-thread ceiling (~1,769 MB):** The Node.js event loop uses 1 core, so raising memory past 1,769 MB only speeds up CPU work if you use `worker_threads`, child processes, or `libuv` background threads (`fs`, `crypto`, `zlib`, `dns`).
+3. **V8 garbage collection:** Higher memory increases V8's heap limit, reducing GC pause frequency and preventing out-of-memory kills during bursty allocations.
+4. **Network throughput:** Network bandwidth scales up with memory allocation, speeding up large DynamoDB, S3, or external API payloads.
+5. **Cost-performance sweet spot:** Doubling memory halves CPU-bound duration, often making higher memory (e.g., 512 MB–1,769 MB) equal or cheaper in GB-seconds than 128 MB.
+
+Test your function's actual bottleneck in under 2 minutes:
+1. Invoke your function once at its current memory setting (~10 seconds).
+2. Read the CloudWatch `REPORT` log line and compare `Duration`, `Init Duration`, and `Max Memory Used` (~30 seconds).
+3. Run a test at `1769` MB to isolate CPU vs. I/O latency (~1 minute):
+`aws lambda update-function-configuration --function-name <FUNCTION_NAME> --memory-size 1769`
+
+Next action (< 2 minutes): Run the `get-function-configuration` command at the top with your function name to record your baseline `MemorySize`.

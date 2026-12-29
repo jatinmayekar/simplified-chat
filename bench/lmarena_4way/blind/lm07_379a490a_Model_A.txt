@@ -1,0 +1,32 @@
+To find the reduced density matrix of the second qubit (let's label the first qubit as $A$ and the second qubit as $B$), we first write the full density matrix of the system, $\rho_{AB} = \ket{\psi}\bra{\psi}$, and then take the partial trace over the first qubit:
+
+$$\rho_B = \operatorname{Tr}_A(\rho_{AB}) = \bra{0}_A \rho_{AB} \ket{0}_A + \bra{1}_A \rho_{AB} \ket{1}_A$$
+
+### Step 1: Group the state by the first qubit's basis
+We can rewrite $\ket{\psi}$ by factoring out the basis states $\ket{0}_A$ and $\ket{1}_A$:
+
+$$\ket{\psi} = \frac{1}{\sqrt{3}} \Big[ \ket{0}_A \big(\ket{0}_B + \ket{1}_B\big) + \ket{1}_A \ket{0}_B \Big]$$
+
+### Step 2: Project onto the basis states of qubit $A$
+Define the unnormalized conditional states of qubit $B$ corresponding to $\ket{0}_A$ and $\ket{1}_A$:
+
+$$\bra{0}_A \ket{\psi} = \frac{1}{\sqrt{3}} (\ket{0}_B + \ket{1}_B)$$
+$$\bra{1}_A \ket{\psi} = \frac{1}{\sqrt{3}} \ket{0}_B$$
+
+### Step 3: Sum the outer products to get $\rho_B$
+Using $\rho_B = (\bra{0}_A \ket{\psi})(\bra{\psi}\ket{0}_A) + (\bra{1}_A \ket{\psi})(\bra{\psi}\ket{1}_A)$:
+
+$$\rho_B = \frac{1}{3} (\ket{0} + \ket{1})(\bra{0} + \bra{1}) + \frac{1}{3} \ket{0}\bra{0}$$
+
+Expanding the first term:
+
+$$\rho_B = \frac{1}{3} \big(\ket{0}\bra{0} + \ket{0}\bra{1} + \ket{1}\bra{0} + \ket{1}\bra{1}\big) + \frac{1}{3}\ket{0}\bra{0}$$
+
+Combining like terms gives:
+
+$$\rho_B = \frac{1}{3} \big(2\ket{0}\bra{0} + \ket{0}\bra{1} + \ket{1}\bra{0} + \ket{1}\bra{1}\big)$$
+
+### Matrix Representation
+In the computational basis $\{\ket{0}, \ket{1}\}$, the reduced density matrix of the second qubit is:
+
+$$\rho_B = \frac{1}{3} \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$$

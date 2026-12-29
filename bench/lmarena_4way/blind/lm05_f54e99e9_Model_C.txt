@@ -1,0 +1,9 @@
+In AWS Lambda, memory configuration directly controls CPU power and network bandwidth, not just RAM. Increasing memory speeds up Node.js execution, especially for CPU-bound work and cold starts, until you saturate a single vCPU at 1,769 MB.
+
+1. **Proportional CPU and network:** Lambda scales CPU and network throughput linearly with memory, from 128 MB up to 10,240 MB (6 vCPUs).
+2. **Single-thread ceiling at 1,769 MB:** Node.js runs JavaScript on one main thread. Beyond 1,769 MB (1 vCPU), standard JS gains little speed unless you use `worker_threads` or multi-threaded native addons (such as `sharp` or `libuv` tasks).
+3. **Faster cold starts:** Extra CPU power accelerates module imports, code parsing, and AWS SDK initialization during cold starts.
+4. **Reduced V8 garbage collection:** Higher memory expands the V8 heap, which cuts garbage collection pauses and prevents out-of-memory crashes.
+5. **Cost-to-performance balance:** Doubling memory doubles the per-millisecond price, so cutting execution time in half keeps total cost flat—or lowers it.
+
+For I/O-bound Node.js functions waiting on databases or external APIs, extra memory gives minimal speedup beyond reduced cold-start and TLS overhead. For compute-heavy workloads, use a tool like AWS Lambda Power Tuning to find the lowest-cost memory tier.

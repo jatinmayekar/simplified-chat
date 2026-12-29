@@ -1,0 +1,16 @@
+6/8 folk jig in G major. AABB structure, range F#4 to G5.
+
+```abc
+X:1
+T:Stone Fire Jig
+R:jig
+M:6/8
+L:1/8
+K:G
+|: G2B dBG | c2e efg | dBG GFG | A2B cBA |
+   G2B dBG | c2e efg | dBG cAF | G3 G3 :|
+|: g2d B2d | gfe dBG | c2e dBG | A2B cBA |
+   g2d B2d | gfe dBG | cde dBG | cAF G3 :|
+```
+
+`X:1` sets tune index. `M:6/8` and `L:1/8` group six eighth notes per bar. `|:` and `:|` mark section repeats.

@@ -1,0 +1,29 @@
+`pip install sentence-transformers pillow numpy`
+
+State: 0/3 steps completed — dependencies not installed and search script not created yet.
+
+1. Run the `pip install` command above in your project environment (~1 min).
+2. Save the following as `find_closest.py` with your actual `dataset_paths` and `query_path` (~2 min):
+```python
+from PIL import Image
+import numpy as np
+from sentence_transformers import SentenceTransformer
+
+model = SentenceTransformer("clip-ViT-B-32")
+
+def embed(path):
+    vec = model.encode(Image.open(path).convert("RGB"))
+    return vec / np.linalg.norm(vec)
+
+dataset_paths = ["img1.png", "img2.png"]
+query_path = "query.png"
+
+db_vecs = np.vstack([embed(p) for p in dataset_paths])
+q_vec = embed(query_path)
+
+best_idx = int(np.argmax(db_vecs @ q_vec))
+print("Closest:", dataset_paths[best_idx])
+```
+3. Run `python find_closest.py` to print the closest image path (~30 sec for <100 images on CPU).
+
+Next action (~1 min): Run `pip install sentence-transformers pillow numpy` in your terminal.

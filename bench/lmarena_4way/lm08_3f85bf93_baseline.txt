@@ -1,0 +1,33 @@
+Here is a slow, melancholic chord progression in the key of C major. 
+
+**Suggested Tempo:** 60–65 BPM (very slow)  
+**Time Signature:** 4/4 (one chord per bar)
+
+### The Progression
+**| Cmaj7 | Em7 | Fmaj7 | Fm6 |**
+
+*(If `Fm6` feels tricky to play, you can substitute a standard **Fm** chord—it will still give you the same heartbreaking shift.)*
+
+---
+
+### Why It Sounds Sad
+* **Cmaj7 & Fmaj7:** Using major 7th chords instead of plain triads softens the brightness of a major key, giving it a wistful, nostalgic ache.
+* **Em7:** Moving to the `iii` chord creates a gentle, drifting feeling rather than a strong, happy drive forward.
+* **Fm6 (the secret ingredient):** This chord is borrowed from the parallel key of C minor. Dropping from `Fmaj7` (which has an **A** natural) to `Fm6` (which lowers it to an **A♭**) creates a classic "gut-punch" sensation of longing before resolving softly back to `Cmaj7`.
+
+---
+
+### How to Play It
+* **On Piano:** Play the root note softly in the left hand (or octaves for depth) and slowly arpeggiate (roll) the rest of the chord upward in the right hand. Use the sustain pedal generously, changing it cleanly on each new chord.
+  * **Cmaj7:** C – G – B – E
+  * **Em7:** E – G – B – D
+  * **Fmaj7:** F – C – E – A
+  * **Fm6:** F – C – D – A♭
+* **On Guitar:** Fingerpick the chords slowly instead of strumming. Let the open strings ring out as much as possible.
+  * **Cmaj7:** `x-3-2-0-0-0`
+  * **Em7:** `0-2-2-0-3-0` (or `0-2-0-0-0-0`)
+  * **Fmaj7:** `1-x-3-2-1-0` (or `x-x-3-2-1-0`)
+  * **Fm6:** `1-x-0-1-1-x` (or simple **Fm**: `x-x-3-1-1-1`)
+
+### Optional Ending
+When you want to end the song, play the progression through one last time and linger on a final, quiet **Cadd9** (`C – D – E – G`) to leave it feeling unresolved and bittersweet.
