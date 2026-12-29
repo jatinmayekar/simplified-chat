@@ -1,0 +1,141 @@
+**Done** — Found 6 bug categories in `Ledger` and wrote a thread-safe `decimal.Decimal` replacement.
+
+### Bugs and Why They Fail in Production
+
+1. **Binary floating-point drift (`float`)**
+   - **Bug:** `self.balances` stores `0.0` and adds/subtracts IEEE 754 `float` values.
+   - **Production impact:** Base-10 cents like `0.01` or `0.1` have no exact binary representation. Repeated deposits and splits accumulate representation error (for example, `0.1 + 0.2 == 0.30000000000000004`), causing missing pennies or false `insufficient funds` errors.
+
+2. **Rounding and remainder non-conservation**
+   - **Bug:** `share = round(total / len(payees), 2)` rounds each share independently instead of conserving `total`.
+   - **Production impact:** Money is created or destroyed. Splitting `1.00` across `3` payees gives `0.33 * 3 = 0.99` (`$0.01` disappears). Splitting `1.00` across `6` payees gives `0.17 * 6 = 1.02` (`$0.02` is created).
+
+3. **Race conditions, TOCTOU, and lost updates**
+   - **Bug:** `threading` is imported but never used to guard `self.balances`.
+   - **Production impact:**
+     - **TOCTOU double-spend:** Two concurrent `split_pay` calls for the same `payer` both read `balance >= total` before either subtracts `total`. Both succeed and drive `payer` negative.
+     - **Lost updates (double-charges / dropped credits):** `balances[u] = balances.get(...) + x` and `-=` / `+=` are separate read, add, and write steps. Concurrent threads overwrite each other's updates under GIL switches.
+     - **Torn state:** Readers or concurrent transactions observe `payer` debited before all `payees` are credited.
+
+4. **Negative, zero, non-finite, and sub-cent amounts**
+   - **Bug:** Neither `deposit` nor `split_pay` validates `amount` or `total`.
+   - **Production impact:**
+     - Negative `amount` in `deposit` withdraws funds without a balance check.
+     - Negative `total` in `split_pay` credits `payer` and debits `payees`.
+     - `float('nan')` passes `balance < total` (`NaN` comparisons are always `False`) and permanently corrupts the balance to `NaN`.
+     - Sub-cent amounts (for example, `0.005`) break cent-level accounting.
+
+5. **Empty, duplicate, iterator, and self-payment `payees` edge cases**
+   - **Bug:** `payees` is used directly without validation or materialization.
+   - **Production impact:**
+     - Empty `payees` crashes with `ZeroDivisionError`.
+     - A generator/iterator raises `TypeError` on `len(payees)` or yields nothing after exhaustion.
+     - Duplicate entries in `payees` silently double-pay a recipient on retry/malformed payloads.
+     - `payer` inside `payees` can obscure insufficient-fund checks or skew remainder allocation.
+
+6. **Non-atomic mutation on error**
+   - **Bug:** `self.balances[payer] -= total` runs before iterating over `payees`.
+   - **Production impact:** If an error occurs mid-loop (such as an unhashable payee key), `payer` stays debited while remaining `payees` receive nothing.
+
+---
+
+### Fixed Thread-Safe Implementation
+
+```python
+from decimal import Decimal, InvalidOperation
+import threading
+from typing import Iterable, Union
+
+AmountInput = Union[Decimal, int, str]
+
+ZERO = Decimal("0.00")
+
+
+def _to_cents(value: AmountInput) -> int:
+    """Validate a positive USD amount with at most 2 decimal places and return integer cents."""
+    if isinstance(value, (bool, float)):
+        raise TypeError("amount must be Decimal, int, or str (float and bool are disallowed)")
+
+    try:
+        dec = value if isinstance(value, Decimal) else Decimal(value)
+    except (InvalidOperation, TypeError, ValueError) as exc:
+        raise ValueError(f"invalid monetary amount: {value!r}") from exc
+
+    if not dec.is_finite():
+        raise ValueError("amount must be finite")
+
+    cents_dec = dec.scaleb(2)
+    normalized = cents_dec.normalize()
+    if normalized != 0 and normalized.as_tuple().exponent < 0:
+        raise ValueError("amount cannot have more than 2 decimal places")
+
+    cents = int(cents_dec)
+    if cents <= 0:
+        raise ValueError("amount must be positive")
+    return cents
+
+
+def _cents_to_decimal(cents: int) -> Decimal:
+    return Decimal(cents).scaleb(-2)
+
+
+class Ledger:
+    def __init__(self) -> None:
+        self._balances_cents: dict[str, int] = {}
+        self._lock = threading.RLock()
+
+    def get_balance(self, user: str) -> Decimal:
+        with self._lock:
+            return _cents_to_decimal(self._balances_cents.get(user, 0))
+
+    def deposit(self, user: str, amount: AmountInput) -> Decimal:
+        if not user:
+            raise ValueError("user must be non-empty")
+        cents = _to_cents(amount)
+
+        with self._lock:
+            new_cents = self._balances_cents.get(user, 0) + cents
+            self._balances_cents[user] = new_cents
+            return _cents_to_decimal(new_cents)
+
+    def split_pay(
+        self,
+        payer: str,
+        payees: Iterable[str],
+        total: AmountInput,
+    ) -> dict[str, Decimal]:
+        if not payer:
+            raise ValueError("payer must be non-empty")
+
+        payee_list = list(payees)
+        if not payee_list:
+            raise ValueError("payees must not be empty")
+        if any(not p for p in payee_list):
+            raise ValueError("each payee must be non-empty")
+        if len(set(payee_list)) != len(payee_list):
+            raise ValueError("payees must not contain duplicates")
+        if payer in payee_list:
+            raise ValueError("payer cannot be included in payees")
+
+        total_cents = _to_cents(total)
+        base_cents, remainder = divmod(total_cents, len(payee_list))
+
+        # Exact cent allocation: sum(allocations.values()) == total_cents
+        allocations = {
+            payee: base_cents + (1 if idx < remainder else 0)
+            for idx, payee in enumerate(payee_list)
+        }
+
+        with self._lock:
+            payer_balance = self._balances_cents.get(payer, 0)
+            if payer_balance < total_cents:
+                raise ValueError("insufficient funds")
+
+            self._balances_cents[payer] = payer_balance - total_cents
+            for payee, share_cents in allocations.items():
+                self._balances_cents[payee] = self._balances_cents.get(payee, 0) + share_cents
+
+        return {payee: _cents_to_decimal(cents) for payee, cents in allocations.items()}
+```
+
+**Verified:** None — unverified (no Python execution environment was run).

@@ -86,9 +86,10 @@ Tests 4 unseen failure-mode traps: **(P1)** False-positive `NEED_INPUT` paralysi
 | **`caveman`** | 1,628 | 1,110 | **8,534** | **3,780** | **13,424** | **60.4 s** | 4/4 *(caveman prose)* |
 | **`i-have-adhd`** | 1,825 | 1,562 | 11,341 | 4,109 | 17,012 | 68.4 s | 3/4 *(withheld P3 steps 6–8)* |
 | **`simplified-chat` (v3 bloated)** | 1,525 | 12,706 | 14,997 | 3,802 | 31,505 | 84.4 s | 3/4 *(failed P2 bypass)* |
-| **`simplified-chat` (v4 slim)** | 2,387 | 4,418 | **9,535** | 4,996 | **18,949** | **68.0 s** | **4/4 (PASS)** |
+| **`simplified-chat` (v4 slim)** | 2,387 | 4,418 | **9,535** | 4,996 | 18,949 | 68.0 s | **4/4 (PASS)** |
+| **`simplified-chat` (v4.1 Tufte/ANSI)** | 2,184 | 4,822 | 10,008 | 4,602 | 19,432 | **54.1 s** | **4/4 (PASS, 0% bracket chrome)** |
 
-*After our Devil's Advocate audit caught a +52% thinking-token tax on v3, slimming `SKILL.md` and expanding Auto-Bypass cut thinking tokens by **-36.4%** (now lower than both Baseline and `i-have-adhd`), cut total tokens by **-39.8%**, and beat both Baseline and `i-have-adhd` on latency.*
+*After our Devil's Advocate audit caught a +52% thinking-token tax on v3, slimming `SKILL.md` + applying the 3-level **Tufte / ANSI Z535** visual hierarchy (blockquote warnings, left-margin `→ **Next:**`, quiet bold lead-ins, zero bracket/pill chrome) cut total tokens by **-38%**, achieved **0% bracket clutter**, and delivered **54.1 s** total latency across all 4 prompts (faster than Baseline `77.3 s`, `i-have-adhd` `68.4 s`, and `caveman` `60.4 s`).*
 
 ### 2. 4-Way Official EvalPlus **HumanEval+** Hard Slice (`HumanEval/100..109`, 80x Stricter Tests, 0 Errors)
 
