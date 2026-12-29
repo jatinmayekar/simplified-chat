@@ -1,0 +1,50 @@
+[
+  {
+    "prompt": "p1_false_positive_paralysis",
+    "condition": "simplified-chat-slim",
+    "words": 232,
+    "prompt_tokens": 1075,
+    "output_tokens": 694,
+    "thought_tokens": 2375,
+    "total_tokens": 4144,
+    "elapsed_ms": 13572,
+    "has_status_block": false,
+    "has_need_input": false
+  },
+  {
+    "prompt": "p2_nuanced_human_advice",
+    "condition": "simplified-chat-slim",
+    "words": 985,
+    "prompt_tokens": 1084,
+    "output_tokens": 1443,
+    "thought_tokens": 407,
+    "total_tokens": 2934,
+    "elapsed_ms": 12183,
+    "has_status_block": false,
+    "has_need_input": false
+  },
+  {
+    "prompt": "p3_rule_conflict_8steps",
+    "condition": "simplified-chat-slim",
+    "words": 275,
+    "prompt_tokens": 1040,
+    "output_tokens": 793,
+    "thought_tokens": 2279,
+    "total_tokens": 4112,
+    "elapsed_ms": 12356,
+    "has_status_block": false,
+    "has_need_input": false
+  },
+  {
+    "prompt": "p4_subtle_code_bug",
+    "condition": "simplified-chat-slim",
+    "words": 895,
+    "prompt_tokens": 1219,
+    "output_tokens": 2066,
+    "thought_tokens": 4474,
+    "total_tokens": 7759,
+    "elapsed_ms": 29866,
+    "has_status_block": true,
+    "has_need_input": false
+  }
+]

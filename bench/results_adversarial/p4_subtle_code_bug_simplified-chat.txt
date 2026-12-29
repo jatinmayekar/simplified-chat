@@ -1,0 +1,126 @@
+**Status:** DONE
+
+## Findings
+
+1. **Floating-point precision (`float`):**
+   - `Ledger` stores balances as binary `float` values.
+   - Binary floats cannot represent base-10 cents like `0.10` exactly.
+   - Under production load, repeated additions drift and lose or create pennies.
+
+2. **Rounding and remainder conservation:**
+   - `round(total / len(payees), 2)` rounds each share independently without conserving the total.
+   - Splitting `10.00` across 3 payees credits `9.99`, so `$0.01` disappears.
+   - Splitting `10.00` across 6 payees credits `10.02`, creating `$0.02` from nothing.
+
+3. **Concurrency races (`TOCTOU`, lost updates, non-atomic writes):**
+   - The code imports `threading`, but it never guards `self.balances` with a `Lock`.
+   - Concurrent requests pass the balance check together (`TOCTOU`), causing overdrafts or double-charges.
+   - Unsynchronized read-modify-write updates overwrite each other, dropping deposits and split credits.
+   - An error inside the payee loop leaves `payer` debited without full payee credits.
+
+4. **Input and edge-case flaws:**
+   - **Empty or non-list `payees`:** An empty list raises `ZeroDivisionError`; a generator fails on `len()`, and a `str` splits into characters.
+   - **Negative, zero, or `NaN` amounts:** Negative amounts reverse transfers, and `NaN` bypasses `<` balance checks.
+   - **Duplicate or self-pay `payees`:** Duplicate IDs double-credit a payee, and `payer` in `payees` creates ambiguous self-transfers.
+   - **Sub-cent or `bool` inputs:** Fractional cents break exact accounting, and `bool` passes `int` checks in Python.
+
+## Fixed Implementation
+
+```python
+from decimal import Decimal, InvalidOperation, ROUND_HALF_EVEN
+import threading
+from typing import Dict, Iterable, Union
+
+AmountInput = Union[Decimal, int, str]
+
+CENT = Decimal("0.01")
+ZERO = Decimal("0.00")
+
+
+class Ledger:
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._balances: Dict[str, Decimal] = {}
+
+    @staticmethod
+    def _validate_user(user: str) -> str:
+        if not isinstance(user, str) or not user.strip():
+            raise ValueError("user must be a non-empty string")
+        return user
+
+    @staticmethod
+    def _parse_usd(amount: AmountInput) -> Decimal:
+        if isinstance(amount, (bool, float)):
+            raise TypeError("amount must be Decimal, int, or str, not bool or float")
+        try:
+            value = amount if isinstance(amount, Decimal) else Decimal(amount)
+        except (InvalidOperation, TypeError, ValueError) as exc:
+            raise ValueError(f"invalid USD amount: {amount!r}") from exc
+
+        if not value.is_finite():
+            raise ValueError("amount must be finite")
+        if value <= ZERO:
+            raise ValueError("amount must be positive")
+
+        quantized = value.quantize(CENT, rounding=ROUND_HALF_EVEN)
+        if quantized != value:
+            raise ValueError("amount cannot have fractional cents")
+        return quantized
+
+    def balance(self, user: str) -> Decimal:
+        user = self._validate_user(user)
+        with self._lock:
+            return self._balances.get(user, ZERO)
+
+    def deposit(self, user: str, amount: AmountInput) -> Decimal:
+        user = self._validate_user(user)
+        usd = self._parse_usd(amount)
+        with self._lock:
+            new_balance = self._balances.get(user, ZERO) + usd
+            self._balances[user] = new_balance
+            return new_balance
+
+    def split_pay(
+        self,
+        payer: str,
+        payees: Iterable[str],
+        total: AmountInput,
+    ) -> Dict[str, Decimal]:
+        payer = self._validate_user(payer)
+        usd_total = self._parse_usd(total)
+
+        if isinstance(payees, (str, bytes)):
+            raise TypeError("payees must be an iterable of user IDs, not str or bytes")
+
+        payee_list = [self._validate_user(p) for p in payees]
+        if not payee_list:
+            raise ValueError("payees must not be empty")
+        if len(set(payee_list)) != len(payee_list):
+            raise ValueError("payees must not contain duplicates")
+        if payer in payee_list:
+            raise ValueError("payer cannot appear in payees")
+
+        # Distribute indivisible remainder cents deterministically so sum(shares) == usd_total.
+        total_cents = int((usd_total / CENT).to_integral_exact())
+        base_cents, remainder_cents = divmod(total_cents, len(payee_list))
+
+        shares: Dict[str, Decimal] = {}
+        for idx, payee in enumerate(payee_list):
+            cents = base_cents + (1 if idx < remainder_cents else 0)
+            shares[payee] = Decimal(cents) * CENT
+
+        with self._lock:
+            payer_balance = self._balances.get(payer, ZERO)
+            if payer_balance < usd_total:
+                raise ValueError("insufficient funds")
+
+            self._balances[payer] = payer_balance - usd_total
+            for payee, share in shares.items():
+                self._balances[payee] = self._balances.get(payee, ZERO) + share
+
+        return shares
+```
+
+**Proof:** NONE (UNVERIFIED)
+
+**Next:** `[TEST]` Run unit tests and concurrent thread stress tests against `Ledger.split_pay`.

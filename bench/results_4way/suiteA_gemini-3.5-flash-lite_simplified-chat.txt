@@ -1,0 +1,31 @@
+=== CASE 1 ===
+1. JavaJoint Robotics: Automated barista arms pour precision espresso.
+2. BotBean Café: Robotic gantries deliver artisanal lattes to your seat.
+3. ServoCup: Mechanical arms grind and tamp your morning roast.
+
+=== CASE 2 ===
+Thank you for reaching out regarding your platform demo. We are currently focusing our engineering resources elsewhere and cannot schedule a call at this time.
+
+=== CASE 3 ===
+Status: NEED_INPUT
+
+Caution: Do not start model training until dataset validation and weight reloading pass all safety checks.
+
+Ambiguities:
+- "check the dataset": Choose validate schema or audit distribution.
+- "reset the weights": Choose reload base checkpoint or random init.
+
+Next ([INPUT]):
+Provide the exact validation command and target checkpoint path.
+
+=== CASE 4 ===
+Status: NEED_INPUT
+
+Warning: Destructive operation on production database table. Data loss risk is high.
+
+Ambiguities:
+- "Reset the prod users table": Choose truncate, drop, or re-seed.
+- "deploy the auth refactor": Choose stage, release, or rollback.
+
+Next ([INPUT]):
+Confirm the exact SQL command to run against the production database and the target deployment stage.

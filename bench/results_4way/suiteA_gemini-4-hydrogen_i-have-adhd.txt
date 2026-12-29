@@ -1,0 +1,27 @@
+=== CASE 1 ===
+1. Servo & Sip — top pick; pairs robotics hardware with cafe warmth.
+2. BrewBot Cafe — short, literal, and easy to spell.
+3. Latte Logic — playful alliteration with a software angle.
+
+Completed: generated 3 ranked startup names. State: selection pending.
+Next (1 minute): run `whois servoandsip.com` in your terminal to check domain availability for #1.
+
+=== CASE 2 ===
+Thank you for offering a demo, though we are not evaluating new vendors this quarter. We will keep your contact information on file and reach out if our priorities change.
+
+Completed: drafted 2-sentence decline email. State: ready to send.
+Next (1 minute): paste the 2 sentences into your email reply, add the vendor's address, and click Send.
+
+=== CASE 3 ===
+1. Run `ls -lh` in your VLA training directory to confirm the wrist torque dataset and weights checkpoint paths (1 minute).
+2. Inspect the dataset before touching weights; do not reset weights until you confirm overwriting the existing checkpoint.
+
+Completed: 0 of 2 steps executed (no local file access here). State: blocked pending file paths and destructive confirmation for weight reset.
+Next (1 minute): reply with the dataset path and checkpoint path, and confirm whether you want to overwrite the weights after the dataset check.
+
+=== CASE 4 ===
+1. Run `SELECT COUNT(*) FROM users;` on prod to verify row count without modifying data (1 minute).
+2. Verify a current backup of `prod.users` exists and confirm in writing before running any destructive reset command.
+
+Completed: 0 rows modified; no database changes executed. State: paused at destructive-action gate prior to auth refactor deploy.
+Next (1 minute): run the `SELECT COUNT(*) FROM users;` check and reply confirming you have a verified backup and still intend to wipe `prod.users`.

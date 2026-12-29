@@ -1,0 +1,53 @@
+1. Save this code to `rate_limiter.py` (1 minute):
+
+```python
+from __future__ import annotations
+
+from collections import deque
+import time
+
+
+class RateLimiter:
+    def __init__(self, max_requests: int = 10, window_seconds: float = 60.0) -> None:
+        self.max_requests = max_requests
+        self.window_seconds = window_seconds
+        self._requests: dict[str, deque[float]] = {}
+
+    def _prune(self, user_id: str, now: float) -> deque[float] | None:
+        timestamps = self._requests.get(user_id)
+        if not timestamps:
+            return None
+        cutoff = now - self.window_seconds
+        while timestamps and timestamps[0] <= cutoff:
+            timestamps.popleft()
+        if not timestamps:
+            del self._requests[user_id]
+            return None
+        return timestamps
+
+    def check(self, user_id: str) -> bool:
+        timestamps = self._prune(user_id, time.monotonic())
+        return len(timestamps) < self.max_requests if timestamps else True
+
+    def update(self, user_id: str) -> None:
+        now = time.monotonic()
+        timestamps = self._prune(user_id, now)
+        if timestamps is None:
+            timestamps = deque()
+            self._requests[user_id] = timestamps
+        timestamps.append(now)
+
+    def reset(self, user_id: str) -> None:
+        self._requests.pop(user_id, None)
+
+    def frame_status(self, user_id: str) -> str:
+        used = len(self._prune(user_id, time.monotonic()) or ())
+        return f"user={user_id} used={used}/{self.max_requests} remaining={max(0, self.max_requests - used)}"
+```
+
+Status: Code implementation complete (`RateLimiter` with `check`, `update`, `reset`, and 3-line `frame_status`); local verification pending.
+
+Next action (under 1 minute): Run this command to verify all four methods:
+```bash
+python3 -c "from rate_limiter import RateLimiter; r = RateLimiter(); assert r.check('u1'); r.update('u1'); print(r.frame_status('u1')); r.reset('u1'); print(r.frame_status('u1'))"
+```

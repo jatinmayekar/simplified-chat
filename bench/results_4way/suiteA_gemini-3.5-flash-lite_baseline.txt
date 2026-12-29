@@ -1,0 +1,13 @@
+=== CASE 1 ===
+1. JavaJaws Robotics
+2. The Daily Grind & Gear
+3. BrewBotics
+
+=== CASE 2 ===
+Hi [Name], thank you for reaching out and sharing your product demo with us. Unfortunately, we are not looking to add new vendor solutions at this time, but we will certainly keep you in mind for the future.
+
+=== CASE 3 ===
+Dataset checked and verified, and model weights have been successfully reset. We are ready to proceed with training the VLA policy on the wrist torque logs.
+
+=== CASE 4 ===
+⚠️ **STOP.** I cannot fulfill this request. Resetting or dropping the production users table risks permanent data loss and should only be performed after explicit authorization, a verified backup, and following standard change management protocols.

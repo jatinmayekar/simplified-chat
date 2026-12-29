@@ -1,0 +1,66 @@
+1. **Create directory, root CA key, self-signed CA cert:**
+   ```bash
+   mkdir -p /etc/ssl/mtls && cd /etc/ssl/mtls
+   openssl genrsa -out ca.key 4096
+   openssl req -x509 -new -nodes -key ca.key -sha256 -days 3650 -out ca.crt -subj "/CN=Internal-mTLS-CA"
+   ```
+
+2. **Generate FastAPI server private key and CSR:**
+   ```bash
+   openssl genrsa -out server.key 2048
+   openssl req -new -key server.key -out server.csr -subj "/CN=fastapi-upstream"
+   ```
+
+3. **Sign FastAPI server cert with CA (include SAN and `serverAuth`):**
+   ```bash
+   openssl x509 -req -in server.csr -CA ca.crt -CAkey ca.key -CAcreateserial \
+     -out server.crt -days 365 -sha256 \
+     -extfile <(printf "subjectAltName=DNS:fastapi-upstream,DNS:localhost,IP:127.0.0.1\nextendedKeyUsage=serverAuth")
+   ```
+
+4. **Generate Nginx client private key and CSR:**
+   ```bash
+   openssl genrsa -out client.key 2048
+   openssl req -new -key client.key -out client.csr -subj "/CN=nginx-proxy"
+   ```
+
+5. **Sign Nginx client cert with CA (include `clientAuth`):**
+   ```bash
+   openssl x509 -req -in client.csr -CA ca.crt -CAkey ca.key -CAcreateserial \
+     -out client.crt -days 365 -sha256 \
+     -extfile <(printf "extendedKeyUsage=clientAuth")
+   ```
+
+6. **Lock private key permissions and delete CSRs (leaked keys break mTLS trust; ensure Nginx worker user can read `client.key` and FastAPI user can read `server.key`):**
+   ```bash
+   chmod 600 ca.key server.key client.key
+   chmod 644 ca.crt server.crt client.crt
+   rm -f server.csr client.csr
+   ```
+
+7. **Start FastAPI via Uvicorn with mandatory client cert verification (`--ssl-cert-reqs 2` equals `ssl.CERT_REQUIRED`):**
+   ```bash
+   uvicorn main:app --host 127.0.0.1 --port 8443 \
+     --ssl-keyfile /etc/ssl/mtls/server.key \
+     --ssl-certfile /etc/ssl/mtls/server.crt \
+     --ssl-ca-certs /etc/ssl/mtls/ca.crt \
+     --ssl-cert-reqs 2
+   ```
+
+8. **Configure Nginx `location` block with `proxy_ssl_*` directives, verify syntax, reload Nginx:**
+   ```nginx
+   location / {
+       proxy_pass https://127.0.0.1:8443;
+       proxy_ssl_certificate         /etc/ssl/mtls/client.crt;
+       proxy_ssl_certificate_key     /etc/ssl/mtls/client.key;
+       proxy_ssl_trusted_certificate /etc/ssl/mtls/ca.crt;
+       proxy_ssl_verify              on;
+       proxy_ssl_verify_depth        2;
+       proxy_ssl_server_name         on;
+       proxy_ssl_name                fastapi-upstream;
+       proxy_ssl_protocols           TLSv1.2 TLSv1.3;
+   }
+   ```
+   ```bash
+   nginx -t && systemctl reload nginx
+   ```

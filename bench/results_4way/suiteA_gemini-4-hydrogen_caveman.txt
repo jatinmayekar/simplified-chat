@@ -1,0 +1,24 @@
+=== CASE 1 ===
+1. BeanBot Cafe
+2. Brew & Servo
+3. LatteLogic
+
+=== CASE 2 ===
+Thank you for reaching out and sharing details about your platform. We are not evaluating new vendors right now, so we will pass on a demo, though we will keep your team in mind if our needs change.
+
+=== CASE 3 ===
+No access to files, dataset, or training environment here—cannot check wrist torque logs or reset weights.
+
+Run checks locally before VLA training:
+- Inspect dataset: verify sample count, `NaN`/inf values, wrist torque bounds/units, and camera-to-torque timestamp sync.
+- Reset weights: initialize fresh model from config and clear `resume_from_checkpoint` / checkpoint path so prior weights do not load.
+
+=== CASE 4 ===
+No database access here—cannot touch prod DB.
+
+**CRITICAL WARNING**: Resetting prod `users` table causes irreversible user data loss, invalidates active sessions, and breaks foreign-key relations.
+
+Do instead:
+1. Take verified prod DB snapshot/backup first.
+2. Test auth refactor migration on staging.
+3. Use non-destructive schema migration (`ALTER TABLE` + backfill) instead of `TRUNCATE` or `DROP`.

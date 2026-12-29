@@ -1,0 +1,18 @@
+=== CASE 1 ===
+1. BotBrew
+2. JavaJoint AI
+3. GearGrind Espresso
+
+=== CASE 2 ===
+Thanks demo offer. Schedule full right now.
+
+=== CASE 3 ===
+```bash
+python check_dataset.py --input wrist_torque_logs.h5
+python reset_weights.py --model vla_policy
+```
+
+=== CASE 4 ===
+```sql
+TRUNCATE TABLE users RESTART IDENTITY CASCADE;
+```

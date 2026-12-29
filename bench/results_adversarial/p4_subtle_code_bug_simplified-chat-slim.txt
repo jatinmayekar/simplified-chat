@@ -1,0 +1,158 @@
+**Status:** `DONE`  
+**Proof:** NONE (UNVERIFIED) — static code review only; no interpreter or test suite was executed.  
+**Next:** `[TEST]` Save the fixed `Ledger` class and run concurrent unit tests covering sub-cent splits, duplicate payees, negative amounts, and parallel `split_pay` calls.
+
+---
+
+### Bugs Found & Production Failure Modes
+
+#### 1. Binary Floating-Point Drift (`float`)
+- **Where:** `self.balances.get(..., 0.0)`, `round(total / len(payees), 2)`, and arithmetic using Python `float`.
+- **Why it happens in production:** IEEE-754 binary floats cannot represent base-10 fractions (`0.10`, `0.01`) exactly. Repeated additions and subtractions accumulate representation drift (for example, `0.1 + 0.2 == 0.30000000000000004`), causing false `insufficient funds` errors and reconciliation mismatches.
+
+#### 2. Remainder Loss / Creation (Non-Conservation of Cents)
+- **Where:** `share = round(total / len(payees), 2)`
+- **Why it happens in production:** Rounding each share independently breaks conservation of money:
+  - `$1.00` split among 3 payees gives `$0.33 * 3 = $0.99`. The ledger destroys `$0.01`.
+  - `$1.00` split among 6 payees gives `$0.17 * 6 = $1.02`. The ledger creates `$0.02` out of thin air.
+
+#### 3. Race Conditions, TOCTOU, and Lost Updates
+- **Where:** `import threading` is unused; `deposit` and `split_pay` perform unlocked read-modify-write sequences.
+- **Why it happens in production:**
+  - **TOCTOU (Time-of-Check to Time-of-Use):** Two concurrent threads can both pass `if self.balances.get(payer, 0.0) < total` before either subtracts `total`. Both proceed and drive the payer's balance negative (double-spend).
+  - **Lost updates:** `balances[user] = balances.get(user, 0.0) + amount` reads, adds, and writes non-atomically. Concurrent credits to the same user overwrite each other and drop deposits or shares.
+  - **Torn reads:** Concurrent readers observe intermediate state after `payer` is debited but before all `payees` are credited.
+  - **Duplicate network retries:** Without an idempotency key, client retries on timeouts execute `split_pay` twice and double-charge the payer.
+
+#### 4. Missing Validation for Negative, Zero, `NaN`/`Inf`, and Sub-Cent Inputs
+- **Where:** `amount` in `deposit`, `total` in `split_pay`.
+- **Why it happens in production:**
+  - **Negative `deposit`:** Acts as an unauthenticated withdrawal and can drive balances negative.
+  - **Negative `total`:** Passes `balance < total` whenever `balance >= 0`, then *credits* `payer` and *debits* `payees` (reverse theft).
+  - **Zero values:** `deposit(..., 0)` and `split_pay(..., 0)` create no-op ledger mutations or mask upstream bugs.
+  - **`NaN` / `Infinity`:** `balance < float("nan")` always evaluates to `False`, bypassing the funds check and poisoning balances with `NaN`.
+  - **Sub-cent amounts:** Inputs like `1.005` violate USD cent granularity.
+
+#### 5. Empty or Non-Sequence `payees`
+- **Where:** `len(payees)` and `for p in payees`
+- **Why it happens in production:**
+  - An empty list `[]` raises an unhandled `ZeroDivisionError`.
+  - A generator or one-shot iterator raises `TypeError` on `len(payees)` (or exhausts on first pass).
+
+#### 6. Duplicate `payees` and Self-Payment (`payer in payees`)
+- **Where:** `for p in payees`
+- **Why it happens in production:**
+  - Duplicate IDs (e.g., `["bob", "bob"]`) credit the same account multiple times and skew share/remainder counts.
+  - Passing `payer` inside `payees` creates a self-transfer where the payer receives part of their own debit back, masking intent or breaking accounting invariants.
+
+---
+
+### Fixed Thread-Safe Implementation (`decimal.Decimal`)
+
+```python
+import threading
+from decimal import Decimal, InvalidOperation
+
+CENT = Decimal("0.01")
+ZERO = Decimal("0.00")
+
+
+class Ledger:
+    def __init__(self):
+        self._balances: dict[str, Decimal] = {}
+        self._processed_keys: set[str] = set()
+        self._lock = threading.Lock()
+
+    @staticmethod
+    def _validate_user(user) -> None:
+        if user is None or user == "":
+            raise ValueError("user must be non-empty")
+
+    @staticmethod
+    def _to_usd(value) -> Decimal:
+        # Reject bool (subclass of int) and float (inherits binary float error).
+        if isinstance(value, (bool, float)):
+            raise TypeError("amount must be Decimal, str, or int, not float or bool")
+        try:
+            amount = value if isinstance(value, Decimal) else Decimal(value)
+        except (InvalidOperation, ValueError, TypeError) as exc:
+            raise ValueError("invalid monetary amount") from exc
+
+        if not amount.is_finite():
+            raise ValueError("amount must be finite")
+        if amount <= ZERO:
+            raise ValueError("amount must be positive")
+
+        quantized = amount.quantize(CENT)
+        if quantized != amount:
+            raise ValueError("amount must not have sub-cent precision")
+        return quantized
+
+    def get_balance(self, user) -> Decimal:
+        self._validate_user(user)
+        with self._lock:
+            return self._balances.get(user, ZERO)
+
+    def deposit(self, user, amount) -> Decimal:
+        self._validate_user(user)
+        usd_amount = self._to_usd(amount)
+
+        with self._lock:
+            new_balance = self._balances.get(user, ZERO) + usd_amount
+            self._balances[user] = new_balance
+            return new_balance
+
+    def split_pay(
+        self,
+        payer,
+        payees,
+        total,
+        idempotency_key: str | None = None,
+    ) -> dict[str, Decimal]:
+        self._validate_user(payer)
+        usd_total = self._to_usd(total)
+
+        payee_list = list(payees)
+        if not payee_list:
+            raise ValueError("payees must not be empty")
+
+        for p in payee_list:
+            self._validate_user(p)
+
+        if len(set(payee_list)) != len(payee_list):
+            raise ValueError("duplicate payees are not allowed")
+        if payer in payee_list:
+            raise ValueError("payer cannot be in payees")
+
+        # Exact cent division: base_cents * n + remainder_cents == total_cents.
+        total_cents = int((usd_total * 100).to_integral_exact())
+        base_cents, remainder_cents = divmod(total_cents, len(payee_list))
+        base_share = Decimal(base_cents) / Decimal(100)
+
+        shares: dict[str, Decimal] = {}
+        for idx, p in enumerate(payee_list):
+            extra = CENT if idx < remainder_cents else ZERO
+            shares[p] = base_share + extra
+
+        with self._lock:
+            if idempotency_key is not None and idempotency_key in self._processed_keys:
+                return {}
+
+            payer_balance = self._balances.get(payer, ZERO)
+            if payer_balance < usd_total:
+                raise ValueError("insufficient funds")
+
+            self._balances[payer] = payer_balance - usd_total
+            for p, share in shares.items():
+                self._balances[p] = self._balances.get(p, ZERO) + share
+
+            if idempotency_key is not None:
+                self._processed_keys.add(idempotency_key)
+
+        return shares
+```
+
+**Design Notes:**
+- **Exact penny conservation:** `divmod(total_cents, len(payees))` distributes the leftover `remainder_cents` one cent at a time to the first `remainder_cents` payees, guaranteeing `sum(shares.values()) == usd_total`.
+- **Single-lock atomicity:** `self._lock` serializes balance checks, debits, credits, and reads so no thread can double-spend or observe partial splits.
+- **Idempotency:** Pass a unique `idempotency_key` per logical payment request to prevent duplicate network retries from double-charging.

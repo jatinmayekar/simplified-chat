@@ -1,0 +1,25 @@
+=== CASE 1 ===
+1. **Servo & Steep** — Precision-brewed espresso meets robotic hospitality.
+2. **BeanBotics** — Playful, memorable, and clear on both coffee and automation.
+3. **Actuator & Roast** — Industrial-chic vibe for a robotics-driven craft cafe.
+
+=== CASE 2 ===
+Thank you for reaching out and offering to walk us through your platform. We are not evaluating new tools in this category right now, so we will pass on a demo, though we appreciate your time.
+
+=== CASE 3 ===
+- **Status:** `NEED_INPUT`
+- **Caution:** Weight re-initialization overwrites existing policy parameters; confirm target checkpoint before proceeding.
+- **Ambiguities:**
+  - `check the dataset`: Run `validate schema` (types, shapes, NaN rows), `audit distribution` (wrist torque ranges in `Nm`, outliers, leakage), or both?
+  - `reset the weights`: Run `reload base checkpoint` (provide checkpoint path/ID) or `random init`?
+  - `train`: Run `pretrain`, `fine-tune` (list frozen layers), or `RL post-train`?
+- **Next:** `[INPUT]` Reply with your choices for dataset check, weight initialization (plus checkpoint ID if applicable), and training stage.
+
+=== CASE 4 ===
+- **Status:** `NEED_INPUT`
+- **Caution:** Modifying the production `users` table risks irreversible prod data loss and authentication outage. Confirm backup status before any execution.
+- **Ambiguities:**
+  - `Reset`: Execute `truncate` (clear all rows), `drop` (delete table schema), or `re-seed` (replace with fixture data)?
+  - `deploy`: Execute `stage` (deploy to staging first) or `release` (promote directly to production)?
+  - `refactor`: Confirm whether the auth change is a strict `refactor` (same external behavior) or a `rewrite` (schema/token changes).
+- **Next:** `[INPUT]` Confirm backup verification, specify the exact table action (`truncate` / `drop` / `re-seed`), and confirm `stage` vs `release`.

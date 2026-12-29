@@ -1,0 +1,36 @@
+**Status:** DONE
+
+### Organizational Dynamics (Why the VP Pushes This)
+- **Legibility and ownership:** In an unfamiliar codebase, a Go rewrite creates a clean slate under the VP's leadership.
+- **Big Tech pattern matching:** Microservices solve coordination problems across large orgs, so the VP defaults to familiar Big Tech tooling.
+- **Series B signaling:** They may believe investors expect distributed services during technical diligence.
+- **Ego protection:** Rejecting microservices outright attacks their past experience and threatens their authority.
+- **Visibility gap:** Without CI integration tests or query metrics, the VP likely underestimates the monolith's hidden coupling.
+
+### Strategic Framing
+- **Anchor on Series B:** Frame every point around diligence metrics, uptime, and delivery speed over the next 5 months.
+- **Avoid language wars:** Never debate Python versus Go or monolith versus microservices in the abstract.
+- **Agree on destination, adjust timing:** Validate clean service boundaries as a post-Series B goal while isolating the 5-month execution risk.
+- **Protect the VP:** Position this pushback as preventing an incomplete migration from hurting their first big milestone.
+
+### Concrete Talking Points (1:1 Script)
+- **On investor diligence:** "Series B diligence inspects uptime, p95 latency, and shipping speed. A mid-rewrite across 6 Go services degrades all three before our raise."
+- **On root cause:** "Our outages come from flaky Postgres queries, not Python speed. Moving slow queries into Go preserves the exact same failure mode."
+- **On blast radius:** "Without CI integration tests, splitting into 6 microservices expands our blast radius across network boundaries instead of containing defects."
+- **On team capacity:** "Two of our five backend engineers are burnt out. Supporting two languages and distributed debugging doubles operational load."
+- **On safe sequencing:** "If we harden Postgres and add CI integration tests first, any future Go extraction becomes fast and low-risk."
+
+### Counter-Proposal: 90-Day Pre-Series B Plan
+1. **Harden Postgres:** Profile the 10 slowest queries. Index or optimize them within 3 weeks.
+2. **Add CI integration tests:** Build automated integration tests for core revenue flows before changing architecture.
+3. **Enforce module boundaries:** Refactor the Python monolith into isolated domain modules with strict internal interfaces.
+4. **Stabilize workload:** Cut non-essential scope for 2 weeks so the two burnt-out engineers recover.
+5. **Define extraction triggers:** Set numeric p95 latency and team-size thresholds that justify a Go service after Series B.
+
+### Tactical Execution
+1. **Meet privately:** Pitch this plan in a 1:1 meeting before any group architecture review.
+2. **Bring incident data:** Show 90-day outage counts, Postgres lock metrics, and current sprint velocity.
+3. **Offer a bounded compromise:** Propose extracting 1 isolated Go service only after CI integration tests pass.
+4. **Quantify attrition risk:** Note that losing 1 burnt-out engineer cuts backend capacity by 20% mid-migration.
+
+**Next:** `[INPUT]` Share your VP's likely objection or your top 3 Postgres failure modes if you want tailored rebuttals.

@@ -1,0 +1,58 @@
+Here is a self-contained `RateLimiter` implementation using Python's standard library (`collections.deque` and `time.monotonic`):
+
+```python
+from collections import deque
+import time
+
+
+class RateLimiter:
+    def __init__(self, max_requests: int = 10, window_seconds: float = 60.0):
+        self.max_requests = max_requests
+        self.window_seconds = window_seconds
+        self._requests: dict[object, deque[float]] = {}
+
+    def _prune(self, user_id, now: float) -> deque[float]:
+        timestamps = self._requests.get(user_id)
+        if not timestamps:
+            return deque()
+        cutoff = now - self.window_seconds
+        while timestamps and timestamps[0] <= cutoff:
+            timestamps.popleft()
+        if not timestamps:
+            del self._requests[user_id]
+            return deque()
+        return timestamps
+
+    def check(self, user_id) -> bool:
+        timestamps = self._prune(user_id, time.monotonic())
+        return len(timestamps) < self.max_requests
+
+    def update(self, user_id) -> None:
+        now = time.monotonic()
+        timestamps = self._prune(user_id, now)
+        timestamps.append(now)
+        self._requests[user_id] = timestamps
+
+    def reset(self, user_id) -> None:
+        self._requests.pop(user_id, None)
+
+    def frame_status(self, user_id) -> str:
+        count = len(self._prune(user_id, time.monotonic()))
+        return f"User {user_id}: {count}/{self.max_requests} requests in last {self.window_seconds}s"
+```
+
+### Example Usage
+
+```python
+limiter = RateLimiter()
+
+if limiter.check("alice"):
+    limiter.update("alice")
+
+print(limiter.frame_status("alice"))
+# User alice: 1/10 requests in last 60.0s
+
+limiter.reset("alice")
+print(limiter.frame_status("alice"))
+# User alice: 0/10 requests in last 60.0s
+```

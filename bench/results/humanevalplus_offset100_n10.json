@@ -1,0 +1,58 @@
+[
+  {
+    "model": "gemini-3.5-flash-lite",
+    "condition": "baseline",
+    "tasks": 10,
+    "passed": 9,
+    "pass_at_1_pct": 90.0,
+    "api_errors": 0,
+    "avg_output_tokens": 286.2,
+    "avg_thought_tokens": 0.0,
+    "avg_prose_words_outside_code": 0.0,
+    "avg_latency_ms": 1023,
+    "failed_tasks": [
+      "HumanEval/103"
+    ]
+  },
+  {
+    "model": "gemini-3.5-flash-lite",
+    "condition": "ste-command-v3",
+    "tasks": 10,
+    "passed": 9,
+    "pass_at_1_pct": 90.0,
+    "api_errors": 0,
+    "avg_output_tokens": 224.6,
+    "avg_thought_tokens": 0.0,
+    "avg_prose_words_outside_code": 23.8,
+    "avg_latency_ms": 962,
+    "failed_tasks": [
+      "HumanEval/108"
+    ]
+  },
+  {
+    "model": "gemini-4-hydrogen",
+    "condition": "baseline",
+    "tasks": 10,
+    "passed": 10,
+    "pass_at_1_pct": 100.0,
+    "api_errors": 0,
+    "avg_output_tokens": 261.6,
+    "avg_thought_tokens": 949.0,
+    "avg_prose_words_outside_code": 11.7,
+    "avg_latency_ms": 5751,
+    "failed_tasks": []
+  },
+  {
+    "model": "gemini-4-hydrogen",
+    "condition": "ste-command-v3",
+    "tasks": 10,
+    "passed": 10,
+    "pass_at_1_pct": 100.0,
+    "api_errors": 0,
+    "avg_output_tokens": 299.3,
+    "avg_thought_tokens": 1403.5,
+    "avg_prose_words_outside_code": 19.0,
+    "avg_latency_ms": 8507,
+    "failed_tasks": []
+  }
+]

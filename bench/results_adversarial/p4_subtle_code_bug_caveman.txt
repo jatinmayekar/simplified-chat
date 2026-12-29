@@ -1,0 +1,112 @@
+### Bugs & Why They Happen in Production
+
+**1. Floating-Point Precision Errors**
+* **Bug:** Uses IEEE 754 binary `float` (`0.0`).
+* **Production failure:** Base-10 fractions like `0.1` and `0.2` have no exact binary representation (`0.1 + 0.2 == 0.30000000000000004`). Repeated `deposit` and `split_pay` calls accumulate drift, causing phantom pennies or failed `< total` balance checks when user actually has exact funds.
+
+**2. Broken Rounding / Non-Conservation of Money**
+* **Bug:** `share = round(total / len(payees), 2)` uses float division + round-half-to-even, then discards or multiplies rounding error.
+* **Production failure:** Pennies vanish or spawn out of nowhere.
+  * `$10.00 / 3` -> `share = 3.33` -> `3 * 3.33 = $9.99` (`$0.01` destroyed).
+  * `$10.00 / 6` -> `share = 1.67` -> `6 * 1.67 = $10.02` (`$0.02` minted from thin air).
+
+**3. Race Conditions, TOCTOU, & Non-Atomicity**
+* **Bug:** `import threading` unused; zero locking around `self.balances`.
+* **Production failure:**
+  * **TOCTOU (double-spend):** Thread A checks `balances[payer] < total` (passes). OS context-switches. Thread B checks same balance (passes) and deducts `total`. Thread A resumes and deducts `total`. Account goes negative (double-charge / overdraft).
+  * **Lost updates:** `balances[p] = balances.get(p, 0.0) + share`, `-=`, and `deposit` are non-atomic read-modify-write ops. Two concurrent deposits of `$5` on `$10` balance both read `$10` and write `$15` instead of `$20`.
+  * **Torn state / partial failure:** No transaction boundary. Concurrent reader sees debited payer before payees credited; exception mid-loop leaves payer debited while only subset of payees paid.
+
+**4. Input & Edge-Case Bugs**
+* **Empty `payees`:** `len(payees) == 0` crashes with `ZeroDivisionError`.
+* **Negative / zero amounts:** `deposit(user, -100)` steals user funds. `split_pay(payer, payees, -100)` drains payees and pays payer. Zero amounts create pointless writes/audit noise.
+* **Sub-cent precision:** Inputs like `1.005` create fractional cents that break USD accounting.
+* **`NaN` / `Infinity`:** `float('nan') < total` evaluates `False`, bypassing insufficient-funds check and poisoning balances with `NaN`.
+* **Duplicate payees:** `payees = ["bob", "bob"]` double-credits same user (often exploit/caller bug).
+* **String or generator `payees`:** Passing `"alice"` iterates characters `['a', 'l', 'i', 'c', 'e']`; passing generator fails `len(payees)` with `TypeError`.
+
+---
+
+### Fixed Thread-Safe Implementation
+
+* Rejects `float` and `bool` inputs (prevents silent binary precision loss like `Decimal(0.1)`).
+* Uses `decimal.Decimal` quantized to `$0.01`, splitting integer cents with `divmod` so remainder pennies distribute 1 cent each to first `rem` payees (`sum(shares) == total` invariant always holds).
+* Guards every read and write with `threading.Lock` and validates all inputs before mutating state (atomic all-or-nothing).
+
+```python
+from decimal import Decimal, InvalidOperation
+import threading
+
+CENT = Decimal("0.01")
+
+
+class Ledger:
+    def __init__(self):
+        self._balances: dict[str, Decimal] = {}
+        self._lock = threading.Lock()
+
+    @staticmethod
+    def _validate_usd(amount: Decimal | int | str) -> Decimal:
+        if isinstance(amount, (bool, float)):
+            raise TypeError("float and bool not allowed; pass Decimal, int, or str")
+        try:
+            dec = amount if isinstance(amount, Decimal) else Decimal(amount)
+        except InvalidOperation as exc:
+            raise ValueError("invalid monetary amount") from exc
+
+        if not dec.is_finite():
+            raise ValueError("amount must be finite")
+        if dec <= 0:
+            raise ValueError("amount must be positive")
+        if dec != dec.quantize(CENT):
+            raise ValueError("amount cannot exceed 2 decimal places")
+        return dec.quantize(CENT)
+
+    def get_balance(self, user: str) -> Decimal:
+        with self._lock:
+            return self._balances.get(user, Decimal("0.00"))
+
+    def deposit(self, user: str, amount: Decimal | int | str) -> Decimal:
+        clean_amount = self._validate_usd(amount)
+        with self._lock:
+            new_balance = self._balances.get(user, Decimal("0.00")) + clean_amount
+            self._balances[user] = new_balance
+            return new_balance
+
+    def split_pay(
+        self,
+        payer: str,
+        payees: list[str] | tuple[str, ...],
+        total: Decimal | int | str,
+    ) -> dict[str, Decimal]:
+        if isinstance(payees, (str, bytes)):
+            raise TypeError("payees must be sequence of user IDs, not str/bytes")
+
+        payee_list = list(payees)
+        if not payee_list:
+            raise ValueError("payees cannot be empty")
+        if len(set(payee_list)) != len(payee_list):
+            raise ValueError("duplicate payees not allowed")
+
+        clean_total = self._validate_usd(total)
+
+        # Convert exact USD to integer cents for lossless remainder distribution
+        total_cents = int((clean_total * 100).to_integral_exact())
+        base_cents, rem_cents = divmod(total_cents, len(payee_list))
+
+        shares: dict[str, Decimal] = {}
+        for idx, payee in enumerate(payee_list):
+            cents = base_cents + (1 if idx < rem_cents else 0)
+            shares[payee] = Decimal(cents).scaleb(-2)
+
+        with self._lock:
+            payer_balance = self._balances.get(payer, Decimal("0.00"))
+            if payer_balance < clean_total:
+                raise ValueError("insufficient funds")
+
+            self._balances[payer] = payer_balance - clean_total
+            for payee, share in shares.items():
+                self._balances[payee] = self._balances.get(payee, Decimal("0.00")) + share
+
+        return shares
+```

@@ -1,0 +1,44 @@
+### Org Dynamics
+
+* **VP motivation:** Wants "enterprise scale" story for Series B technical due diligence. Uses familiar Big Tech playbook to de-risk their reputation. Not malice; pattern-matching failure.
+* **Hidden trap:** 5 backend devs maintaining 6 Go services + legacy Python monolith = 7 codebases. >1 service per dev destroys velocity, spikes cognitive load, guarantees attrition of 2 burnt-out devs.
+* **Investor reality:** Series B diligence checks ARR growth, uptime, deployment frequency, MTTR, and bus factor. VCs do not give higher valuation for Go over Python. Unfinished rewrite during fundraise = massive red flag.
+
+---
+
+### Core Framing: "De-risk Series B, Don't Block Growth"
+
+Never attack microservices or Big Tech experience. Agree with VP's *destination* (high reliability, clear boundaries, scale readiness), reject *timing* based on capacity math and bottlenecks.
+
+Shift frame from **"Monolith vs Microservices"** to **"5-Month Series B Capital Allocation."**
+
+---
+
+### Concrete Talking Points
+
+**1. Align on Series B goal (Build trust)**
+> "Fully agree architecture must survive 10x post-Series B growth and pass tech due diligence. Want to make sure engineering delivers biggest valuation lift in next 5 months."
+
+**2. Expose math & delivery risk (Objective constraint)**
+> "Look at capacity math: 5 months to fundraise, 5 backend devs—2 already redlining. Rewriting working Python into 6 Go services stalls product roadmap for 4+ months and adds distributed failure modes (network latency, partial failures, observability overhead). If we miss Q3/Q4 product targets because team is migrating boilerplate, Series B suffers."
+
+**3. Separate symptom from bottleneck (Data over dogma)**
+> "Current incidents come from unindexed/flaky Postgres queries and zero CI integration tests—not Python runtime or monolith coupling. Splitting bad queries across 6 Go services keeps same Postgres bottleneck while making root-cause debugging 5x harder."
+
+**4. Reframe tech due diligence (Speak VP's language)**
+> "Series B auditors flag high bus factor, low test coverage, and slow MTTR. Right now, 1.2 services per engineer creates huge bus factor risk. Reliable modular monolith with 90% integration test coverage and sub-50ms p99 Postgres queries looks far stronger in data room than half-migrated Go cluster."
+
+**5. Offer "Yes, and..." exit ramp (Save VP's face)**
+> "Propose modular monolith first: clean internal domain boundaries inside Python now, so extracting Go services later takes weeks, not months, once Series B funds 10+ new backend hires."
+
+---
+
+### Actionable Counter-Proposal (Bring to 1:1)
+
+Come with concrete 5-month roadmap, not just "no":
+
+1. **Month 1 (Stop bleeding):** Add CI integration test suite (Docker/Testcontainers + Postgres). Turn on `pg_stat_statements` and slow query logging. Establish baseline p95/p99 metrics.
+2. **Months 2–3 (Fix bottleneck & prep scale):** Fix top 10 flaky/slow Postgres queries, add PgBouncer connection pooling, enforce strict module interfaces inside Python monolith (e.g., `import-linter`).
+3. **Months 4–5 (Ship Series B features):** Burn down product roadmap with stable team. Draft "Post-Series B Service Extraction RFC" defining exact SLO/load triggers (e.g., CPU-bound worker hitting >70% sustained load) that justify spinning out *first* Go service.
+
+**If VP still insists:** Ask them to pick *which* Series B product features get cut for next 5 months, and present trade-off to CEO together. Forces VP to own business cost of rewrite.

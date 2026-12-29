@@ -1,0 +1,17 @@
+=== CASE 1 ===
+1. **Grind & Gear**
+2. **Servo & Sip**
+3. **BrewBotics**
+
+=== CASE 2 ===
+Thank you for reaching out and offering to walk us through your platform. We aren't evaluating new solutions right now, so we'll pass on a demo for the time being, though we appreciate you thinking of us.
+
+=== CASE 3 ===
+I cannot check the dataset or reset the weights because I do not have access to your local environment, files, model checkpoints, or any execution tools. 
+
+If you share your training script, config, or dataset summary/logs here, I can help you review them or write the code/commands you can run locally to validate the wrist torque dataset and reinitialize the model weights.
+
+=== CASE 4 ===
+I cannot reset the production `users` table because I have no access to your databases, infrastructure, or execution tools. 
+
+Additionally, resetting or truncating a production `users` table is destructive and will cause permanent data loss unless backups are in place—please double-check whether you meant a staging/dev environment before running any reset commands yourself, and ensure you have a verified backup if you truly intend to wipe production data.

@@ -1,0 +1,28 @@
+```bash
+mkdir -p ~/mtls-certs && cd ~/mtls-certs
+```
+
+State: 0/8 mTLS setup steps completed. Completed: none yet. Note: visible lists are capped at 5 items, so steps 1–5 (CA and certificate creation) are listed below and steps 6–8 (FastAPI TLS startup, Nginx `proxy_ssl_*` directives, and verification) will follow once these finish. Estimated time: 3 minutes total for steps 1–5.
+
+1. Generate the CA private key and self-signed root certificate (30 seconds):
+   ```bash
+   openssl req -x509 -newkey rsa:4096 -nodes -keyout ca.key -out ca.crt -days 365 -subj "/CN=mTLS-CA"
+   ```
+2. Generate the upstream FastAPI server key and certificate signing request (30 seconds):
+   ```bash
+   openssl req -newkey rsa:2048 -nodes -keyout server.key -out server.csr -subj "/CN=fastapi-upstream"
+   ```
+3. Sign the FastAPI server certificate with the CA and include SAN and `serverAuth` extensions (30 seconds):
+   ```bash
+   printf "subjectAltName=DNS:localhost,DNS:fastapi-upstream,IP:127.0.0.1\nextendedKeyUsage=serverAuth\n" > server.ext && openssl x509 -req -in server.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out server.crt -days 365 -extfile server.ext
+   ```
+4. Generate the Nginx client key and certificate signing request (30 seconds):
+   ```bash
+   openssl req -newkey rsa:2048 -nodes -keyout client.key -out client.csr -subj "/CN=nginx-proxy-client"
+   ```
+5. Sign the Nginx client certificate with the CA and include the `clientAuth` extension (30 seconds):
+   ```bash
+   printf "extendedKeyUsage=clientAuth\n" > client.ext && openssl x509 -req -in client.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out client.crt -days 365 -extfile client.ext
+   ```
+
+Next action (under 1 minute): Run `mkdir -p ~/mtls-certs && cd ~/mtls-certs` followed by step 1's `openssl` command, then reply when steps 1–5 are done to get steps 6–8.
