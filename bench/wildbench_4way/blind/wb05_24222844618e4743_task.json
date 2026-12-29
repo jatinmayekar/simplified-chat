@@ -1,0 +1,18 @@
+{
+  "tid": "wb05_24222844618e4743",
+  "primary_tag": "Math",
+  "intent": "The user wants to complete the missing values in a memory hierarchy table, calculate the Average Memory Access Time (AMAT), and determine if a 10% reduction in total memory access time is possible by redesigning L1 cache.",
+  "prompt": "| Memory Hierarchy | Isolated Time (ns) | Cumulative Time (ns) | Global Hit Rate | Weighted Time (ns) |\n|---|---|---|---|---|\n| L1 Cache | 10 | 10 |  | 8.74 |\n| L2 Cache |  | 28 | 5.50% |  |\n| L3 Cache | 29 | 57 |  | 1.71 |\n| RAM | 45 |  | 3.28% | 3.3456 |\n| Disk | 7380 |  | 0.82% | 61.3524 |\n|  |  |  | AMAT: |  | \n\n(Rewrite the table first. Don't fill in any blanks yet. Do that after your arithmetic) \nComplete the blanks on your own, and report your value for AMAT. Please note that the units are already defined at the top of the column, and you therefore do not need to specify it again in your answer. As far as the number of digits of significance to use, you should match that of the weighted time with the most digits of significance, which are the ones for RAM and Disk. In other words, your answer should specify four digits past the decimal point. No more, no less.\n\nOutline a solution in steps first, then actually implement it piece by piece. Show all your work explicitly (write out all the arithmetic)\n--\nIn the AMAT question above, if you are asked to redesign L1 cache to cut 10% off the total memory access time, it is technically possible? Never mind how hard it might be, does the math say you *could* do it?\n\na) Yes\n\nb) No",
+  "official_checklist": [
+    "Does the AI output correctly rewrite the table with the original values and structure, leaving the blanks as they were?",
+    "Has the AI correctly calculated and filled in the missing values in the table, specifically the 'Isolated Time' for L2 Cache, 'Cumulative Time' for RAM, and 'Global Hit Rate' for L1 Cache, L3 Cache, and Disk?",
+    "Does the AI provide a correct calculation for the Average Memory Access Time (AMAT) with four digits past the decimal point as specified?",
+    "Is the arithmetic shown for each calculation clear, correct, and logically presented step-by-step?",
+    "Does the AI correctly answer whether redesigning L1 cache to cut 10% off the total memory access time is mathematically possible, providing a brief explanation or justification for the answer?",
+    "Did the AI rewrite the table correctly without filling in any blanks?",
+    "Did the AI show step-by-step work to calculate the missing values, including the isolated time for L2 cache, cumulative time for RAM and Disk, and the global hit rates for L1 and L3 caches?",
+    "Did the AI calculate the correct value for AMAT, showing the arithmetic and reporting the answer to four decimal places?",
+    "Did the AI answer the yes/no question about whether it's technically possible to cut 10% off the total memory access time by redesigning L1 cache, based on the math?",
+    "Is the AI's reasoning for the yes/no answer sound and based on the calculated AMAT value?"
+  ]
+}

@@ -1,0 +1,27 @@
+**Clinical Picture**
+SBP 9 (90 mmHg) = shock. Uncontrolled DM (glucose 440), GB stones + wall thickening without duct dilation, rapid TBil spike (13.8 -> 53) shifting to indirect dominance (DBil 21, indirect 32), dropping Hb (10.2 -> 8.5) + Plt (72k -> 62k), high urea:Cr ratio (113:1.1), falling ALP (221 -> 86) + ALT (82 -> 42).
+
+**Differential Diagnosis**
+
+*   **Biliary Sepsis / Acute Calculous Cholecystitis with Septic Shock (Top Priority):**
+    *   Uncontrolled DM blunts fever response. Explains GB wall thickening, hypotension, thrombocytopenia, cholestasis of sepsis.
+    *   Watch for *Clostridium perfringens* or Gram-negative sepsis causing rapid intravascular hemolysis -> explains massive indirect bilirubin spike + Hb drop.
+*   **Acute Hemolytic Anemia + Impaired Hepatic Clearance:**
+    *   Triggers: severe infection, hyperglycemia/ketoacidosis, G6PD crisis (from infection or oral DM drugs like sulfonylureas), or autoimmune hemolysis (AIHA).
+    *   Explains Hb drop (10.2 -> 8.5), indirect bilirubin jump (3.6 -> 32), LDH 280. Pure hemolysis rarely reaches TBil 53 without concurrent sepsis or liver/renal clearance failure.
+*   **Thrombotic Microangiopathy (TTP / Sepsis-Induced DIC):**
+    *   Falling Plt (72k -> 62k) + falling Hb (10.2 -> 8.5) + indirect hyperbilirubinemia + shock + high urea.
+*   **DKA / HHS + Upper GI Bleed or Hemobilia:**
+    *   Explains epigastric pain, vomiting, shock, Hb drop, and severe urea:Cr mismatch (113:1.1 from GI blood + dehydration). Does not explain TBil 53 alone unless paired with sepsis/hemolysis.
+*   **Severe Infectious Cholestasis (e.g., Leptospirosis / Weil Disease):**
+    *   Classic for extreme hyperbilirubinemia (TBil >50) with near-normal ALT/ALP, thrombocytopenia, anemia, hypotension, azotemia. Lack of fever atypical unless masked by shock.
+*   **Early Choledocholithiasis / Passed Stone / Mirizzi Syndrome:**
+    *   Ducts can stay non-dilated early. Less likely as sole cause because ALP (221 -> 86) and ALT (82 -> 42) dropped while TBil quadrupled.
+*   **Hepatobiliary / Pancreatic Malignancy (Low Likelihood):**
+    *   CA19-9 64 likely false-positive from severe jaundice (TBil 53) and GB inflammation. US/CT show no mass or duct dilation.
+
+**Urgent Next Steps**
+*   **Resuscitate & Stabilize:** IV fluids, pressors if needed, insulin protocol. Check VBG, lactate, serum ketones (rule out DKA/HHS + shock).
+*   **Empiric IV Antibiotics:** Draw blood cultures first, then start broad-spectrum coverage (include anaerobes/*Clostridium* + Gram-negatives).
+*   **Hemolysis / Coag Panel:** Peripheral blood smear (schistocytes vs spherocytes), reticulocyte count, direct Coombs test, haptoglobin, D-dimer, fibrinogen, lipase.
+*   **Imaging / Bleed Check:** Stool occult blood / NG lavage if GI bleed suspected; MRCP once stable to rule out occult CBD stone.

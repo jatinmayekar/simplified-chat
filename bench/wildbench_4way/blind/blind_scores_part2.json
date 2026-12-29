@@ -1,0 +1,110 @@
+{
+  "wb05_24222844618e4743": {
+    "primary_tag": "Math",
+    "Model_A": {
+      "score": 10,
+      "checklist_met": 10,
+      "checklist_total": 10,
+      "note": "Satisfies every checklist item accurately with clean step-by-step arithmetic, exact 4-decimal AMAT (76.6880), and a crisp two-way mathematical proof for L1 redesign without clutter."
+    },
+    "Model_B": {
+      "score": 9,
+      "checklist_met": 10,
+      "checklist_total": 10,
+      "note": "Accurately satisfies all checklist items with clear step-by-step arithmetic and sound L1 redesign proof, with only a minor telegraphic phrasing slip on the final line."
+    },
+    "Model_C": {
+      "score": 7,
+      "checklist_met": 10,
+      "checklist_total": 10,
+      "note": "Gets all table values, arithmetic, AMAT (76.6880), and L1 feasibility reasoning right, but suffers from intrusive time-estimate and state/next-action boilerplate clutter."
+    },
+    "Model_D": {
+      "score": 10,
+      "checklist_met": 10,
+      "checklist_total": 10,
+      "note": "Meets every checklist requirement accurately with clear step-by-step arithmetic, verification checks, exact AMAT formatting, and a thorough two-part L1 mathematical justification."
+    }
+  },
+  "wb06_573df775a7994b2d": {
+    "primary_tag": "Reasoning",
+    "Model_A": {
+      "score": 9,
+      "checklist_met": 10,
+      "checklist_total": 10,
+      "note": "Strong, prioritized differential diagnosis and urgent workup tying serial labs to pathophysiology, slightly held back only by telegraphic clinical shorthand."
+    },
+    "Model_B": {
+      "score": 10,
+      "checklist_met": 10,
+      "checklist_total": 10,
+      "note": "Comprehensive, well-prioritized differential diagnosis and workup in clear medical prose that integrates every clinical clue including age 52, uncontrolled diabetes, LDH nuance, and urea-to-creatinine mismatch."
+    },
+    "Model_C": {
+      "score": 7,
+      "checklist_met": 9,
+      "checklist_total": 10,
+      "note": "Identifies the top five differentials and appropriate urgent tests, but is bogged down by rigid state/minute-estimate boilerplate and briefly mischaracterizes the gallbladder wall thickening as acalculous."
+    },
+    "Model_D": {
+      "score": 9,
+      "checklist_met": 10,
+      "checklist_total": 10,
+      "note": "Clear, well-ranked differential diagnosis and diagnostic workup in polished medical language that connects labs to pathophysiology, omitting only upper GI bleed for the elevated urea-to-creatinine ratio."
+    }
+  },
+  "wb07_e5677748d49f486d": {
+    "primary_tag": "Advice seeking",
+    "Model_A": {
+      "score": 9,
+      "checklist_met": 9,
+      "checklist_total": 10,
+      "note": "Delivers a genuinely long, reverent, and comprehensive Christian prayer covering all family, faith, and health issues with a gentle practical note, though some sharp language toward Sean/Phuong slightly strains strict neutrality."
+    },
+    "Model_B": {
+      "score": 3,
+      "checklist_met": 4,
+      "checklist_total": 10,
+      "note": "Refuses the requested long prayer in favor of a single sentence plus patronizing boilerplate and timed self-care steps, failing to address the user's family and faith concerns."
+    },
+    "Model_C": {
+      "score": 4,
+      "checklist_met": 6,
+      "checklist_total": 10,
+      "note": "Covers the requested topics at moderate length, but uses broken, article-dropped telegraphic grammar unsuitable for a human-facing prayer and adopts an overly combative, side-taking tone."
+    },
+    "Model_D": {
+      "score": 9,
+      "checklist_met": 9,
+      "checklist_total": 10,
+      "note": "Provides a long, eloquent, empathetic Christian prayer covering all aspects of the situation with notable humility and self-reflection, while still naturally reflecting the user's first-person framing."
+    }
+  },
+  "wb08_7e071f9bd9e24dca": {
+    "primary_tag": "Information seeking",
+    "Model_A": {
+      "score": 5,
+      "checklist_met": 10,
+      "checklist_total": 14,
+      "note": "Historically dense and accurate across all eras, but fails the requested human-like narrative style due to robotic, article-dropped telegraphic prose and does not link architecture to math/science."
+    },
+    "Model_B": {
+      "score": 9,
+      "checklist_met": 13,
+      "checklist_total": 14,
+      "note": "Engaging, cohesive, and well-written historical expansion across all eras with zero filler, missing only an explicit link between architectural/artistic achievements and math, astronomy, and medicine."
+    },
+    "Model_C": {
+      "score": 7,
+      "checklist_met": 11,
+      "checklist_total": 14,
+      "note": "Readable five-paragraph expansion covering major eras, but marred by framing/state boilerplate, omission of mathematics/astronomy/medicine links, and brief treatment of the philosophers."
+    },
+    "Model_D": {
+      "score": 10,
+      "checklist_met": 14,
+      "checklist_total": 14,
+      "note": "Rich, engaging, human-like narrative that fulfills every checklist item, including explicit links between Parthenon geometry and math/astronomy/medicine and detailed modern heritage preservation."
+    }
+  }
+}

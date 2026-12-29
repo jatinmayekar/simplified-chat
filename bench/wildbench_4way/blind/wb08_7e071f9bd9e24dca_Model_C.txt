@@ -1,0 +1,21 @@
+Copy and paste the expanded draft below into your document:
+
+---
+
+**A Brief History**
+
+Stretching back more than 3,400 years, Athens stands among the world's oldest continuously inhabited cities and a foundational pillar of Western civilization. Long before marble temples defined its skyline, Neolithic settlements clustered around the rocky outcrop of the Acropolis, later evolving into a fortified Mycenaean stronghold during the Bronze Age. According to Athenian tradition, the legendary King Theseus united the scattered villages of Attica into a single political community—a process known as *synoecism*—laying the groundwork for a unified city-state.
+
+By the sixth and fifth centuries BCE, Athens moved beyond aristocratic rule through pivotal reforms under Solon and Cleisthenes, establishing the world's earliest known democracy. Following decisive Greek victories over the Persian Empire at Marathon and Salamis, the city entered its Classical Golden Age under the statesman Pericles. Wealth from the Delian League funded monumental construction on the Acropolis, including the Parthenon, while playwrights such as Sophocles and Euripides reshaped theatrical tradition. Within the bustling agora and shaded academies, Socrates, Plato, and Aristotle forged lines of inquiry into ethics, logic, governance, and natural science that continue to anchor global thought.
+
+That supremacy fractured during the Peloponnesian War against Sparta, leaving Athens depleted and eventually drawn into the Macedonian orbit under Philip II and Alexander the Great. Even as its military autonomy faded, the city retained unmatched prestige as a seat of learning. Under Roman rule, emperors such as Hadrian funded libraries, aqueducts, and temples, treating Athens as the Mediterranean's cultural heart. Later imperial shifts altered its character once more: during the Byzantine era, ancient monuments—including the Parthenon—were converted into Christian churches, and Emperor Justinian closed the city's philosophical schools in 529 CE.
+
+Medieval and early modern Athens passed through a succession of foreign powers, from Crusader knights who carved out a Latin duchy to nearly four centuries of Ottoman administration beginning in 1458. Over those decades, it contracted into a modest provincial town tucked beneath the Acropolis, which suffered severe destruction during a 1687 Venetian siege when an Ottoman gunpowder store inside the Parthenon exploded. Athens reclaimed its prominence only after the Greek War of Independence. Named capital of the newly established Kingdom of Greece in 1834, the city underwent sweeping neoclassical reconstruction aimed at bridging the modern state with its classical heritage.
+
+The twentieth century reshaped Athens yet again, testing its resilience while accelerating its rise as a major metropolis. Arrivals of displaced Greeks following the 1922 Asia Minor Catastrophe sharply expanded the urban population, and the city later endured Axis occupation during World War II alongside postwar political upheaval. Mid-century industrialization brought rapid urban sprawl, eventually balanced by major transit investments and landmark preservation projects—including the Acropolis Museum and infrastructure upgrades for the 2004 Olympic Games. Today, Athens operates as a vibrant European capital where millennia-old ruins sit directly alongside contemporary street life.
+
+---
+
+State: Expanded from 3 paragraphs to 5 chronological sections (~495 words), adding Bronze Age context, Persian/Peloponnesian transitions, Roman/Byzantine shifts, Ottoman damage, and 1834–2004 modern development.
+
+Next: Read through the 5 paragraphs (~90 seconds) and flag any specific historical era you want trimmed or expanded further.

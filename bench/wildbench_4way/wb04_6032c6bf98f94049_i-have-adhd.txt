@@ -1,0 +1,35 @@
+Send the trainee a calendar invite for **Module 1 (6 hours)** this week and instruct them to bring 3 real patient objections they failed to resolve.
+
+**State:** 5-module PRM Executive Training Program drafted (34 total training hours); 0 of 5 modules delivered.
+
+1. **Module 1: Attraction & Pre-Visit Conversation Design (6 hours)**
+   * **Objective:** Capture emotional triggers, acquisition channels, and expectations from the first inquiry before the patient enters the clinic.
+   * **Drills (4 hours):** Run 10-minute roleplays using a 4-question intake funnel (trigger event, urgency, prior dental trauma, referral source) and audit clinic touchpoints for friction.
+   * **Conversation Design Rule (1 hour):** Replace closed yes/no intake questions with open framing (*"What made this the right week to reach out?"*) to surface motivation ethically.
+   * **Deliverable (1 hour):** 1 approved 5-minute First-Contact Script and 1 standardized CRM intake tag sheet (5 core tags).
+
+2. **Module 2: Psychic Representation & Economic Discovery (8 hours)**
+   * **Objective:** Uncover the patient's desired future self (confidence, comfort, social identity), unspoken fears, and true economic constraints or possibilities.
+   * **Drills (5 hours):** Practice "Future-Self Projection" prompts (*"Six months after treatment, what specific moment do you picture yourself enjoying?"*) paired with a 3-second silence pause after emotional answers.
+   * **Economic Framing (2 hours):** Train non-judgmental financial discovery (*"Do you prefer maximizing long-term predictability or keeping monthly cash flow low right now?"*) to separate budget limits from low perceived value.
+   * **Deliverable (1 hour):** 3 completed Patient Discovery Canvases mapping psychic future, decision influencers, and financial tier from mock interviews.
+
+3. **Module 3: Treatment Acceptance & Decision Psychology (8 hours)**
+   * **Objective:** Bridge the dentist's clinical proposal to the patient's psychic representation and resolve decision blockers (cost, fear, spouse approval, time).
+   * **Drills (5 hours):** Translate clinical jargon into future-self outcomes and run objection roleplays (*"I need to think about it"*, *"It's too expensive"*) using clarifying questions instead of pressure.
+   * **Decision Matrix (2 hours):** Map 4 ethical financial pathways (full prepayment, phased clinical staging, third-party financing, preventive maintenance fallback) so rejection of Plan A converts into acceptance of Plan B.
+   * **Deliverable (1 hour):** 3 recorded 15-minute treatment-closing simulations scored >= 85% on empathy and data completeness.
+
+4. **Module 4: Deep Personalization & Boundary Mastery (6 hours)**
+   * **Objective:** Build trust close enough that patients want to invite the executive to private life events, while maintaining strict professional boundaries by never attending.
+   * **Drills (3 hours):** Practice 60-second post-interaction CRM logging (family names, milestones, hobbies, preferred tone) and design a non-clinical touchpoint cadence (birthday voice notes, pre-milestone check-ins).
+   * **Boundary Scripts (2 hours):** Rehearse the "Warm Decline" protocol for private invitations—honoring the emotional bond, explaining the professional clinic policy warmly, and sending a personalized clinic gesture instead.
+   * **Deliverable (1 hour):** 1 90-day Personalized Touchpoint Calendar and 3 practiced boundary-setting responses.
+
+5. **Module 5: Circles of Influence & Referral Activation (6 hours)**
+   * **Objective:** Convert high-trust patients into active advocates across 5 circles (family, friends, workplace, social groups, social networks) using timed conversation design.
+   * **Drills (4 hours):** Master peak-emotion timing (asking at the "Mirror Moment" or treatment completion, never near billing) and rehearse circle-specific prompts (e.g., family care plans, workplace confidence stories, low-friction 3-way text intros).
+   * **Ethical Safeguards (1 hour):** Establish clear opt-in rules for social media mentions and testimonials so advocacy feels like generosity, never a transaction.
+   * **Deliverable (1 hour):** 5 circle-specific referral conversation scripts and 1 referral-tracking scorecard.
+
+**Next action (< 2 minutes):** Open your clinic's CRM or patient spreadsheet and list the exact 5 data fields (e.g., Trigger Event, Psychic Future, Financial Tier, Key Milestone, Referral Circle) you require the executive to capture for every new patient.

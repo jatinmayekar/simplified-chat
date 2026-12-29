@@ -1,0 +1,21 @@
+{
+  "tid": "wb03_e7ec17697c10438e",
+  "primary_tag": "Creative Writing",
+  "intent": "The user wants to create a detailed journalistic report using the principles of New Journalism, focusing on a specific scene observed from a hotel window overlooking Taksim Square in Istanbul.",
+  "prompt": "`Special report from my hotel window' \nYou are asked by The Rolling Stones magazine to produce a piece on the 'shady activities' occurring in the Taksim area in Istanbul. As a true `New Journalist', you are working in total immersion in the subject you cover, and have booked a room at the Marmara hotel, which offers an unobstructed view on Taksim Square. \nIn the fashion of New Journalism (see main principles below), produce a report of a specific scene you are witnessing. \n(min 500 words, max 1,000 words) \nScene by scene construction: to witness events first hand and recreate them for the reader. Dialogue. By recording dialogue as fully as possible, the journalist is not only reporting words, but defining and establishing character, as well as involving the reader. The third person. Instead of simply reporting the facts, the journalist has to give the reader a real feeling of the events and people involved. Therefore, protagonists must be treated like characters in a novel. What is their motivation? What are they thinking? Status details. Just as important as the characters and the events, are the surroundings, specifically what people surround themselves with, viewed as the tools for a \"social autopsy\", so we can see people as they see themselves.",
+  "official_checklist": [
+    "Does the report adhere to the principles of New Journalism, particularly in its scene-by-scene construction, detailed dialogue, and third-person narrative?",
+    "Is the character development in the report robust, providing clear motivations, thoughts, and status details of the individuals involved?",
+    "Does the report effectively recreate the atmosphere of Taksim Square, including descriptions of the surroundings and how they contribute to the social context?",
+    "Is the word count within the specified range of 500 to 1,000 words?",
+    "Does the report involve the reader by making them feel present at the scene through vivid descriptions and interactions?",
+    "Are the events and characters described in a way that reflects a deep immersion into the subject matter?",
+    "Does the report follow the principles of New Journalism, including scene-by-scene construction, dialogue, third-person narrative, and status details?",
+    "Is the report focused on a specific scene witnessed by the journalist from the hotel window, providing a vivid and immersive description of the events?",
+    "Does the report provide insights into the characters involved in the scene, their motivations, thoughts, and actions, treating them as protagonists in a novel?",
+    "Does the report include dialogue that helps to establish the characters and involve the reader in the scene?",
+    "Does the report provide relevant status details about the surroundings and the context of the scene, allowing for a 'social autopsy' of the situation?",
+    "Is the report engaging and informative, giving the reader a real sense of the 'shady activities' occurring in the Taksim area?",
+    "Does the report meet the specified word count requirement (between 500 and 1,000 words)?"
+  ]
+}

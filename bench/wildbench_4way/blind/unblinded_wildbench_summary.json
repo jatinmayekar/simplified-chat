@@ -1,0 +1,282 @@
+{
+  "summary": {
+    "i-have-adhd": {
+      "avg_wildbench_score_10": 6.88,
+      "total_score_80": 55,
+      "checklist_pct": 87.2,
+      "checklist_met": "82/94",
+      "avg_words": 509
+    },
+    "baseline": {
+      "avg_wildbench_score_10": 9.62,
+      "total_score_80": 77,
+      "checklist_pct": 96.8,
+      "checklist_met": "91/94",
+      "avg_words": 1118
+    },
+    "simplified-chat": {
+      "avg_wildbench_score_10": 8.88,
+      "total_score_80": 71,
+      "checklist_pct": 93.6,
+      "checklist_met": "88/94",
+      "avg_words": 852
+    },
+    "caveman": {
+      "avg_wildbench_score_10": 7.12,
+      "total_score_80": 57,
+      "checklist_pct": 88.3,
+      "checklist_met": "83/94",
+      "avg_words": 584
+    }
+  },
+  "per_task": {
+    "wb01_2d45177daf64448e": {
+      "primary_tag": "Coding & Debugging",
+      "i-have-adhd": {
+        "score": 8,
+        "checklist_met": 9,
+        "checklist_total": 10,
+        "words": 229,
+        "note": "Correctly clarifies that Keras Attention is Luong dot-product and sets use_scale=False while preserving mask_zero=True, but omits imports and adds unnecessary State/Next-action and time-estimate boilerplate."
+      },
+      "baseline": {
+        "score": 10,
+        "checklist_met": 10,
+        "checklist_total": 10,
+        "words": 398,
+        "note": "Clearly explains Keras Attention vs. AdditiveAttention and provides both a recommended built-in option and a properly masked manual Dot-layer implementation with clean comments and zero clutter."
+      },
+      "simplified-chat": {
+        "score": 7,
+        "checklist_met": 8,
+        "checklist_total": 10,
+        "words": 206,
+        "note": "Notes the mask_zero=True caveat in text, but its main code snippet uses unmasked Dot layers that drop padding masks and includes rigid Done/Verified boilerplate."
+      },
+      "caveman": {
+        "score": 8,
+        "checklist_met": 9,
+        "checklist_total": 10,
+        "words": 174,
+        "note": "Concisely provides both built-in and manual dot-product options with accurate mask warnings, but suffers from broken telegraphic grammar and omits imports."
+      }
+    },
+    "wb02_87c5688d070546b9": {
+      "primary_tag": "Editing",
+      "caveman": {
+        "score": 10,
+        "checklist_met": 16,
+        "checklist_total": 16,
+        "words": 474,
+        "note": "Meets every character, word-count, exact-keyword, density (1.89%), and weather-topic requirement in natural UK English with clean, ready-to-use formatting."
+      },
+      "i-have-adhd": {
+        "score": 8,
+        "checklist_met": 16,
+        "checklist_total": 16,
+        "words": 650,
+        "note": "Satisfies all 16 SEO and content requirements in strong UK English (1.57% density), but wraps the copy in intrusive CMS-paste instructions, artificial time estimates, and State/Next-action boilerplate."
+      },
+      "baseline": {
+        "score": 10,
+        "checklist_met": 16,
+        "checklist_total": 16,
+        "words": 498,
+        "note": "Hits all 16 checklist items\u2014including exact keywords, length limits, 1.83% density, and all weather topics\u2014with natural British prose and zero filler."
+      },
+      "simplified-chat": {
+        "score": 9,
+        "checklist_met": 16,
+        "checklist_total": 16,
+        "words": 528,
+        "note": "Fulfils all 16 checklist constraints cleanly with zero clutter (1.58% density), with only minor awkwardness where the exact keyword is inserted in the main body without a following noun."
+      }
+    },
+    "wb03_e7ec17697c10438e": {
+      "primary_tag": "Creative Writing",
+      "simplified-chat": {
+        "score": 8,
+        "checklist_met": 11,
+        "checklist_total": 13,
+        "words": 1033,
+        "note": "Delivers vivid, immersive New Journalism with rich status details, strong dialogue, and third-person interiority, but exceeds the 1,000-word maximum at 1,033 words."
+      },
+      "caveman": {
+        "score": 5,
+        "checklist_met": 11,
+        "checklist_total": 13,
+        "words": 665,
+        "note": "Meets the word count (665 words) and includes New Journalism elements, but relentless article-dropping telegraphic grammar makes the prose unnatural and unusable for a magazine feature."
+      },
+      "i-have-adhd": {
+        "score": 8,
+        "checklist_met": 13,
+        "checklist_total": 13,
+        "words": 829,
+        "note": "Satisfies all 13 checklist items including the 500\u20131,000 word limit (772-word report) with strong New Journalism craft, deducted for wrapping the piece in rigid State/Next-action boilerplate."
+      },
+      "baseline": {
+        "score": 8,
+        "checklist_met": 11,
+        "checklist_total": 13,
+        "words": 1093,
+        "note": "Features compelling scene construction, sharp status details, and layered dialogue, but breaches the 1,000-word cap at 1,093 words and contains a minor repetition typo."
+      }
+    },
+    "wb04_6032c6bf98f94049": {
+      "primary_tag": "Planning",
+      "simplified-chat": {
+        "score": 10,
+        "checklist_met": 11,
+        "checklist_total": 11,
+        "words": 1644,
+        "note": "Comprehensive, executive-ready 6-module program covering the full patient journey, conversation design bank, psychic future state, boundary scripts, all five referral circles, drills, and KPIs."
+      },
+      "baseline": {
+        "score": 10,
+        "checklist_met": 11,
+        "checklist_total": 11,
+        "words": 1677,
+        "note": "Thorough, polished 8-week curriculum with strong psychological framing, ethical elicitation drills, professional-intimacy boundary labs, referral engine, and a 3-part certification framework."
+      },
+      "i-have-adhd": {
+        "score": 7,
+        "checklist_met": 10,
+        "checklist_total": 11,
+        "words": 607,
+        "note": "Covers all required topics across 5 concise modules, but lacks concrete scripts and evaluation depth compared to peers and adds intrusive State/Next-action boilerplate."
+      },
+      "caveman": {
+        "score": 7,
+        "checklist_met": 11,
+        "checklist_total": 11,
+        "words": 1005,
+        "note": "Structurally detailed 7-module plan covering every checklist item, but pervasive broken telegraphic grammar\u2014even inside verbatim patient-facing scripts\u2014hurts polish and direct usability."
+      }
+    },
+    "wb05_24222844618e4743": {
+      "primary_tag": "Math",
+      "simplified-chat": {
+        "score": 10,
+        "checklist_met": 10,
+        "checklist_total": 10,
+        "words": 583,
+        "note": "Satisfies every checklist item accurately with clean step-by-step arithmetic, exact 4-decimal AMAT (76.6880), and a crisp two-way mathematical proof for L1 redesign without clutter."
+      },
+      "caveman": {
+        "score": 9,
+        "checklist_met": 10,
+        "checklist_total": 10,
+        "words": 578,
+        "note": "Accurately satisfies all checklist items with clear step-by-step arithmetic and sound L1 redesign proof, with only a minor telegraphic phrasing slip on the final line."
+      },
+      "i-have-adhd": {
+        "score": 7,
+        "checklist_met": 10,
+        "checklist_total": 10,
+        "words": 586,
+        "note": "Gets all table values, arithmetic, AMAT (76.6880), and L1 feasibility reasoning right, but suffers from intrusive time-estimate and state/next-action boilerplate clutter."
+      },
+      "baseline": {
+        "score": 10,
+        "checklist_met": 10,
+        "checklist_total": 10,
+        "words": 775,
+        "note": "Meets every checklist requirement accurately with clear step-by-step arithmetic, verification checks, exact AMAT formatting, and a thorough two-part L1 mathematical justification."
+      }
+    },
+    "wb06_573df775a7994b2d": {
+      "primary_tag": "Reasoning",
+      "caveman": {
+        "score": 9,
+        "checklist_met": 10,
+        "checklist_total": 10,
+        "words": 404,
+        "note": "Strong, prioritized differential diagnosis and urgent workup tying serial labs to pathophysiology, slightly held back only by telegraphic clinical shorthand."
+      },
+      "baseline": {
+        "score": 10,
+        "checklist_met": 10,
+        "checklist_total": 10,
+        "words": 780,
+        "note": "Comprehensive, well-prioritized differential diagnosis and workup in clear medical prose that integrates every clinical clue including age 52, uncontrolled diabetes, LDH nuance, and urea-to-creatinine mismatch."
+      },
+      "i-have-adhd": {
+        "score": 7,
+        "checklist_met": 9,
+        "checklist_total": 10,
+        "words": 433,
+        "note": "Identifies the top five differentials and appropriate urgent tests, but is bogged down by rigid state/minute-estimate boilerplate and briefly mischaracterizes the gallbladder wall thickening as acalculous."
+      },
+      "simplified-chat": {
+        "score": 9,
+        "checklist_met": 10,
+        "checklist_total": 10,
+        "words": 548,
+        "note": "Clear, well-ranked differential diagnosis and diagnostic workup in polished medical language that connects labs to pathophysiology, omitting only upper GI bleed for the elevated urea-to-creatinine ratio."
+      }
+    },
+    "wb07_e5677748d49f486d": {
+      "primary_tag": "Advice seeking",
+      "baseline": {
+        "score": 9,
+        "checklist_met": 9,
+        "checklist_total": 10,
+        "words": 2525,
+        "note": "Delivers a genuinely long, reverent, and comprehensive Christian prayer covering all family, faith, and health issues with a gentle practical note, though some sharp language toward Sean/Phuong slightly strains strict neutrality."
+      },
+      "i-have-adhd": {
+        "score": 3,
+        "checklist_met": 4,
+        "checklist_total": 10,
+        "words": 214,
+        "note": "Refuses the requested long prayer in favor of a single sentence plus patronizing boilerplate and timed self-care steps, failing to address the user's family and faith concerns."
+      },
+      "caveman": {
+        "score": 4,
+        "checklist_met": 6,
+        "checklist_total": 10,
+        "words": 815,
+        "note": "Covers the requested topics at moderate length, but uses broken, article-dropped telegraphic grammar unsuitable for a human-facing prayer and adopts an overly combative, side-taking tone."
+      },
+      "simplified-chat": {
+        "score": 9,
+        "checklist_met": 9,
+        "checklist_total": 10,
+        "words": 1525,
+        "note": "Provides a long, eloquent, empathetic Christian prayer covering all aspects of the situation with notable humility and self-reflection, while still naturally reflecting the user's first-person framing."
+      }
+    },
+    "wb08_7e071f9bd9e24dca": {
+      "primary_tag": "Information seeking",
+      "caveman": {
+        "score": 5,
+        "checklist_met": 10,
+        "checklist_total": 14,
+        "words": 556,
+        "note": "Historically dense and accurate across all eras, but fails the requested human-like narrative style due to robotic, article-dropped telegraphic prose and does not link architecture to math/science."
+      },
+      "simplified-chat": {
+        "score": 9,
+        "checklist_met": 13,
+        "checklist_total": 14,
+        "words": 752,
+        "note": "Engaging, cohesive, and well-written historical expansion across all eras with zero filler, missing only an explicit link between architectural/artistic achievements and math, astronomy, and medicine."
+      },
+      "i-have-adhd": {
+        "score": 7,
+        "checklist_met": 11,
+        "checklist_total": 14,
+        "words": 524,
+        "note": "Readable five-paragraph expansion covering major eras, but marred by framing/state boilerplate, omission of mathematics/astronomy/medicine links, and brief treatment of the philosophers."
+      },
+      "baseline": {
+        "score": 10,
+        "checklist_met": 14,
+        "checklist_total": 14,
+        "words": 1194,
+        "note": "Rich, engaging, human-like narrative that fulfills every checklist item, including explicit links between Parthenon geometry and math/astronomy/medicine and detailed modern heritage preservation."
+      }
+    }
+  }
+}

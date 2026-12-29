@@ -73,11 +73,25 @@ Every quote below is verbatim from our live Gemini API runs in [`bench/`](./benc
 
 ---
 
-## Verified Benchmark Results (Full Token & Latency Accounting)
+## Verified Benchmark Results (Full Token, Quality & Latency Accounting)
 
-All benchmark scripts, raw outputs, and our independent Devil's Advocate audit are included in [`bench/`](./bench/).
+All benchmark scripts, raw outputs, blind evaluation mappings, and our independent Devil's Advocate audit are included in [`bench/`](./bench/).
 
-### 1. Live Adversarial 4-Prompt Stress-Test + Blind Output-Quality Evaluation (`gemini-4-hydrogen`, 0 Errors)
+### 1. Official **AllenAI WildBench v2** — 8-Category Stratified 4-Way Blind Eval (`gemini-4-hydrogen`, 0 Errors)
+Zero cherry-picking: deterministically selected the first single-turn user prompt from each of **8 distinct `primary_tag` categories** (`Coding & Debugging`, `Editing`, `Creative Writing`, `Planning`, `Math`, `Reasoning`, `Advice seeking`, `Information seeking`; `offset=500`, `94` official AllenAI checklist items total). All 32 outputs were anonymized as randomized `Model_A..D` per task and scored **blind** against AllenAI's official per-task checklists ([`bench/wildbench_4way/`](./bench/wildbench_4way/)).
+
+| Condition (8 WildBench v2 Categories) | **WildBench Avg (/10)** | **Total (/80)** | **Official Checklists Met** | **Avg Words** | Standout Categories |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Baseline** *(no skill — control)* | **9.62** | 77 / 80 | 96.8% (91/94) | 1,118 | Highest raw checklist coverage, longest prose |
+| **`simplified-chat` v4.1 (#1 Skill)** | **8.88** | **71 / 80** | **93.6% (88/94)** | **852 (-23.8%)** | **Tied Baseline** on Planning (`10`), Math (`10`), Advice (`9`), Creative (`8`) |
+| **`caveman`** | 7.12 | 57 / 80 | 88.3% (83/94) | 584 (-47.8%) | Collapsed on Advice (`4`), Creative (`5`), Info seeking (`5`) |
+| **`i-have-adhd`** | 6.88 | 55 / 80 | 87.2% (82/94) | 509 (-54.5%) | Collapsed on Advice (`3`), Planning (`7`), Math (`7`), Reasoning (`7`) |
+
+**Key Takeaway:** On real-world general chat, raw compression (`caveman`: `7.12`) and rigid action-first formatting (`i-have-adhd`: `6.88`) cause a **2.5+ point quality drop** vs. Baseline (`9.62`). Thanks to Auto-Bypass and Tufte/ANSI hierarchy, **`simplified-chat` (`8.88/10`, `93.6%` official checklists)** is the **#1 skill by +1.76 to +2.00 points**, preserving general-chat quality while cutting average word count by **-23.8%**.
+
+---
+
+### 2. Live Adversarial 4-Prompt Stress-Test + Blind Output-Quality Evaluation (`gemini-4-hydrogen`, 0 Errors)
 Tests 4 unseen failure-mode traps: **(P1)** False-positive `NEED_INPUT` paralysis, **(P2)** Nuanced staff-engineer advice, **(P3)** 8-step mTLS override conflict, **(P4)** Subtle `Decimal`/concurrency `Ledger` bug. All 16 responses were anonymized as randomized `Model_A..D` per prompt and scored **blind** on a 5-dimension rubric (0–2 each, `/10` per prompt, `/40` total; anti-verbosity control). Raw blind scores & mapping: [`bench/blind_eval/`](./bench/blind_eval/).
 
 | Condition (Sum of 4 Prompts) | **Blind Quality (/40)** | **Latency** | Visible Words | Prompt Tok | Thought Tok | Output Tok | **Total Tok** |

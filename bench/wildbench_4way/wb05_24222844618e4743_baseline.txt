@@ -1,0 +1,91 @@
+### Original Table
+
+| Memory Hierarchy | Isolated Time (ns) | Cumulative Time (ns) | Global Hit Rate | Weighted Time (ns) |
+|---|---|---|---|---|
+| L1 Cache | 10 | 10 |  | 8.74 |
+| L2 Cache |  | 28 | 5.50% |  |
+| L3 Cache | 29 | 57 |  | 1.71 |
+| RAM | 45 |  | 3.28% | 3.3456 |
+| Disk | 7380 |  | 0.82% | 61.3524 |
+|  |  |  | AMAT: |  |
+
+---
+
+### Solution Outline
+
+1. **Understand the column relationships:**
+   - $\text{Cumulative Time}_i = \text{Cumulative Time}_{i-1} + \text{Isolated Time}_i$ (with $\text{Cumulative Time}_{\text{L1}} = \text{Isolated Time}_{\text{L1}}$).
+   - $\text{Weighted Time}_i = \text{Cumulative Time}_i \times \text{Global Hit Rate}_i$.
+   - $\text{AMAT} = \sum \text{Weighted Time}_i$.
+2. **Solve for L1 Cache's missing Global Hit Rate** using its Cumulative Time and Weighted Time.
+3. **Solve for L2 Cache's missing Isolated Time and Weighted Time** using L1's Cumulative Time and L2's Cumulative Time and Global Hit Rate.
+4. **Solve for L3 Cache's missing Global Hit Rate** using its Cumulative Time and Weighted Time.
+5. **Solve for RAM's missing Cumulative Time** using L3's Cumulative Time and RAM's Isolated Time (and verify against RAM's Weighted Time).
+6. **Solve for Disk's missing Cumulative Time** using RAM's Cumulative Time and Disk's Isolated Time (and verify against Disk's Weighted Time).
+7. **Verify that all Global Hit Rates sum to 100%** as a consistency check.
+8. **Sum all Weighted Times to find AMAT**, formatted to four digits past the decimal point without units.
+9. **Fill in the completed table.**
+
+---
+
+### Step-by-Step Arithmetic
+
+1. **L1 Cache Global Hit Rate:**
+   $$\text{Global Hit Rate}_{\text{L1}} = \frac{\text{Weighted Time}_{\text{L1}}}{\text{Cumulative Time}_{\text{L1}}} = \frac{8.74}{10} = 0.874 = 87.40\%$$
+
+2. **L2 Cache Isolated Time and Weighted Time:**
+   $$\text{Isolated Time}_{\text{L2}} = \text{Cumulative Time}_{\text{L2}} - \text{Cumulative Time}_{\text{L1}} = 28 - 10 = 18$$
+   $$\text{Weighted Time}_{\text{L2}} = \text{Cumulative Time}_{\text{L2}} \times \text{Global Hit Rate}_{\text{L2}} = 28 \times 0.0550 = 1.54$$
+
+3. **L3 Cache Global Hit Rate:**
+   $$\text{Global Hit Rate}_{\text{L3}} = \frac{\text{Weighted Time}_{\text{L3}}}{\text{Cumulative Time}_{\text{L3}}} = \frac{1.71}{57} = 0.03 = 3.00\%$$
+
+4. **RAM Cumulative Time:**
+   $$\text{Cumulative Time}_{\text{RAM}} = \text{Cumulative Time}_{\text{L3}} + \text{Isolated Time}_{\text{RAM}} = 57 + 45 = 102$$
+   *(Check: $102 \times 0.0328 = 3.3456$, which matches the given Weighted Time.)*
+
+5. **Disk Cumulative Time:**
+   $$\text{Cumulative Time}_{\text{Disk}} = \text{Cumulative Time}_{\text{RAM}} + \text{Isolated Time}_{\text{Disk}} = 102 + 7380 = 7482$$
+   *(Check: $7482 \times 0.0082 = 61.3524$, which matches the given Weighted Time.)*
+
+6. **Verify Global Hit Rates Sum to 100%:**
+   $$87.40\% + 5.50\% + 3.00\% + 3.28\% + 0.82\% = 92.90\% + 3.00\% + 3.28\% + 0.82\% = 95.90\% + 3.28\% + 0.82\% = 99.18\% + 0.82\% = 100.00\%$$
+
+7. **Calculate AMAT:**
+   $$\begin{aligned}
+   \text{AMAT} &= 8.74 + 1.54 + 1.71 + 3.3456 + 61.3524 \\
+   8.74 + 1.54 &= 10.28 \\
+   10.28 + 1.71 &= 11.99 \\
+   11.99 + 3.3456 &= 15.3356 \\
+   15.3356 + 61.3524 &= 76.6880
+   \end{aligned}$$
+
+---
+
+### Completed Table
+
+| Memory Hierarchy | Isolated Time (ns) | Cumulative Time (ns) | Global Hit Rate | Weighted Time (ns) |
+|---|---|---|---|---|
+| L1 Cache | 10 | 10 | 87.40% | 8.74 |
+| L2 Cache | 18 | 28 | 5.50% | 1.54 |
+| L3 Cache | 29 | 57 | 3.00% | 1.71 |
+| RAM | 45 | 102 | 3.28% | 3.3456 |
+| Disk | 7380 | 7482 | 0.82% | 61.3524 |
+|  |  |  | AMAT: | 76.6880 |
+
+**AMAT:** 76.6880
+
+---
+
+### Part 2: Can Redesigning L1 Cache Cut 10% Off Total Memory Access Time?
+
+**a) Yes**
+
+**Mathematical justification:**
+A 10% reduction in AMAT requires cutting:
+$$0.10 \times 76.6880 = 7.6688\text{ ns}$$
+(bringing AMAT down to $69.0192\text{ ns}$).
+
+The math allows this in two independent ways when redesigning the L1 cache:
+1. **Reducing L1 isolated access time:** Because every memory access begins at L1, L1's isolated time is included in the cumulative time of all five levels (whose global hit rates sum to 100%). Reducing L1's isolated time by $\Delta t$ reduces AMAT by $\Delta t \times 1.00 = \Delta t$. Setting $\Delta t = 7.6688\text{ ns}$ lowers L1's isolated time from $10\text{ ns}$ to $2.3312\text{ ns}$ (still strictly positive), achieving the full 10% reduction. *(Even if one looked strictly at L1's isolated weighted contribution of $8.74\text{ ns}$, $8.74 > 7.6688$.)*
+2. **Increasing L1 global hit rate:** Increasing L1's hit rate captures accesses that would otherwise miss down to slower levels (especially Disk at $7482\text{ ns}$ or RAM at $102\text{ ns}$). Shifting just $\frac{7.6688}{7482 - 10} \approx 0.1026\%$ of accesses from Disk to L1 reduces AMAT by $7.6688\text{ ns}$ (and at the mathematical limit of a 100% L1 hit rate, AMAT drops all the way to $10\text{ ns}$).

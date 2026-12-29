@@ -1,0 +1,54 @@
+**Done** — Replaced the attention block with explicit Luong dot-product attention (`Dot` → `softmax` → `Dot`) in the model.
+
+> **Note:** `tf.keras.layers.Attention` already computes dot-product attention (whereas `AdditiveAttention` is Bahdanau). Explicit `Dot` layers drop `mask_zero=True` padding masks; use `Attention(name='attention_layer', use_scale=False)` if you need automatic padding-mask support.
+
+```python
+from tensorflow.keras.layers import (
+    Activation,
+    Concatenate,
+    Dense,
+    Dot,
+    Embedding,
+    Input,
+    LSTM,
+)
+import tensorflow as tf
+
+# Encoder
+encoder_inputs = Input(shape=(maxlen_questions,))
+encoder_embedding = Embedding(
+    VOCAB_SIZE, 300, mask_zero=True, weights=[embedding_matrix], trainable=False
+)(encoder_inputs)
+encoder_lstm = LSTM(32, return_sequences=True, return_state=True)
+encoder_outputs, state_h, state_c = encoder_lstm(encoder_embedding)
+
+encoder_states = [state_h, state_c]
+
+# Decoder (Autoencoder)
+decoder_inputs = Input(shape=(maxlen_answers,))
+decoder_embedding = Embedding(
+    VOCAB_SIZE, 300, mask_zero=True, weights=[embedding_matrix], trainable=False
+)(decoder_inputs)
+decoder_lstm = LSTM(32, return_sequences=True, return_state=True)
+decoder_outputs, _, _ = decoder_lstm(decoder_embedding, initial_state=encoder_states)
+
+# Dot-Product Attention (Luong)
+# 1. Score: (batch, maxlen_answers, 32) . (batch, maxlen_questions, 32) -> (batch, maxlen_answers, maxlen_questions)
+attention_scores = Dot(axes=[2, 2], name='attention_scores')([decoder_outputs, encoder_outputs])
+# 2. Weights over encoder timesteps
+attention_weights = Activation('softmax', name='attention_weights')(attention_scores)
+# 3. Context: (batch, maxlen_answers, maxlen_questions) . (batch, maxlen_questions, 32) -> (batch, maxlen_answers, 32)
+attention_out = Dot(axes=[2, 1], name='attention_context')([attention_weights, encoder_outputs])
+
+decoder_concat_input = Concatenate(axis=-1, name='concat_layer')([decoder_outputs, attention_out])
+
+# Output layer
+decoder_dense = Dense(VOCAB_SIZE, activation='softmax')
+output = decoder_dense(decoder_concat_input)
+
+# Autoencoder Model
+model = tf.keras.models.Model([encoder_inputs, decoder_inputs], output)
+model.compile(optimizer=tf.keras.optimizers.RMSprop(), loss='categorical_crossentropy')
+```
+
+**Verified:** None — unverified (no code execution environment available).

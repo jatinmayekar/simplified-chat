@@ -1,0 +1,36 @@
+1. Paste this **Title** (61/70 chars) and **Meta Description** (155/180 chars) into your CMS SEO fields (~1 minute):
+```text
+Title: Weather Tomorrow Bedlington: Accurate Daily & Hourly Forecast
+Meta Description: Check the weather Bedlington tomorrow and plan every day with confidence. Get accurate daily forecasts, hourly temperatures, rain alerts, and wind updates.
+```
+
+2. Paste this **H1** into your page's main heading (~30 seconds):
+```text
+Weather in Bedlington Tomorrow: Daily Forecast for Every Day
+```
+
+3. Paste this **H2** (1 sentence) and **seasonal dress text** (58 words; limit 40–70) into your daily forecast section (~1 minute):
+```text
+H2: Plan your wardrobe around the weather tomorrow Bedlington brings every day throughout the year.
+
+Knowing the local conditions every day helps you dress comfortably across all four seasons. In spring and autumn, wear breathable layers with a lightweight waterproof jacket for sudden coastal showers. Summer days call for cotton shirts, sunglasses, and a light cardigan for breezy evenings. During winter, pack a thermal base layer, a windproof coat, gloves, and sturdy boots.
+```
+
+4. Paste this **H2** (1 sentence) and **annual climate text** (~405 words; ~1.5% keyword density; 13/13 weather topics included) into your main body section (~1 minute):
+```text
+H2: Explore Bedlington's year-round climate statistics, seasonal shifts, and daily weather patterns.
+
+Located in Northumberland near the North Sea coast, Bedlington experiences a temperate maritime climate with mild summers, cool winters, and changeable skies throughout the year. Checking the weather tomorrow Bedlington residents rely on is essential because coastal breezes can shift conditions rapidly within hours.
+
+Temperature varies gently across the four seasons without extreme heatwaves or prolonged freezes. In winter (December to February), daytime highs average 6°C to 7°C while overnight lows dip to 1°C or 2°C. Spring (March to May) brings gradual warmth, with highs climbing from 9°C in March to 15°C in May and lows between 3°C and 7°C. Summer (June to August) is pleasantly mild, reaching average highs of 18°C to 20°C and comfortable nights around 10°C to 12°C. Autumn (September to November) cools steadily from 16°C down to 9°C, with night-time lows hovering between 4°C and 9°C.
+
+Precipitation falls consistently across all twelve months rather than during a single wet season, averaging roughly 650 to 700 millimetres of rain annually. Light drizzle and passing showers are common, though winter snow occurs only occasionally—typically two to six days per year—and rarely settles long near the coast. Relative humidity remains moderate to high year-round, usually sitting between 75% and 88%, which makes crisp winter mornings feel colder than the thermometer suggests.
+
+Wind and atmospheric pressure play major roles in daily life. Prevailing south-westerly winds average 11 to 15 miles per hour, strengthening during autumn and winter Atlantic depressions when barometric pressure drops below 995 hPa. High-pressure ridges in summer bring calm air, bright sun, and extended daylight of up to 17 hours in June. However, cloud cover remains a defining feature of the North East, with overcast skies common between November and February. Coastal sea fog, known locally as haar, drifts inland during late spring and early summer when warm air meets the cool sea. Thunder is infrequent, occurring mostly on warm, humid afternoons between May and August.
+
+There are clear advantages and disadvantages to this climate. On the positive side, Bedlington avoids extreme droughts, severe storms, and oppressive heat, keeping countryside walks green and comfortable. The main disadvantages are persistent wind chill, frequent cloud, and unpredictable rain. Keeping an eye on the weather tomorrow Bedlington forecasts provide helps you enjoy the town's parks and coastline whatever the sky delivers.
+```
+
+5. State: 6/6 Bedlington UK SEO items completed (Title: 61 chars; Meta: 155 chars; H1; H2 #1 + 58-word text; H2 #2 + 405-word text covering temperature, precipitation, wind, sun, cloud, rain, snow, humidity, pressure, fog, thunder, and pros/cons).
+
+Next action: Copy block 1 into your CMS SEO fields and verify the preview shows no truncation (~1 minute).

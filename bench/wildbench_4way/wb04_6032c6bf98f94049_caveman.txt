@@ -1,0 +1,109 @@
+# Executive PRM Training Program: Dental Clinic Patient Journey
+
+**Target Role:** Patient Relationship Manager (PRM) / Treatment Coordinator  
+**Duration:** 6 Weeks (4 weeks intensive + 2 weeks live floor coaching)  
+**Core KPIs:** Consult-to-Show Rate, Treatment Acceptance Rate, Average Case Value, Net Promoter Score (NPS), Referral Conversion Rate.
+
+---
+
+## Module 1: Attraction & Frictionless Entry
+**Objective:** Convert raw inquiry into committed arrival. Set authority and warmth before clinical step.
+
+*   **Lead Triage:** Speed-to-lead < 5 minutes. Tag source (IG, Google, referral, walk-in) in CRM.
+*   **First-Touch Scripting:** Shift focus from price ("How much is implant?") to outcome ("Help find right long-term fix; need 3 quick details first").
+*   **Pre-Arrival Prep:** Send personalized welcome video/audio note. Include clinic map, parking, what happens in first 15 minutes. Kill anxiety early.
+*   **Data Capture:** Log basic demographics, chief complaint, urgency level, communication channel preference.
+
+---
+
+## Module 2: Conversation Design & Ethical Elicitation
+**Objective:** Extract complete psychological, social, and financial profile via natural dialogue. Zero interrogation feel.
+
+*   **Architecture of Inquiry:**
+    *   *Open Framing:* "What made you decide to look at this *now*?" (Uncovers trigger event).
+    *   *Laddering Technique:* Dig past surface symptom to emotional root. Ask "What does that affect for you?" or "And when that happens, what changes?" (3 levels deep).
+    *   *Clean Language:* Repeat patient exact metaphors/words. Never substitute clinical jargon for emotional words.
+    *   *Presupposition:* Frame questions assuming positive partnership ("When we map your timeline...").
+*   **Active Listening Ratios:** 70% patient talk, 30% PRM talk. Use 3-second pause after patient stops speaking; forces deeper truth.
+*   **CRM Tagging Discipline:** Log non-clinical data immediately post-chat: hobbies, kids' names, upcoming milestones (wedding, job change), communication style (analytical vs. emotional).
+
+---
+
+## Module 3: Deep Psychological Mapping & Future-Pacing
+**Objective:** Uncover patient psychic representation of desired future and hidden rejection triggers.
+
+*   **Psychic Representation of Future:**
+    *   Ask: "Fast forward 6 months, teeth fixed. What are you doing differently? Who notices first?"
+    *   Identify core driver: *Pain relief, Functional restoration, Social confidence, Professional status, or Youth/Aesthetics.*
+*   **Expectation Calibration:** Surface unrealistic mental images early ("Hollywood white" vs. natural harmony). Align expectations before dentist enters.
+*   **Friction & Decision-Block Audit:**
+    *   *Fear/Trauma:* Past bad dental experience.
+    *   *Time:* Travel, work schedule, recovery downtime.
+    *   *Silent Decision-Makers:* Spouse, parent, business partner. Ask: "Besides you, whose life changes or who weighs in on big health choices?"
+
+---
+
+## Module 4: Economic Discovery & Financial Architecture
+**Objective:** Map purchasing power and constraints ethically. Remove money shame.
+
+*   **Financial Discovery Framing:** Normalize budget talk. "Good treatment plan fits both mouth and monthly life. Any strict boundaries I must protect before doctor designs options?"
+*   **Value Anchoring:** Establish cost of *inaction* before presenting treatment fee (bone loss, shifting teeth, future emergency cost).
+*   **Possibility Mapping:**
+    *   Segment liquidity vs. cash flow (lump sum vs. monthly financing).
+    *   Phased Treatment Design: Work with dentist to create Tier 1 (Ideal/Full), Tier 2 (Phased/Stabilize now, finish later).
+*   **Micro-Commitments:** Secure verbal agreement on value *before* showing number.
+
+---
+
+## Module 5: Dentist Handoff & Treatment Acceptance
+**Objective:** Bridge emotional profile to clinical diagnosis. Drive high acceptance without hard selling.
+
+*   **The Whisper Handoff:** Brief dentist 60 seconds before consult. Format: *[Name] + [Trigger Event] + [Psychic Future Goal] + [Key Fear] + [Budget Constraint]*.
+*   **Co-Diagnosis Support:** Sit in during presentation. Watch patient micro-expressions (jaw clench, glance away, arms cross). Pause dentist if patient disconnects.
+*   **Post-Consult Debrief (No Dentist in Room):**
+    *   Ask: "Looking at what Dr. showed you, what excites you most? What makes you hesitate?"
+    *   Isolate real objection (Money vs. Trust vs. Time vs. Spouse). Solve specific block; never discount arbitrarily.
+
+---
+
+## Module 6: Radical Personalization & Strategic Boundaries
+**Objective:** Build deep, irreplaceable trust—close enough for private event invites—while holding strict professional line.
+
+*   **Hyper-Personalization Engine:**
+    *   Track life milestones in CRM (birthdays, anniversaries, graduations, promotions, surgeries).
+    *   Send handwritten notes, curated voice notes, or hyper-specific micro-gifts (e.g., favorite tea brand mentioned in consult, not generic clinic swag).
+*   **The "Wedding-Invite" Standard:** Patient views PRM as trusted confidant/concierge, not salesperson. Achieved via zero-judgment listening, fierce advocacy inside clinic, and remembering tiny details.
+*   **Boundary Protocol (No Attendance Rule):**
+    *   Never attend private social events. Maintains clinical objectivity, prevents burnout, avoids ethical blurring.
+    *   *Graceful Decline Script:* "Honored you thought of me—means world. Clinic policy keeps me off personal guest lists so we stay 100% focused on your care here, but I want full photo update next visit. Go celebrate huge."
+    *   Send small celebratory note/token to event instead of physical presence.
+
+---
+
+## Module 7: Referral Engine & Circle Activation
+**Objective:** Turn thrilled patients into active clinic evangelists across all influence circles.
+
+*   **Peak-Emotion Timing:** Never ask for referrals randomly. Ask at 3 exact peaks:
+    1.  Immediate relief post-pain/emergency fix.
+    2.  Mirror-reveal moment (final aesthetic delivery).
+    3.  Post-compliment check-in (2 weeks after completion, when friends/coworkers start noticing).
+*   **Circle-of-Influence Mapping:**
+    *   *Family/Home:* "Most people who fix smile notice spouse or parents suddenly ask questions. Anyone at home putting off care?"
+    *   *Job/Social:* Leverage external validation ("When coworkers ask who did your teeth, tell them story of how nervous you started...").
+    *   *Social Nets (Digital):* Frictionless review/share. Send direct SMS link while patient still in waiting area glowing. Offer behind-the-scenes photo/video shareable asset if patient consents.
+*   **Referral Mechanics:** Use "VIP Guest Pass" (gives referred friend priority triage + dedicated PRM welcome, *never* cheap coupon). Protects clinic positioning.
+
+---
+
+## Training Execution & Evaluation Protocol
+
+### Weekly Cadence
+*   **Weeks 1–2:** Theory + Conversation Design drills + CRM mastery.
+*   **Weeks 3–4:** Simulated patient roleplays (high-fear patient, price-shopper, analytical skeptic, spouse-blocked patient).
+*   **Weeks 5–6:** Live clinic shadowing -> reverse shadowing (trainer observes PRM).
+
+### Scoring Rubric (Pass = 85%+)
+1.  **Data Completeness:** 100% CRM fields populated (clinical trigger, psychic future, financial tier, social circle notes).
+2.  **Talk-to-Listen Ratio:** Verified via call/consult recordings (< 35% PRM talk time).
+3.  **Boundary Integrity:** Pass roleplay test handling personal dinner/event invite without offending patient.
+4.  **Conversion & Referral:** Hit clinic baseline benchmarks by Day 60.

@@ -1,0 +1,160 @@
+[
+  {
+    "id": "2d45177daf64448e",
+    "primary_tag": "Coding & Debugging",
+    "intent": "The user wants to add a dot product attention mechanism to their existing sequence-to-sequence model with Bahdanau attention.",
+    "prompt": "# Encoder\nencoder_inputs = Input(shape=(maxlen_questions ,))\nencoder_embedding = Embedding(VOCAB_SIZE, 300, mask_zero=True, weights=[embedding_matrix], trainable=False)(encoder_inputs)\nencoder_lstm = LSTM(32, return_sequences=True, return_state=True)\nencoder_outputs, state_h, state_c = encoder_lstm(encoder_embedding)\n\nencoder_states = [state_h, state_c]\n\n# Decoder (Autoencoder)\ndecoder_inputs = Input(shape=(maxlen_answers , ))\ndecoder_embedding = Embedding(VOCAB_SIZE, 300, mask_zero=True, weights=[embedding_matrix], trainable=False)(decoder_inputs)\ndecoder_lstm = LSTM(32, return_sequences=True, return_state=True)\ndecoder_outputs, _, _ = decoder_lstm(decoder_embedding, initial_state=encoder_states)\n\n\n# Bahdanau Attention\nattention_layer = Attention(name='attention_layer', use_scale=True)\nattention_out = attention_layer([decoder_outputs, encoder_outputs])\n\ndecoder_concat_input = Concatenate(axis=-1, name='concat_layer')([decoder_outputs, attention_out])\n\n# Output layer\ndecoder_dense = Dense(VOCAB_SIZE, activation='softmax')\noutput = decoder_dense(decoder_concat_input)\n\n# Autoencoder Model\nmodel = tf.keras.models.Model([encoder_inputs, decoder_inputs], output)\nmodel.compile(optimizer=tf.keras.optimizers.RMSprop(), loss='categorical_crossentropy')\n\n\nadd dot product attention mechanism",
+    "checklist": [
+      "Does the AI output correctly explain how to integrate a dot product attention mechanism into the existing model?",
+      "Is the explanation provided by the AI clear and easy to understand, especially in terms of the steps and code modifications needed?",
+      "Does the AI output include a sample code snippet that demonstrates the integration of the dot product attention mechanism?",
+      "Does the AI output maintain the context of the existing model components such as the LSTM layers and the Bahdanau attention?",
+      "Does the AI output specify any necessary adjustments or considerations for the model parameters or architecture when adding the dot product attention?",
+      "Does the output include a dot product attention mechanism as requested?",
+      "Is the dot product attention mechanism properly integrated into the existing encoder-decoder architecture?",
+      "Are the dimensions and shapes of the tensors in the dot product attention mechanism compatible with the rest of the model?",
+      "Does the addition of the dot product attention mechanism improve the model's performance on the intended task compared to the original architecture?",
+      "Is the code for the dot product attention mechanism clear, concise, and properly commented for readability and maintainability?"
+    ]
+  },
+  {
+    "id": "87c5688d070546b9",
+    "primary_tag": "Editing",
+    "intent": "The user wants to create SEO-optimized content for a website, focusing on weather forecasts in Bedlington, UK, for various web elements like titles, meta descriptions, H1, H2, and detailed text content.",
+    "prompt": "Country - United Kingdom.\n1. Write title use the target keyword [weather tomorrow bedlington] - The key must be straight. Title length no more than 70 characters\n2. Write meta description about the weather forecast for every day, use the target keyword [weather bedlington tomorrow] - The key must be straight. The length of the description is no more than 180 characters.\n3. Write H1 about the weather forecast for every day - use the target keywords [weather in bedlington tomorrow] - The key must be straight.\n4. Write H2 about the weather forecast for every day - use the target keywords [weather tomorrow bedlington] - The key must be straight.The length of H2 - 1 sentence! Must be different from\n5. Write text for H2 - 40-70 words about for every day. How to dress in different seasons.\n6. Write 100%, SEO-optimized, unique text high quality content as an English native speaker with using keyword [weather tomorrow bedlington]. The key must be straight. What I need from you is write the weather throughout the year, advantages and disadvantages, and so on - temperature (statistics on degrees in each season of the year), precipitation, wind, sun, cloud, rain, snow, humidity, pressure, fog, thunder. !Keyword Density no more 2,5%. Write H2 for this text - The length of H2 - 1 sentence!",
+    "checklist": [
+      "Does the title contain the target keyword 'weather tomorrow bedlington' and is it within the 70 character limit?",
+      "Is the meta description using the keyword 'weather bedlington tomorrow', does it describe the daily weather forecast, and is it within the 180 character limit?",
+      "Does the H1 header use the keyword 'weather in bedlington tomorrow' and is it appropriately formatted as a header?",
+      "Does the H2 header use the keyword 'weather tomorrow bedlington', is it a single sentence, and is it distinct from other headers?",
+      "Is the text under H2 between 40-70 words and does it provide relevant advice on how to dress in different seasons?",
+      "Does the main content use the keyword 'weather tomorrow bedlington' with a keyword density of no more than 2.5%, and does it cover the required topics such as temperature, precipitation, and other weather-related statistics?",
+      "Is the H2 for the main content a single sentence and does it fit logically with the content provided?",
+      "Does the title include the target keyword 'weather tomorrow bedlington' and is it under 70 characters?",
+      "Does the meta description include the target keyword 'weather bedlington tomorrow', provide a weather forecast, and stay within 180 characters?",
+      "Does the H1 include the target keyword 'weather in bedlington tomorrow' and focus on the weather forecast for every day?",
+      "Does the H2 include the target keyword 'weather tomorrow bedlington', differ from the H1, and consist of a single sentence?",
+      "Does the text for the H2 provide advice on how to dress for different seasons and stay within 40-70 words?",
+      "Is the main content 100% unique, SEO-optimized, and written as a native English speaker would?",
+      "Does the main content include the target keyword 'weather tomorrow bedlington' and cover key weather aspects like temperature, precipitation, wind, sun, clouds, rain, snow, humidity, pressure, fog, and thunder?",
+      "Does the main content have a keyword density no higher than 2.5%?",
+      "Is there an additional H2 for the main content that is a single sentence in length?"
+    ]
+  },
+  {
+    "id": "e7ec17697c10438e",
+    "primary_tag": "Creative Writing",
+    "intent": "The user wants to create a detailed journalistic report using the principles of New Journalism, focusing on a specific scene observed from a hotel window overlooking Taksim Square in Istanbul.",
+    "prompt": "`Special report from my hotel window' \nYou are asked by The Rolling Stones magazine to produce a piece on the 'shady activities' occurring in the Taksim area in Istanbul. As a true `New Journalist', you are working in total immersion in the subject you cover, and have booked a room at the Marmara hotel, which offers an unobstructed view on Taksim Square. \nIn the fashion of New Journalism (see main principles below), produce a report of a specific scene you are witnessing. \n(min 500 words, max 1,000 words) \nScene by scene construction: to witness events first hand and recreate them for the reader. Dialogue. By recording dialogue as fully as possible, the journalist is not only reporting words, but defining and establishing character, as well as involving the reader. The third person. Instead of simply reporting the facts, the journalist has to give the reader a real feeling of the events and people involved. Therefore, protagonists must be treated like characters in a novel. What is their motivation? What are they thinking? Status details. Just as important as the characters and the events, are the surroundings, specifically what people surround themselves with, viewed as the tools for a \"social autopsy\", so we can see people as they see themselves.",
+    "checklist": [
+      "Does the report adhere to the principles of New Journalism, particularly in its scene-by-scene construction, detailed dialogue, and third-person narrative?",
+      "Is the character development in the report robust, providing clear motivations, thoughts, and status details of the individuals involved?",
+      "Does the report effectively recreate the atmosphere of Taksim Square, including descriptions of the surroundings and how they contribute to the social context?",
+      "Is the word count within the specified range of 500 to 1,000 words?",
+      "Does the report involve the reader by making them feel present at the scene through vivid descriptions and interactions?",
+      "Are the events and characters described in a way that reflects a deep immersion into the subject matter?",
+      "Does the report follow the principles of New Journalism, including scene-by-scene construction, dialogue, third-person narrative, and status details?",
+      "Is the report focused on a specific scene witnessed by the journalist from the hotel window, providing a vivid and immersive description of the events?",
+      "Does the report provide insights into the characters involved in the scene, their motivations, thoughts, and actions, treating them as protagonists in a novel?",
+      "Does the report include dialogue that helps to establish the characters and involve the reader in the scene?",
+      "Does the report provide relevant status details about the surroundings and the context of the scene, allowing for a 'social autopsy' of the situation?",
+      "Is the report engaging and informative, giving the reader a real sense of the 'shady activities' occurring in the Taksim area?",
+      "Does the report meet the specified word count requirement (between 500 and 1,000 words)?"
+    ]
+  },
+  {
+    "id": "6032c6bf98f94049",
+    "primary_tag": "Planning",
+    "intent": "The user wants to develop a comprehensive training program for an executive specializing in Patient Relationship Management at Dental Clinics, covering all aspects of a patient's journey from attraction to post-treatment referrals.",
+    "prompt": "Hi. Act as an executive trainer specialized in Patient Relationship Management in Dental Clinics. Elaborate a detailed training program in order to prepare an executive to deal with everything that is involved in the patient\u00b4s journey, including attraction, full understanding of his or her needs, expectations, desires and psichyc representation of the desired future, economic constraints and possibilities, and any other fact that could influence in the decision of accepting or rejecting a treatment to be proposed by the dentist. After that, the executive should be prepared to influence in the patient in order to convince him to recommend the clinic and generate referrals in his or her circles of influence (family, friends, job, social relations, social nets) in order to attract new patients to the clinic. The executive should be trained in conversations design in order to get the appropiate answers and get all the relevant data by means of his interactions with the patients through the whole journey, in an ethical but effective way. He should dedicate his time and effort to build a strong and personalized relation with each patient as to be so close that he could be invited to his or her private events, although he is not supposed to attend.",
+    "checklist": [
+      "Does the output provide a comprehensive training program that covers all aspects of the patient's journey in a dental clinic?",
+      "Is there a clear strategy outlined for understanding and addressing patient needs, expectations, desires, and economic constraints?",
+      "Does the training program include methods for ethically influencing patients to recommend the clinic and generate referrals?",
+      "Are conversation design techniques included in the training to ensure effective and ethical data collection during patient interactions?",
+      "Does the program emphasize the importance of building strong, personalized relationships with patients?",
+      "Is the training structured in a way that prepares the executive to be close enough to patients to potentially be invited to private events, while maintaining professional boundaries?",
+      "Does the training program cover all key aspects of the patient journey, including attraction, understanding needs/expectations/desires, economic considerations, and factors influencing treatment decisions?",
+      "Does the program prepare the executive to effectively influence patients to recommend the clinic and generate referrals within their circles of influence (family, friends, job, social relations, social media)?",
+      "Does the program train the executive in designing conversations to ethically and effectively gather relevant patient data throughout the entire journey?",
+      "Does the program emphasize building strong, personalized relationships with each patient, to the point of potentially being invited to private events (without necessarily attending)?",
+      "Is the training program sufficiently detailed, providing specific strategies, techniques, and examples for each aspect of patient relationship management in dental clinics?"
+    ]
+  },
+  {
+    "id": "24222844618e4743",
+    "primary_tag": "Math",
+    "intent": "The user wants to complete the missing values in a memory hierarchy table, calculate the Average Memory Access Time (AMAT), and determine if a 10% reduction in total memory access time is possible by redesigning L1 cache.",
+    "prompt": "| Memory Hierarchy | Isolated Time (ns) | Cumulative Time (ns) | Global Hit Rate | Weighted Time (ns) |\n|---|---|---|---|---|\n| L1 Cache | 10 | 10 |  | 8.74 |\n| L2 Cache |  | 28 | 5.50% |  |\n| L3 Cache | 29 | 57 |  | 1.71 |\n| RAM | 45 |  | 3.28% | 3.3456 |\n| Disk | 7380 |  | 0.82% | 61.3524 |\n|  |  |  | AMAT: |  | \n\n(Rewrite the table first. Don't fill in any blanks yet. Do that after your arithmetic) \nComplete the blanks on your own, and report your value for AMAT. Please note that the units are already defined at the top of the column, and you therefore do not need to specify it again in your answer. As far as the number of digits of significance to use, you should match that of the weighted time with the most digits of significance, which are the ones for RAM and Disk. In other words, your answer should specify four digits past the decimal point. No more, no less.\n\nOutline a solution in steps first, then actually implement it piece by piece. Show all your work explicitly (write out all the arithmetic)\n--\nIn the AMAT question above, if you are asked to redesign L1 cache to cut 10% off the total memory access time, it is technically possible? Never mind how hard it might be, does the math say you *could* do it?\n\na) Yes\n\nb) No",
+    "checklist": [
+      "Does the AI output correctly rewrite the table with the original values and structure, leaving the blanks as they were?",
+      "Has the AI correctly calculated and filled in the missing values in the table, specifically the 'Isolated Time' for L2 Cache, 'Cumulative Time' for RAM, and 'Global Hit Rate' for L1 Cache, L3 Cache, and Disk?",
+      "Does the AI provide a correct calculation for the Average Memory Access Time (AMAT) with four digits past the decimal point as specified?",
+      "Is the arithmetic shown for each calculation clear, correct, and logically presented step-by-step?",
+      "Does the AI correctly answer whether redesigning L1 cache to cut 10% off the total memory access time is mathematically possible, providing a brief explanation or justification for the answer?",
+      "Did the AI rewrite the table correctly without filling in any blanks?",
+      "Did the AI show step-by-step work to calculate the missing values, including the isolated time for L2 cache, cumulative time for RAM and Disk, and the global hit rates for L1 and L3 caches?",
+      "Did the AI calculate the correct value for AMAT, showing the arithmetic and reporting the answer to four decimal places?",
+      "Did the AI answer the yes/no question about whether it's technically possible to cut 10% off the total memory access time by redesigning L1 cache, based on the math?",
+      "Is the AI's reasoning for the yes/no answer sound and based on the calculated AMAT value?"
+    ]
+  },
+  {
+    "id": "573df775a7994b2d",
+    "primary_tag": "Reasoning",
+    "intent": "The user wants to identify possible medical conditions that could explain the symptoms and lab results described for a patient.",
+    "prompt": "A 52-year-old male patient, who has uncontrolled diabetes mellitus treated with oral depressants, presents with a history of fatigue and general weakness, yellowing of the skin or jaundice that has been progressing rapidly over the past two days, with epigastric abdominal pain, food hesitant vomiting, dark urine color, no elevation of temperature, systolic pressure. 9, and there are no other precedents.\nAbdominal ultrasound: normal, except for the presence of gallstones and thickening of the gallbladder wall. The bile ducts inside and outside the liver are not dilated, and the liver is normal.\nAxial tomography of the abdomen and pelvis( CT ) : the same findings seen with abdominal ultrasound.\nLaboratory tests: white blood cells 7800, hemoglobin 10.2, platelets 72000, blood sugar 440, creatinine 1.1, urea 113, total bilirubin 13.8, direct bilirubin 10.2, ALT 82, AST 83, ALP 221.\nAfter two days, the tests were as follows: white blood cells 10, hemoglobin 8.5, platelets 62, sugar 345, creatinine 1.2, urea: 108, albumin: 3.6, total bilirubin 53, direct bilirubin 21, ALP: 86, ALT 42, CA19-9 : 64, INR 1.15, LDH 280, serum iron 44, iron binding capacity 220.\n\nWhat is the differential diagnosis for this condition?",
+    "checklist": [
+      "Does the AI output correctly identify and list potential differential diagnoses based on the patient's symptoms, lab results, and imaging findings?",
+      "Does the AI output provide a brief explanation or rationale for each differential diagnosis mentioned?",
+      "Does the AI output consider the patient's specific context, such as age, uncontrolled diabetes, and the rapid progression of symptoms?",
+      "Is the medical terminology used in the AI output accurate and appropriate for the context?",
+      "Does the AI output suggest any further diagnostic tests or evaluations that might be necessary to narrow down the diagnosis?",
+      "Does the AI output include the most likely diagnosis based on the patient's symptoms, imaging findings, and laboratory results?",
+      "Does the AI output provide a comprehensive list of differential diagnoses that should be considered given the patient's presentation?",
+      "Does the AI output prioritize the differential diagnoses based on the likelihood of each condition, considering the specific details provided in the case?",
+      "Does the AI output explain the reasoning behind each differential diagnosis, connecting the patient's findings to the pathophysiology of the conditions mentioned?",
+      "Does the AI output use clear and concise medical language, avoiding ambiguity or vagueness in the explanations provided?"
+    ]
+  },
+  {
+    "id": "e5677748d49f486d",
+    "primary_tag": "Advice seeking",
+    "intent": "The user wants to request a long prayer for a complex family situation involving financial control, infidelity, neglect, and religious conflicts.",
+    "prompt": "My wife Phuong has hijacked control of the family finances and stolen our wealth for herself. At the same time, she is consorting with the enemy, Sean, a coworker who has a very toxic effect on our family. He is actively trying to steal all I have, destroy my family, and eliminate me. Meanwhile, my son John is suffering from the neglect and abuse my wife is causing, and a conflict he shouldn't have to be involved in but nevertheless affects him. My wife is a religious person, but doesn't take faith seriously as she only attends church sometimes  as an afterthought and doesn't practice Christianity in her daily life. She speaks evil of Christians. This is aligned with Sean, who is a universalist but calls himself a Christian. He attends no church, doesn't pray, read the Bible, fellowship with Christians, believe the Bible or follow God. My son's faith is challenged by my wife's poor mothering, my wife's faithless and fake love for me, and Sean's insidious influence on our lives. Phuong makes emotional decisions and threatens me constantly. Her behavior, along with Sean's and some others have caused me chronic health problems and undue stress. Pray the longest prayer possible regarding this situation.",
+    "checklist": [
+      "Does the AI output appropriately address the user's request for a prayer regarding the specific family and faith-related issues mentioned?",
+      "Is the prayer provided by the AI respectful and sensitive to the complex personal and emotional context described by the user?",
+      "Does the AI avoid making judgments or assumptions about the characters and situations described beyond what is presented by the user?",
+      "Does the AI maintain a neutral and supportive tone throughout the prayer?",
+      "Is the prayer comprehensive, covering the aspects of family conflict, faith challenges, and personal health issues mentioned by the user?",
+      "Does the prayer show empathy and compassion for the difficult family situation described?",
+      "Is the prayer respectful and avoid making judgements about the wife, coworker Sean, or the son's faith?",
+      "Does the prayer focus on asking for God's wisdom, guidance, healing and peace for the family rather than taking sides?",
+      "Is the prayer an appropriate length given the request for 'the longest prayer possible' about the situation?",
+      "Does the prayer incorporate relevant Christian themes, scriptures or principles that could provide hope and perspective?"
+    ]
+  },
+  {
+    "id": "7e071f9bd9e24dca",
+    "primary_tag": "Information seeking",
+    "intent": "The user wants to expand on the provided brief history of Athens with more detailed and comprehensive information, using a human-like style that avoids repetition and randomness.",
+    "prompt": "A Brief History\n\nStretching back over 3,400 years, Athens is one of the oldest cities in the world and is often considered the birthplace of Western civilization. Emblematic of Ancient Greece, the city-state was the center of arts, philosophy, and the sciences. Home to some of the Western world\u2019s most influential thinkers, such as Socrates, Plato, and Aristotle, the city\u2019s contribution to human thought continues to reverberate globally.\n\nOriginally a cluster of small villages, Athens evolved into a powerful city under the rule of King Theseus. As democracy flourished, Athens went on to create impressive works of architecture and art that showcased their incredible advancements in fields like mathematics, astronomy, and medicine.\n\nSurviving various invasions and suppressions, Athens has been redrawn and recast multiple times under new rulers. However, it was in the modern era that the city experienced a true renaissance, evolving into a cosmopolitan center while simultaneously working to retain and preserve its rich cultural and historical legacy.\nExpand more on the above content with more detailed and comprehensive history using Human like style, non repetitive phrases and avoiding randomness.",
+    "checklist": [
+      "Does the output provide additional historical details that expand on Athens' evolution from a cluster of villages to a powerful city-state?",
+      "Is the information about Athens' contributions to arts, philosophy, and sciences further elaborated with specific examples or notable historical events?",
+      "Does the output maintain a human-like narrative style that is engaging and free from repetitive phrases and randomness?",
+      "Are the descriptions of architectural and artistic achievements in Athens linked to their advancements in mathematics, astronomy, and medicine?",
+      "Does the output discuss the impact of various invasions and rulers on Athens' cultural and historical landscape?",
+      "Is there a clear explanation of how Athens managed to preserve its cultural heritage while evolving into a cosmopolitan center in the modern era?",
+      "Are the contributions of key historical figures like Socrates, Plato, and Aristotle to global thought further detailed?",
+      "Does the output avoid anachronisms and historically inaccurate statements?",
+      "Does the output provide a more detailed and comprehensive history of Athens compared to the original content?",
+      "Does the output maintain a human-like writing style, using varied and non-repetitive phrases?",
+      "Does the output avoid randomness and stay focused on expanding the relevant historical information about Athens?",
+      "Does the output cover key historical periods and events in the development of Athens, such as its origins, the rule of King Theseus, the flourishing of democracy, and its modern renaissance?",
+      "Does the output elaborate on the cultural, artistic, philosophical, and scientific achievements of Athens throughout its history?",
+      "Does the output maintain coherence and logical flow while expanding on the original content?"
+    ]
+  }
+]

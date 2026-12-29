@@ -1,0 +1,18 @@
+{
+  "tid": "wb01_2d45177daf64448e",
+  "primary_tag": "Coding & Debugging",
+  "intent": "The user wants to add a dot product attention mechanism to their existing sequence-to-sequence model with Bahdanau attention.",
+  "prompt": "# Encoder\nencoder_inputs = Input(shape=(maxlen_questions ,))\nencoder_embedding = Embedding(VOCAB_SIZE, 300, mask_zero=True, weights=[embedding_matrix], trainable=False)(encoder_inputs)\nencoder_lstm = LSTM(32, return_sequences=True, return_state=True)\nencoder_outputs, state_h, state_c = encoder_lstm(encoder_embedding)\n\nencoder_states = [state_h, state_c]\n\n# Decoder (Autoencoder)\ndecoder_inputs = Input(shape=(maxlen_answers , ))\ndecoder_embedding = Embedding(VOCAB_SIZE, 300, mask_zero=True, weights=[embedding_matrix], trainable=False)(decoder_inputs)\ndecoder_lstm = LSTM(32, return_sequences=True, return_state=True)\ndecoder_outputs, _, _ = decoder_lstm(decoder_embedding, initial_state=encoder_states)\n\n\n# Bahdanau Attention\nattention_layer = Attention(name='attention_layer', use_scale=True)\nattention_out = attention_layer([decoder_outputs, encoder_outputs])\n\ndecoder_concat_input = Concatenate(axis=-1, name='concat_layer')([decoder_outputs, attention_out])\n\n# Output layer\ndecoder_dense = Dense(VOCAB_SIZE, activation='softmax')\noutput = decoder_dense(decoder_concat_input)\n\n# Autoencoder Model\nmodel = tf.keras.models.Model([encoder_inputs, decoder_inputs], output)\nmodel.compile(optimizer=tf.keras.optimizers.RMSprop(), loss='categorical_crossentropy')\n\n\nadd dot product attention mechanism",
+  "official_checklist": [
+    "Does the AI output correctly explain how to integrate a dot product attention mechanism into the existing model?",
+    "Is the explanation provided by the AI clear and easy to understand, especially in terms of the steps and code modifications needed?",
+    "Does the AI output include a sample code snippet that demonstrates the integration of the dot product attention mechanism?",
+    "Does the AI output maintain the context of the existing model components such as the LSTM layers and the Bahdanau attention?",
+    "Does the AI output specify any necessary adjustments or considerations for the model parameters or architecture when adding the dot product attention?",
+    "Does the output include a dot product attention mechanism as requested?",
+    "Is the dot product attention mechanism properly integrated into the existing encoder-decoder architecture?",
+    "Are the dimensions and shapes of the tensors in the dot product attention mechanism compatible with the rest of the model?",
+    "Does the addition of the dot product attention mechanism improve the model's performance on the intended task compared to the original architecture?",
+    "Is the code for the dot product attention mechanism clear, concise, and properly commented for readability and maintainability?"
+  ]
+}

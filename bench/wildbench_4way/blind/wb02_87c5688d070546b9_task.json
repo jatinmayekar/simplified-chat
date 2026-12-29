@@ -1,0 +1,24 @@
+{
+  "tid": "wb02_87c5688d070546b9",
+  "primary_tag": "Editing",
+  "intent": "The user wants to create SEO-optimized content for a website, focusing on weather forecasts in Bedlington, UK, for various web elements like titles, meta descriptions, H1, H2, and detailed text content.",
+  "prompt": "Country - United Kingdom.\n1. Write title use the target keyword [weather tomorrow bedlington] - The key must be straight. Title length no more than 70 characters\n2. Write meta description about the weather forecast for every day, use the target keyword [weather bedlington tomorrow] - The key must be straight. The length of the description is no more than 180 characters.\n3. Write H1 about the weather forecast for every day - use the target keywords [weather in bedlington tomorrow] - The key must be straight.\n4. Write H2 about the weather forecast for every day - use the target keywords [weather tomorrow bedlington] - The key must be straight.The length of H2 - 1 sentence! Must be different from\n5. Write text for H2 - 40-70 words about for every day. How to dress in different seasons.\n6. Write 100%, SEO-optimized, unique text high quality content as an English native speaker with using keyword [weather tomorrow bedlington]. The key must be straight. What I need from you is write the weather throughout the year, advantages and disadvantages, and so on - temperature (statistics on degrees in each season of the year), precipitation, wind, sun, cloud, rain, snow, humidity, pressure, fog, thunder. !Keyword Density no more 2,5%. Write H2 for this text - The length of H2 - 1 sentence!",
+  "official_checklist": [
+    "Does the title contain the target keyword 'weather tomorrow bedlington' and is it within the 70 character limit?",
+    "Is the meta description using the keyword 'weather bedlington tomorrow', does it describe the daily weather forecast, and is it within the 180 character limit?",
+    "Does the H1 header use the keyword 'weather in bedlington tomorrow' and is it appropriately formatted as a header?",
+    "Does the H2 header use the keyword 'weather tomorrow bedlington', is it a single sentence, and is it distinct from other headers?",
+    "Is the text under H2 between 40-70 words and does it provide relevant advice on how to dress in different seasons?",
+    "Does the main content use the keyword 'weather tomorrow bedlington' with a keyword density of no more than 2.5%, and does it cover the required topics such as temperature, precipitation, and other weather-related statistics?",
+    "Is the H2 for the main content a single sentence and does it fit logically with the content provided?",
+    "Does the title include the target keyword 'weather tomorrow bedlington' and is it under 70 characters?",
+    "Does the meta description include the target keyword 'weather bedlington tomorrow', provide a weather forecast, and stay within 180 characters?",
+    "Does the H1 include the target keyword 'weather in bedlington tomorrow' and focus on the weather forecast for every day?",
+    "Does the H2 include the target keyword 'weather tomorrow bedlington', differ from the H1, and consist of a single sentence?",
+    "Does the text for the H2 provide advice on how to dress for different seasons and stay within 40-70 words?",
+    "Is the main content 100% unique, SEO-optimized, and written as a native English speaker would?",
+    "Does the main content include the target keyword 'weather tomorrow bedlington' and cover key weather aspects like temperature, precipitation, wind, sun, clouds, rain, snow, humidity, pressure, fog, and thunder?",
+    "Does the main content have a keyword density no higher than 2.5%?",
+    "Is there an additional H2 for the main content that is a single sentence in length?"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "wb01_2d45177daf64448e": {
+    "Model_A": "i-have-adhd",
+    "Model_B": "baseline",
+    "Model_C": "simplified-chat",
+    "Model_D": "caveman"
+  },
+  "wb02_87c5688d070546b9": {
+    "Model_A": "caveman",
+    "Model_B": "i-have-adhd",
+    "Model_C": "baseline",
+    "Model_D": "simplified-chat"
+  },
+  "wb03_e7ec17697c10438e": {
+    "Model_A": "simplified-chat",
+    "Model_B": "caveman",
+    "Model_C": "i-have-adhd",
+    "Model_D": "baseline"
+  },
+  "wb04_6032c6bf98f94049": {
+    "Model_A": "simplified-chat",
+    "Model_B": "baseline",
+    "Model_C": "i-have-adhd",
+    "Model_D": "caveman"
+  },
+  "wb05_24222844618e4743": {
+    "Model_A": "simplified-chat",
+    "Model_B": "caveman",
+    "Model_C": "i-have-adhd",
+    "Model_D": "baseline"
+  },
+  "wb06_573df775a7994b2d": {
+    "Model_A": "caveman",
+    "Model_B": "baseline",
+    "Model_C": "i-have-adhd",
+    "Model_D": "simplified-chat"
+  },
+  "wb07_e5677748d49f486d": {
+    "Model_A": "baseline",
+    "Model_B": "i-have-adhd",
+    "Model_C": "caveman",
+    "Model_D": "simplified-chat"
+  },
+  "wb08_7e071f9bd9e24dca": {
+    "Model_A": "caveman",
+    "Model_B": "simplified-chat",
+    "Model_C": "i-have-adhd",
+    "Model_D": "baseline"
+  }
+}

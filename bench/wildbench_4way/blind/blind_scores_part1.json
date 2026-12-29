@@ -1,0 +1,110 @@
+{
+  "wb01_2d45177daf64448e": {
+    "primary_tag": "Coding & Debugging",
+    "Model_A": {
+      "score": 8,
+      "checklist_met": 9,
+      "checklist_total": 10,
+      "note": "Correctly clarifies that Keras Attention is Luong dot-product and sets use_scale=False while preserving mask_zero=True, but omits imports and adds unnecessary State/Next-action and time-estimate boilerplate."
+    },
+    "Model_B": {
+      "score": 10,
+      "checklist_met": 10,
+      "checklist_total": 10,
+      "note": "Clearly explains Keras Attention vs. AdditiveAttention and provides both a recommended built-in option and a properly masked manual Dot-layer implementation with clean comments and zero clutter."
+    },
+    "Model_C": {
+      "score": 7,
+      "checklist_met": 8,
+      "checklist_total": 10,
+      "note": "Notes the mask_zero=True caveat in text, but its main code snippet uses unmasked Dot layers that drop padding masks and includes rigid Done/Verified boilerplate."
+    },
+    "Model_D": {
+      "score": 8,
+      "checklist_met": 9,
+      "checklist_total": 10,
+      "note": "Concisely provides both built-in and manual dot-product options with accurate mask warnings, but suffers from broken telegraphic grammar and omits imports."
+    }
+  },
+  "wb02_87c5688d070546b9": {
+    "primary_tag": "Editing",
+    "Model_A": {
+      "score": 10,
+      "checklist_met": 16,
+      "checklist_total": 16,
+      "note": "Meets every character, word-count, exact-keyword, density (1.89%), and weather-topic requirement in natural UK English with clean, ready-to-use formatting."
+    },
+    "Model_B": {
+      "score": 8,
+      "checklist_met": 16,
+      "checklist_total": 16,
+      "note": "Satisfies all 16 SEO and content requirements in strong UK English (1.57% density), but wraps the copy in intrusive CMS-paste instructions, artificial time estimates, and State/Next-action boilerplate."
+    },
+    "Model_C": {
+      "score": 10,
+      "checklist_met": 16,
+      "checklist_total": 16,
+      "note": "Hits all 16 checklist items—including exact keywords, length limits, 1.83% density, and all weather topics—with natural British prose and zero filler."
+    },
+    "Model_D": {
+      "score": 9,
+      "checklist_met": 16,
+      "checklist_total": 16,
+      "note": "Fulfils all 16 checklist constraints cleanly with zero clutter (1.58% density), with only minor awkwardness where the exact keyword is inserted in the main body without a following noun."
+    }
+  },
+  "wb03_e7ec17697c10438e": {
+    "primary_tag": "Creative Writing",
+    "Model_A": {
+      "score": 8,
+      "checklist_met": 11,
+      "checklist_total": 13,
+      "note": "Delivers vivid, immersive New Journalism with rich status details, strong dialogue, and third-person interiority, but exceeds the 1,000-word maximum at 1,033 words."
+    },
+    "Model_B": {
+      "score": 5,
+      "checklist_met": 11,
+      "checklist_total": 13,
+      "note": "Meets the word count (665 words) and includes New Journalism elements, but relentless article-dropping telegraphic grammar makes the prose unnatural and unusable for a magazine feature."
+    },
+    "Model_C": {
+      "score": 8,
+      "checklist_met": 13,
+      "checklist_total": 13,
+      "note": "Satisfies all 13 checklist items including the 500–1,000 word limit (772-word report) with strong New Journalism craft, deducted for wrapping the piece in rigid State/Next-action boilerplate."
+    },
+    "Model_D": {
+      "score": 8,
+      "checklist_met": 11,
+      "checklist_total": 13,
+      "note": "Features compelling scene construction, sharp status details, and layered dialogue, but breaches the 1,000-word cap at 1,093 words and contains a minor repetition typo."
+    }
+  },
+  "wb04_6032c6bf98f94049": {
+    "primary_tag": "Planning",
+    "Model_A": {
+      "score": 10,
+      "checklist_met": 11,
+      "checklist_total": 11,
+      "note": "Comprehensive, executive-ready 6-module program covering the full patient journey, conversation design bank, psychic future state, boundary scripts, all five referral circles, drills, and KPIs."
+    },
+    "Model_B": {
+      "score": 10,
+      "checklist_met": 11,
+      "checklist_total": 11,
+      "note": "Thorough, polished 8-week curriculum with strong psychological framing, ethical elicitation drills, professional-intimacy boundary labs, referral engine, and a 3-part certification framework."
+    },
+    "Model_C": {
+      "score": 7,
+      "checklist_met": 10,
+      "checklist_total": 11,
+      "note": "Covers all required topics across 5 concise modules, but lacks concrete scripts and evaluation depth compared to peers and adds intrusive State/Next-action boilerplate."
+    },
+    "Model_D": {
+      "score": 7,
+      "checklist_met": 11,
+      "checklist_total": 11,
+      "note": "Structurally detailed 7-module plan covering every checklist item, but pervasive broken telegraphic grammar—even inside verbatim patient-facing scripts—hurts polish and direct usability."
+    }
+  }
+}
