@@ -1,0 +1,47 @@
+Self-contained `RateLimiter` using `collections.deque` and `time.monotonic()`.
+
+```python
+from collections import defaultdict, deque
+import time
+
+
+class RateLimiter:
+    def __init__(self, max_requests=10, window_seconds=60):
+        self.max_requests = max_requests
+        self.window_seconds = window_seconds
+        self._windows = defaultdict(deque)
+
+    def _prune(self, user_id, now):
+        q = self._windows[user_id]
+        cutoff = now - self.window_seconds
+        while q and q[0] <= cutoff:
+            q.popleft()
+        if not q:
+            del self._windows[user_id]
+            return ()
+        return q
+
+    def check(self, user_id):
+        q = self._prune(user_id, time.monotonic())
+        return len(q) < self.max_requests
+
+    def update(self, user_id):
+        now = time.monotonic()
+        self._prune(user_id, now)
+        self._windows[user_id].append(now)
+
+    def reset(self, user_id):
+        self._windows.pop(user_id, None)
+
+    def frame_status(self, user_id):
+        now = time.monotonic()
+        active = [t for t in self._windows.get(user_id, ()) if now - t < self.window_seconds]
+        return f"User {user_id}: {len(active)}/{self.max_requests} requests in {self.window_seconds}s window"
+```
+
+Details:
+- `_prune` removes timestamps older than `60` seconds and deletes empty user entries to prevent memory leaks.
+- `check(user_id)` returns `True` if user count under `10`.
+- `update(user_id)` prunes expired entries, records current `time.monotonic()`.
+- `reset(user_id)` drops user history.
+- `frame_status(user_id)` uses 3-line body to format active request count without mutating state.

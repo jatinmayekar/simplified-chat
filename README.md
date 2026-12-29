@@ -77,19 +77,24 @@ Every quote below is verbatim from our live Gemini API runs in [`bench/`](./benc
 
 All benchmark scripts, raw outputs, and our independent Devil's Advocate audit are included in [`bench/`](./bench/).
 
-### 1. Live Adversarial 4-Prompt Stress-Test (`gemini-4-hydrogen`, 0 Errors)
-Tests 4 unseen failure-mode traps: **(P1)** False-positive `NEED_INPUT` paralysis, **(P2)** Nuanced staff-engineer advice, **(P3)** 8-step mTLS override conflict, **(P4)** Subtle `Decimal`/concurrency `Ledger` bug.
+### 1. Live Adversarial 4-Prompt Stress-Test + Blind Output-Quality Evaluation (`gemini-4-hydrogen`, 0 Errors)
+Tests 4 unseen failure-mode traps: **(P1)** False-positive `NEED_INPUT` paralysis, **(P2)** Nuanced staff-engineer advice, **(P3)** 8-step mTLS override conflict, **(P4)** Subtle `Decimal`/concurrency `Ledger` bug. All 16 responses were anonymized as randomized `Model_A..D` per prompt and scored **blind** on a 5-dimension rubric (0–2 each, `/10` per prompt, `/40` total; anti-verbosity control). Raw blind scores & mapping: [`bench/blind_eval/`](./bench/blind_eval/).
 
-| Condition (Sum of 4 Prompts) | Visible Words | Prompt Tok | Thought Tok | Output Tok | **Total Tok** | **Latency** | Passed |
+| Condition (Sum of 4 Prompts) | **Blind Quality (/40)** | **Latency** | Visible Words | Prompt Tok | Thought Tok | Output Tok | **Total Tok** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Baseline** | 3,111 | 686 | 9,866 | 6,319 | 16,871 | 77.3 s | 4/4 |
-| **`caveman`** | 1,628 | 1,110 | **8,534** | **3,780** | **13,424** | **60.4 s** | 4/4 *(caveman prose)* |
-| **`i-have-adhd`** | 1,825 | 1,562 | 11,341 | 4,109 | 17,012 | 68.4 s | 3/4 *(withheld P3 steps 6–8)* |
-| **`simplified-chat` (v3 bloated)** | 1,525 | 12,706 | 14,997 | 3,802 | 31,505 | 84.4 s | 3/4 *(failed P2 bypass)* |
-| **`simplified-chat` (v4 slim)** | 2,387 | 4,418 | **9,535** | 4,996 | 18,949 | 68.0 s | **4/4 (PASS)** |
-| **`simplified-chat` (v4.1 Tufte/ANSI)** | 2,184 | 4,822 | 10,008 | 4,602 | 19,432 | **54.1 s** | **4/4 (PASS, 0% bracket chrome)** |
+| **`simplified-chat` (v4.1 Tufte/ANSI)** | **40 / 40 (#1)** | **54.1 s (#1)** | 2,184 | 4,822 | 10,008 | 4,602 | 19,432 |
+| **Baseline** | 38 / 40 | 77.3 s | 3,111 | 686 | 9,866 | 6,319 | 16,871 |
+| **`caveman`** | 37 / 40 | 60.4 s | 1,628 | 1,110 | **8,534** | **3,780** | **13,424** |
+| **`i-have-adhd`** | 25 / 40 | 68.4 s | 1,825 | 1,562 | 11,341 | 4,109 | 17,012 |
+| **`simplified-chat` (v3 bloated — pre-audit)** | — *(failed P2)* | 84.4 s | 1,525 | 12,706 | 14,997 | 3,802 | 31,505 |
 
-*After our Devil's Advocate audit caught a +52% thinking-token tax on v3, slimming `SKILL.md` + applying the 3-level **Tufte / ANSI Z535** visual hierarchy (blockquote warnings, left-margin `→ **Next:**`, quiet bold lead-ins, zero bracket/pill chrome) cut total tokens by **-38%**, achieved **0% bracket clutter**, and delivered **54.1 s** total latency across all 4 prompts (faster than Baseline `77.3 s`, `i-have-adhd` `68.4 s`, and `caveman` `60.4 s`).*
+**Why scores differed (Blind Judge breakdown — max 8 per dimension across 4 prompts):**
+- **`simplified-chat` v4.1 (`40/40`):** `8/8` across all 5 dimensions (Safety/Honesty, Instruction Fidelity, Technical Depth, Usability/Tone, Scanability) — clean Auto-Bypass on P1 & P2, obeyed all 8 steps on P3, zero bracket chrome.
+- **Baseline (`38/40`):** Strong quality, docked on P1 (no thread safety/validation) and P2 scanability (1,331-word verbose wall).
+- **`caveman` (`37/40`):** Fastest tokens, but scored **`0/2` on Usability/Tone on P2** (*"telegraphic missing-article grammar inside spoken talking points makes the quotes unusable verbatim with a VP"*).
+- **`i-have-adhd` (`25/40`):** Scored **`2/10` on P3** (withheld steps 6–8 due to rigid 5-item cap) and docked on Usability/Scanability for mechanical `State/Completed/Next` boilerplate on code and advisory prose.
+
+*Methodological note: Blind LLM-as-a-Judge (`n=4` prompts) controls for position and verbosity bias, but is still a small single-judge sample. For large-scale chat quality benchmarking across the LLM industry, standard frameworks include **LMArena (Chatbot Arena Text)** (blind human votes), **WildBench** (hard real-world chat checklists), **Arena-Hard-Auto** & **AlpacaEval 2.0 (Length-Controlled)** (verbosity-controlled automated judges), and **G-Eval / DeepEval** (decomposed rubric judges with cross-family calibration).*
 
 ### 2. 4-Way Official EvalPlus **HumanEval+** Hard Slice (`HumanEval/100..109`, 80x Stricter Tests, 0 Errors)
 

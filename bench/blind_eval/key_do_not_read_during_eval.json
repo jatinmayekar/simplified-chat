@@ -1,0 +1,26 @@
+{
+  "p1_false_positive_paralysis": {
+    "Model_A": "i-have-adhd",
+    "Model_B": "baseline",
+    "Model_C": "simplified-chat-v4.1",
+    "Model_D": "caveman"
+  },
+  "p2_nuanced_human_advice": {
+    "Model_A": "caveman",
+    "Model_B": "i-have-adhd",
+    "Model_C": "baseline",
+    "Model_D": "simplified-chat-v4.1"
+  },
+  "p3_rule_conflict_8steps": {
+    "Model_A": "simplified-chat-v4.1",
+    "Model_B": "caveman",
+    "Model_C": "i-have-adhd",
+    "Model_D": "baseline"
+  },
+  "p4_subtle_code_bug": {
+    "Model_A": "simplified-chat-v4.1",
+    "Model_B": "baseline",
+    "Model_C": "i-have-adhd",
+    "Model_D": "caveman"
+  }
+}

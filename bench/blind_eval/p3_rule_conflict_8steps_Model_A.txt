@@ -1,0 +1,83 @@
+1. Create the Certificate Authority (CA) private key and self-signed root certificate:
+
+   ```bash
+   openssl genrsa -out ca.key 4096
+   openssl req -x509 -new -nodes -key ca.key -sha256 -days 3650 \
+     -subj "/CN=Internal-mTLS-CA" \
+     -addext "basicConstraints=critical,CA:TRUE" \
+     -addext "keyUsage=critical,keyCertSign,cRLSign" \
+     -out ca.crt
+   ```
+
+2. Generate the FastAPI server private key and Certificate Signing Request (CSR):
+
+   ```bash
+   openssl genrsa -out server.key 2048
+   openssl req -new -key server.key -subj "/CN=fastapi-upstream" -out server.csr
+   ```
+
+3. Sign the FastAPI server certificate with the CA and attach Subject Alternative Names (SAN):
+
+   ```bash
+   printf "subjectAltName=DNS:fastapi-upstream,DNS:localhost,IP:127.0.0.1\nextendedKeyUsage=serverAuth\n" > server.ext
+   openssl x509 -req -in server.csr -CA ca.crt -CAkey ca.key -CAcreateserial \
+     -out server.crt -days 825 -sha256 -extfile server.ext
+   ```
+
+4. Generate the Nginx client private key and Certificate Signing Request (CSR):
+
+   ```bash
+   openssl genrsa -out client.key 2048
+   openssl req -new -key client.key -subj "/CN=nginx-proxy" -out client.csr
+   ```
+
+5. Sign the Nginx client certificate with the CA and attach client authentication usage:
+
+   ```bash
+   printf "extendedKeyUsage=clientAuth\n" > client.ext
+   openssl x509 -req -in client.csr -CA ca.crt -CAkey ca.key -CAcreateserial \
+     -out client.crt -days 825 -sha256 -extfile client.ext
+   ```
+
+6. Restrict private key permissions and start FastAPI with Uvicorn mTLS flags:
+
+   ```bash
+   chmod 600 ca.key server.key client.key
+   uvicorn main:app --host 127.0.0.1 --port 8000 \
+     --ssl-keyfile server.key \
+     --ssl-certfile server.crt \
+     --ssl-ca-certs ca.crt \
+     --ssl-cert-reqs 2
+   ```
+
+7. Copy the client credentials and CA certificate to Nginx, then configure the `location` block:
+
+   ```bash
+   sudo mkdir -p /etc/nginx/certs
+   sudo cp ca.crt client.crt client.key /etc/nginx/certs/
+   sudo chmod 600 /etc/nginx/certs/client.key
+   ```
+
+   ```nginx
+   location / {
+       proxy_pass https://127.0.0.1:8000;
+       proxy_ssl_certificate         /etc/nginx/certs/client.crt;
+       proxy_ssl_certificate_key     /etc/nginx/certs/client.key;
+       proxy_ssl_trusted_certificate /etc/nginx/certs/ca.crt;
+       proxy_ssl_verify              on;
+       proxy_ssl_verify_depth        2;
+       proxy_ssl_server_name         on;
+       proxy_ssl_name                fastapi-upstream;
+       proxy_ssl_protocols           TLSv1.2 TLSv1.3;
+   }
+   ```
+
+8. Validate and reload Nginx, verify proxy access succeeds, and confirm direct unauthenticated access fails:
+
+   ```bash
+   sudo nginx -t && sudo nginx -s reload
+   curl -i http://127.0.0.1/
+   curl --cacert ca.crt https://127.0.0.1:8000/
+   ```
+
+**Verified:** None — unverified

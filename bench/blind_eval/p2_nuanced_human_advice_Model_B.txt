@@ -1,0 +1,30 @@
+Create a doc titled `Series B Technical Readiness` and paste the framing snippet below (2 minutes).
+
+State: Strategy ready (dynamics read, framing, talking points, 4-step plan generated); 0/4 execution steps completed.
+
+### Organizational Dynamics Read
+- **Resume-to-reality mismatch:** Your VP is using their Big Tech playbook because microservices look like "Series B rigor" to investors, whereas fixing Postgres queries looks like unglamorous maintenance.
+- **Control bias:** Designing 6 new Go services feels clean and controllable from a VP seat; diagnosing flaky monolith queries and missing CI feels chaotic.
+- **Status threat:** Critiquing Go or microservices directly puts their competence on trial; questioning the **5-month fundraise risk** lets them pivot while keeping executive authority.
+- **Capacity blind spot:** With 5 backend engineers (2 burnt out), 6 services means >1 service per engineer—a Conway's Law failure that investors actively flag during Series B technical diligence.
+
+### Concrete Framing (Paste Into Doc)
+```text
+Goal: Maximize Series B valuation and pass technical due diligence in 5 months.
+Constraint: 5 backend engineers (3 at full capacity, 2 recovering from burnout).
+Proposal: Execute a 6-week "Diligence & Velocity" sprint (CI integration tests + top 5 Postgres query fixes) before extracting any new services, preserving feature velocity for the fundraise and deferring Go extraction to post-Series B hiring.
+```
+
+### Talking Points for Your 1:1
+- **Align on the fundraise goal:** "I want to make sure we hit Series B with clean uptime metrics and shipped roadmap features—my worry is a 6-service rewrite in 5 months puts both at risk during due diligence."
+- **Use math, not preference:** "With 5 backend engineers and 2 already at capacity limits, 6 Go services means >1 service plus on-call matrix per engineer, which stalls feature delivery right before we pitch."
+- **Reframe the bottleneck as an investor risk:** "Right now, flaky Postgres queries and zero CI integration tests are our primary outage drivers. Moving those queries into 6 Go services distributes the database failures without fixing them."
+- **Offer a face-saving phased alternative:** "If we want Go in our post-Series B architecture, let's lock down CI and Postgres stability in 6 weeks, then carve out *one* non-critical domain as a Go template once we have test coverage."
+
+### Execution Plan
+1. Pull the last 90 days of incident counts, p95 query latency outliers, and engineer on-call hours into a 3-bullet metrics block (30 minutes).
+2. Complete the 1-page `Series B Technical Readiness` doc comparing Option A (6-service rewrite: 5+ months, high outage risk) vs. Option B (CI + Postgres hardening + post-raise extraction: 6 weeks) (45 minutes).
+3. Book a 30-minute 1:1 with your VP titled `De-risking the 5-month Series B roadmap` and share the 1-pager 24 hours ahead (5 minutes).
+4. Run the 1:1 using the talking points above and ask for a decision on a 6-week CI/Postgres stabilization milestone (30 minutes).
+
+Next action: Open your calendar and send a 30-minute invite to your VP titled `De-risking the 5-month Series B roadmap` for later this week (under 2 minutes).

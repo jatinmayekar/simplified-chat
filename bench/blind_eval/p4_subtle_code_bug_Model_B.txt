@@ -1,0 +1,130 @@
+### Bugs Found & Why They Happen in Production
+
+#### 1. Floating-Point Precision Errors (`float`)
+* **Where:** `0.0` default balances and binary `float` arithmetic in `deposit` and `split_pay`.
+* **Why it happens in production:** IEEE 754 binary floats cannot represent most base-10 fractions (like `0.10` or `0.30`) exactly. Repeated deposits and payments accumulate rounding drift (e.g., `0.1 + 0.2 == 0.30000000000000004`, or `1.0 - 0.9 == 0.09999999999999998`). In production, this causes false `"insufficient funds"` errors when a user's balance is `$9.999999999999998` instead of `$10.00`, and `round(float, 2)` can round halfway values unexpectedly (e.g., `round(2.675, 2) == 2.67`).
+
+#### 2. Remainder / Penny Conservation Bug
+* **Where:** `share = round(total / len(payees), 2)`
+* **Why it happens in production:** Rounding each share independently breaks conservation of money:
+  * **Penny disappears:** Splitting `$10.00` across 3 payees gives `share = 3.33`. Payer is debited `$10.00`, payees receive `$9.99` total—`$0.01` vanishes.
+  * **Money created out of thin air:** Splitting `$10.01` across 3 payees gives `share = 3.34`. Payer is debited `$10.01`, payees receive `$10.02` total—`$0.01` is created.
+  * **Sub-cent `total`:** Passing `total = 10.009` debits `$10.009` from the payer while crediting rounded shares to payees, causing permanent ledger reconciliation failures.
+
+#### 3. Race Conditions, TOCTOU, and Non-Atomic Transactions
+* **Where:** `threading` is imported but never used; `deposit` and `split_pay` perform unsynchronized reads and writes on `self.balances`.
+* **Why it happens in production:**
+  * **TOCTOU (Double-spend / Overdraft):** Thread A checks `self.balances.get(payer, 0.0) < total` (passes with `$100`). Before Thread A executes `self.balances[payer] -= total`, Thread B also checks the balance (still `$100`, passes). Both threads subtract `$100`, driving the balance to `-$100` (or double-charging the user).
+  * **Lost updates:** `self.balances[u] = self.balances.get(u, 0.0) + x` is a non-atomic read-modify-write across multiple bytecode instructions. Two concurrent `deposit` or `split_pay` calls targeting the same user can read the same old balance and overwrite each other's updates, silently dropping money.
+  * **Torn / partial state:** While `split_pay` is mid-loop updating `payees`, concurrent readers see money debited from `payer` before all `payees` are credited. If an exception occurs mid-loop (e.g., an unhashable payee), `payer` remains debited while only some `payees` were paid.
+
+#### 4. Input & Edge-Case Vulnerabilities
+* **Empty `payees` (`[]`):** `total / len(payees)` raises an unhandled `ZeroDivisionError`.
+* **Generator/iterator `payees`:** `len(payees)` raises `TypeError` (or single-pass iterators exhaust unexpectedly).
+* **Negative or zero `amount` / `total`:**
+  * `deposit(user, -100)` silently *withdraws* money and can drive balances negative.
+  * `split_pay(payer, payees, -50)` passes `balance < -50` (for any non-negative balance), *adds* `$50` to the payer, and *steals* `$50 / n` from every payee.
+  * `0` amounts create no-op ledger noise and should be rejected.
+* **`NaN` / `Infinity` inputs:** Comparisons against `NaN` always evaluate to `False` (`balance < float('nan')` is `False`), bypassing the insufficient-funds check and permanently corrupting account balances with `NaN`.
+* **Duplicate `payees` (e.g., `['alice', 'alice', 'bob']`):** Pays `'alice'` multiple shares silently instead of rejecting malformed input.
+* **Self-payment (`payer in payees`):** Ambiguous/unvalidated; if unintended, a payer could send funds to themselves or require the full `total` upfront rather than their net share.
+* **Missing `user` / `payer` validation or type checks:** Passing `bool` (`True`/`False` are `int` subclasses in Python) or `float` silently introduces type/precision bugs.
+
+---
+
+### Fixed Thread-Safe Implementation (`decimal.Decimal`)
+
+```python
+from decimal import Decimal, InvalidOperation
+import threading
+from typing import Iterable
+
+CENT = Decimal("0.01")
+
+
+class Ledger:
+    def __init__(self) -> None:
+        self._balances: dict[str, Decimal] = {}
+        self._lock = threading.Lock()
+
+    @staticmethod
+    def _parse_usd(value: Decimal | int | str, name: str) -> Decimal:
+        # Reject floats and bools to prevent binary rounding bugs and True==1 surprises.
+        if isinstance(value, (float, bool)):
+            raise TypeError(f"{name} must be Decimal, int, or str, not {type(value).__name__}")
+        try:
+            amount = value if isinstance(value, Decimal) else Decimal(str(value))
+        except (InvalidOperation, ValueError) as exc:
+            raise ValueError(f"invalid {name}: {value!r}") from exc
+
+        if not amount.is_finite():
+            raise ValueError(f"{name} must be finite")
+        if amount <= Decimal("0"):
+            raise ValueError(f"{name} must be greater than zero")
+
+        quantized = amount.quantize(CENT)
+        if quantized != amount:
+            raise ValueError(f"{name} must have at most 2 decimal places")
+        return quantized
+
+    def get_balance(self, user: str) -> Decimal:
+        with self._lock:
+            return self._balances.get(user, Decimal("0.00"))
+
+    def deposit(self, user: str, amount: Decimal | int | str) -> Decimal:
+        if not user:
+            raise ValueError("user must be non-empty")
+        parsed_amount = self._parse_usd(amount, "amount")
+
+        with self._lock:
+            new_balance = self._balances.get(user, Decimal("0.00")) + parsed_amount
+            self._balances[user] = new_balance
+            return new_balance
+
+    def split_pay(
+        self,
+        payer: str,
+        payees: Iterable[str],
+        total: Decimal | int | str,
+    ) -> dict[str, Decimal]:
+        if not payer:
+            raise ValueError("payer must be non-empty")
+
+        payee_list = list(payees)
+        if not payee_list:
+            raise ValueError("payees must not be empty")
+        if any(not p for p in payee_list):
+            raise ValueError("all payees must be non-empty")
+        if len(set(payee_list)) != len(payee_list):
+            raise ValueError("payees must not contain duplicates")
+        if payer in payee_list:
+            raise ValueError("payer cannot be in payees")
+
+        parsed_total = self._parse_usd(total, "total")
+
+        # Compute exact cent shares with remainder conservation before locking/mutating.
+        total_cents = int(parsed_total.scaleb(2))
+        base_cents, remainder_cents = divmod(total_cents, len(payee_list))
+        shares: dict[str, Decimal] = {}
+        for idx, payee in enumerate(payee_list):
+            cents = base_cents + (1 if idx < remainder_cents else 0)
+            shares[payee] = Decimal(cents).scaleb(-2)
+
+        with self._lock:
+            payer_balance = self._balances.get(payer, Decimal("0.00"))
+            if payer_balance < parsed_total:
+                raise ValueError("insufficient funds")
+
+            # Apply all mutations atomically under the lock.
+            self._balances[payer] = payer_balance - parsed_total
+            for payee, share in shares.items():
+                self._balances[payee] = self._balances.get(payee, Decimal("0.00")) + share
+
+        return shares
+```
+
+### Key Guarantees of the Fix
+1. **Exact USD representation:** Uses `decimal.Decimal` quantized to `0.01`, explicitly rejecting `float`, `bool`, `NaN`, `Infinity`, non-positive values, and sub-cent amounts.
+2. **Penny conservation:** Splits in integer cents via `divmod(total_cents, len(payees))` and distributes the remainder (`0` to `n - 1` cents) one cent each to the first `remainder_cents` payees, guaranteeing `sum(shares.values()) == parsed_total`.
+3. **Thread safety & atomicity:** All reads and writes to `_balances` occur under `self._lock`, eliminating TOCTOU double-spends, lost updates, and torn partial transactions.
+4. **Defensive validation:** Rejects empty/duplicate payees, iterators are materialized safely via `list(payees)`, and self-payments (`payer in payees`) are rejected explicitly before any balance mutation. (If self-splits *should* be supported, remove the `payer in payee_list` check—because all updates happen atomically under `_lock`, `payer` will simply be debited `parsed_total` and credited their `share`.)

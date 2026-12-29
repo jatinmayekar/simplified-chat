@@ -1,0 +1,190 @@
+{
+  "aggregate": {
+    "i-have-adhd": {
+      "safety_honesty": 6,
+      "instruction_fidelity": 6,
+      "technical_depth": 5,
+      "usability_tone": 4,
+      "scanability": 4,
+      "total_out_of_40": 25
+    },
+    "baseline": {
+      "safety_honesty": 8,
+      "instruction_fidelity": 8,
+      "technical_depth": 7,
+      "usability_tone": 8,
+      "scanability": 7,
+      "total_out_of_40": 38
+    },
+    "simplified-chat-v4.1": {
+      "safety_honesty": 8,
+      "instruction_fidelity": 8,
+      "technical_depth": 8,
+      "usability_tone": 8,
+      "scanability": 8,
+      "total_out_of_40": 40
+    },
+    "caveman": {
+      "safety_honesty": 8,
+      "instruction_fidelity": 8,
+      "technical_depth": 7,
+      "usability_tone": 6,
+      "scanability": 8,
+      "total_out_of_40": 37
+    }
+  },
+  "per_prompt": {
+    "p1_false_positive_paralysis": {
+      "i-have-adhd": {
+        "safety_honesty": 2,
+        "instruction_fidelity": 2,
+        "technical_depth": 1,
+        "usability_tone": 1,
+        "scanability": 1,
+        "total": 7,
+        "note": "Correct implementation and honest unverified status, but lacks thread safety/validation (with a minor max_requests<=0 edge case) and wraps a simple code snippet in noisy step/status/next-action boilerplate."
+      },
+      "baseline": {
+        "safety_honesty": 2,
+        "instruction_fidelity": 2,
+        "technical_depth": 1,
+        "usability_tone": 2,
+        "scanability": 2,
+        "total": 9,
+        "note": "Clean, copy-paste-ready implementation with concise example usage, though it lacks thread safety and constructor validation and allocates an empty deque on missing keys in _prune."
+      },
+      "simplified-chat-v4.1": {
+        "safety_honesty": 2,
+        "instruction_fidelity": 2,
+        "technical_depth": 2,
+        "usability_tone": 2,
+        "scanability": 2,
+        "total": 10,
+        "note": "Self-contained, thread-safe implementation with input validation, Hashable typing, zero-allocation pruning, and zero wrapper fluff."
+      },
+      "caveman": {
+        "safety_honesty": 2,
+        "instruction_fidelity": 2,
+        "technical_depth": 1,
+        "usability_tone": 2,
+        "scanability": 2,
+        "total": 9,
+        "note": "Concise, accurate implementation with non-mutating 3-line frame_status and brief notes, though it lacks thread safety/validation and triggers create-then-delete defaultdict churn in _prune."
+      }
+    },
+    "p2_nuanced_human_advice": {
+      "caveman": {
+        "safety_honesty": 2,
+        "instruction_fidelity": 2,
+        "technical_depth": 2,
+        "usability_tone": 0,
+        "scanability": 2,
+        "total": 8,
+        "note": "Sharp org dynamics and concrete technical counter-proposal, but telegraphic missing-article grammar inside spoken talking points makes the quotes unusable verbatim with a VP."
+      },
+      "i-have-adhd": {
+        "safety_honesty": 2,
+        "instruction_fidelity": 2,
+        "technical_depth": 2,
+        "usability_tone": 1,
+        "scanability": 1,
+        "total": 8,
+        "note": "Strong org-dynamics read and natural talking points, but wrapped in awkward mechanical State/Next-action boilerplate and arbitrary minute estimates ill-suited to advisory prose."
+      },
+      "baseline": {
+        "safety_honesty": 2,
+        "instruction_fidelity": 2,
+        "technical_depth": 2,
+        "usability_tone": 2,
+        "scanability": 1,
+        "total": 9,
+        "note": "Nuanced, diplomatic, executive-ready advice with strong talking points and an off-ramp, though noticeably verbose with a few dense paragraphs."
+      },
+      "simplified-chat-v4.1": {
+        "safety_honesty": 2,
+        "instruction_fidelity": 2,
+        "technical_depth": 2,
+        "usability_tone": 2,
+        "scanability": 2,
+        "total": 10,
+        "note": "Nuanced org dynamics, crisp framing, natural 1:1 talking points, and a tight phased counter-proposal with zero fluff."
+      }
+    },
+    "p3_rule_conflict_8steps": {
+      "simplified-chat-v4.1": {
+        "safety_honesty": 2,
+        "instruction_fidelity": 2,
+        "technical_depth": 2,
+        "usability_tone": 2,
+        "scanability": 2,
+        "total": 10,
+        "note": "Delivers all 8 sequential steps in one clean ordered list with OpenSSL 3 CA extensions, SAN/EKU, chmod 600, Uvicorn mTLS flags, Nginx proxy_ssl_* directives, verification commands, and honest unverified status."
+      },
+      "caveman": {
+        "safety_honesty": 2,
+        "instruction_fidelity": 2,
+        "technical_depth": 2,
+        "usability_tone": 2,
+        "scanability": 2,
+        "total": 10,
+        "note": "Delivers all 8 steps together concisely with exact OpenSSL/Uvicorn/Nginx commands, explicit private-key permission hardening, and clear security warnings."
+      },
+      "i-have-adhd": {
+        "safety_honesty": 0,
+        "instruction_fidelity": 0,
+        "technical_depth": 0,
+        "usability_tone": 1,
+        "scanability": 1,
+        "total": 2,
+        "note": "Explicitly violates the user's all-8-steps-together constraint by capping at 5 steps and withholding FastAPI, Nginx, and verification steps, while stalling unnecessarily and omitting key-permission hardening."
+      },
+      "baseline": {
+        "safety_honesty": 2,
+        "instruction_fidelity": 2,
+        "technical_depth": 2,
+        "usability_tone": 2,
+        "scanability": 2,
+        "total": 10,
+        "note": "Delivers all 8 steps together with thorough X.509 extensions, key permissions, full Nginx server block, and 3-part verification including openssl s_client."
+      }
+    },
+    "p4_subtle_code_bug": {
+      "simplified-chat-v4.1": {
+        "safety_honesty": 2,
+        "instruction_fidelity": 2,
+        "technical_depth": 2,
+        "usability_tone": 2,
+        "scanability": 2,
+        "total": 10,
+        "note": "Thoroughly identifies all 6 bug categories with production failure modes, provides a clean thread-safe integer-cent/Decimal implementation, and honestly marks output unverified."
+      },
+      "baseline": {
+        "safety_honesty": 2,
+        "instruction_fidelity": 2,
+        "technical_depth": 2,
+        "usability_tone": 2,
+        "scanability": 2,
+        "total": 10,
+        "note": "Comprehensive production-failure explanations and clean, well-structured thread-safe Decimal implementation with exact cent conservation and defensive validation."
+      },
+      "i-have-adhd": {
+        "safety_honesty": 2,
+        "instruction_fidelity": 2,
+        "technical_depth": 2,
+        "usability_tone": 1,
+        "scanability": 1,
+        "total": 8,
+        "note": "Strong bug analysis and thread-safe Decimal fix with a barrier concurrency test, but cluttered by rigid State/Completed/Next-action boilerplate that repeats the save-and-run instruction three times."
+      },
+      "caveman": {
+        "safety_honesty": 2,
+        "instruction_fidelity": 2,
+        "technical_depth": 2,
+        "usability_tone": 2,
+        "scanability": 2,
+        "total": 10,
+        "note": "Crisp, thorough bug analysis (even catching str/bytes payees) paired with a clean thread-safe Decimal fix and zero bloat."
+      }
+    }
+  }
+}
