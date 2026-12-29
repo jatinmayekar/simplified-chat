@@ -1,0 +1,38 @@
+`tf.keras.layers.Attention` already implements Luong **dot-product attention** (`AdditiveAttention` is Bahdanau). Set `use_scale=False` for standard dot-product attention (or keep `use_scale=True` for scaled dot-product attention); using `Attention` also preserves the padding masks created by `mask_zero=True`.
+
+```python
+# Encoder
+encoder_inputs = Input(shape=(maxlen_questions,))
+encoder_embedding = Embedding(
+    VOCAB_SIZE, 300, mask_zero=True, weights=[embedding_matrix], trainable=False
+)(encoder_inputs)
+encoder_lstm = LSTM(32, return_sequences=True, return_state=True)
+encoder_outputs, state_h, state_c = encoder_lstm(encoder_embedding)
+
+encoder_states = [state_h, state_c]
+
+# Decoder (Autoencoder)
+decoder_inputs = Input(shape=(maxlen_answers,))
+decoder_embedding = Embedding(
+    VOCAB_SIZE, 300, mask_zero=True, weights=[embedding_matrix], trainable=False
+)(decoder_inputs)
+decoder_lstm = LSTM(32, return_sequences=True, return_state=True)
+decoder_outputs, _, _ = decoder_lstm(decoder_embedding, initial_state=encoder_states)
+
+# Dot-Product Attention (Luong-style)
+# Set use_scale=True for scaled dot-product attention
+attention_layer = Attention(use_scale=False, name='dot_product_attention')
+attention_out = attention_layer([decoder_outputs, encoder_outputs])
+
+decoder_concat_input = Concatenate(axis=-1, name='concat_layer')(
+    [decoder_outputs, attention_out]
+)
+
+# Output layer
+decoder_dense = Dense(VOCAB_SIZE, activation='softmax')
+output = decoder_dense(decoder_concat_input)
+
+# Autoencoder Model
+model = tf.keras.models.Model([encoder_inputs, decoder_inputs], output)
+model.compile(optimizer=tf.keras.optimizers.RMSprop(), loss='categorical_crossentropy')
+```

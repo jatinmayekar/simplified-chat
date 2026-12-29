@@ -1,0 +1,92 @@
+### 1. Original Table
+
+| Memory Hierarchy | Isolated Time (ns) | Cumulative Time (ns) | Global Hit Rate | Weighted Time (ns) |
+|---|---|---|---|---|
+| L1 Cache | 10 | 10 | | 8.74 |
+| L2 Cache | | 28 | 5.50% | |
+| L3 Cache | 29 | 57 | | 1.71 |
+| RAM | 45 | | 3.28% | 3.3456 |
+| Disk | 7380 | | 0.82% | 61.3524 |
+| | | | AMAT: | |
+
+---
+
+### 2. Solution Outline
+
+1. Find L1 Cache's Global Hit Rate by dividing its Weighted Time by its Cumulative Time.
+2. Find L2 Cache's Isolated Time by subtracting L1's Cumulative Time from L2's Cumulative Time.
+3. Find L2 Cache's Weighted Time by multiplying L2's Cumulative Time by its Global Hit Rate.
+4. Find L3 Cache's Global Hit Rate by dividing its Weighted Time by its Cumulative Time.
+5. Find RAM's Cumulative Time by adding RAM's Isolated Time to L3's Cumulative Time (and verify against RAM's Weighted Time).
+6. Find Disk's Cumulative Time by adding Disk's Isolated Time to RAM's Cumulative Time (and verify against Disk's Weighted Time).
+7. Verify that all Global Hit Rates sum to 100%.
+8. Sum all Weighted Times to calculate AMAT, rounded/formatted to four decimal places.
+
+---
+
+### 3. Step-by-Step Arithmetic
+
+Using the relationships:
+- $\text{Cumulative Time}_i = \text{Cumulative Time}_{i-1} + \text{Isolated Time}_i$
+- $\text{Weighted Time}_i = \text{Cumulative Time}_i \times \text{Global Hit Rate}_i$
+
+**Step 1: L1 Cache Global Hit Rate**
+$$\text{Global Hit Rate}_{\text{L1}} = \frac{8.74}{10} = 0.874 = 87.40\%$$
+
+**Step 2: L2 Cache Isolated Time**
+$$\text{Isolated Time}_{\text{L2}} = 28 - 10 = 18$$
+
+**Step 3: L2 Cache Weighted Time**
+$$\text{Weighted Time}_{\text{L2}} = 28 \times 5.50\% = 28 \times 0.0550 = 1.54$$
+*(Arithmetic: $28 \times 55 = 28 \times 50 + 28 \times 5 = 1400 + 140 = 1540$; divide by $1000$ gives $1.54$.)*
+
+**Step 4: L3 Cache Global Hit Rate**
+$$\text{Global Hit Rate}_{\text{L3}} = \frac{1.71}{57} = 0.03 = 3.00\%$$
+*(Arithmetic: $57 \times 3 = 171$, so $57 \times 0.03 = 1.71$.)*
+
+**Step 5: RAM Cumulative Time**
+$$\text{Cumulative Time}_{\text{RAM}} = 57 + 45 = 102$$
+*(Check: $102 \times 0.0328 = 100 \times 0.0328 + 2 \times 0.0328 = 3.28 + 0.0656 = 3.3456$, which matches RAM's Weighted Time.)*
+
+**Step 6: Disk Cumulative Time**
+$$\text{Cumulative Time}_{\text{Disk}} = 102 + 7380 = 7482$$
+*(Check: $7482 \times 0.0082 = (7482 \times 80 + 7482 \times 2) / 10000 = (598560 + 14964) / 10000 = 613524 / 10000 = 61.3524$, which matches Disk's Weighted Time.)*
+
+**Step 7: Verify Global Hit Rates Sum to 100%**
+$$87.40\% + 5.50\% + 3.00\% + 3.28\% + 0.82\% = 100.00\%$$
+*(Arithmetic: $87.40 + 5.50 = 92.90$; $92.90 + 3.00 = 95.90$; $95.90 + 3.28 = 99.18$; $99.18 + 0.82 = 100.00$.)*
+
+**Step 8: Calculate AMAT**
+$$\text{AMAT} = 8.74 + 1.54 + 1.71 + 3.3456 + 61.3524$$
+- $8.7400 + 1.5400 = 10.2800$
+- $10.2800 + 1.7100 = 11.9900$
+- $11.9900 + 3.3456 = 15.3356$
+- $15.3356 + 61.3524 = 76.6880$
+
+---
+
+### 4. Completed Table and AMAT
+
+| Memory Hierarchy | Isolated Time (ns) | Cumulative Time (ns) | Global Hit Rate | Weighted Time (ns) |
+|---|---|---|---|---|
+| L1 Cache | 10 | 10 | 87.40% | 8.74 |
+| L2 Cache | 18 | 28 | 5.50% | 1.54 |
+| L3 Cache | 29 | 57 | 3.00% | 1.71 |
+| RAM | 45 | 102 | 3.28% | 3.3456 |
+| Disk | 7380 | 7482 | 0.82% | 61.3524 |
+| | | | AMAT: | 76.6880 |
+
+**AMAT:** `76.6880`
+
+---
+
+### 5. Redesigning L1 Cache for a 10% AMAT Reduction
+
+**a) Yes**
+
+A 10% reduction in AMAT requires cutting:
+$$0.10 \times 76.6880 = 7.6688$$
+
+- **By reducing L1 access time alone:** Every memory access passes through L1, so reducing L1's isolated time by $7.6688$ (from $10$ down to $10 - 7.6688 = 2.3312$, which is still positive) reduces the cumulative time of every level by $7.6688$ and cuts AMAT by $7.6688 \times 100\% = 7.6688$ ($10\%$).
+- **By improving L1 hit rate:** Increasing L1's global hit rate shifts accesses away from slower levels (like Disk at $7482$ cumulative time), which can cut AMAT by far more than $10\%$.
+- Even looking strictly at L1's weighted time alone ($8.74$), it exceeds $7.6688$ ($8.74 / 76.6880 \approx 11.40\% > 10\%$).

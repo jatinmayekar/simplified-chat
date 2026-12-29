@@ -1,0 +1,85 @@
+### Initial Table
+
+| Memory Hierarchy | Isolated Time (ns) | Cumulative Time (ns) | Global Hit Rate | Weighted Time (ns) |
+|---|---|---|---|---|
+| L1 Cache | 10 | 10 |  | 8.74 |
+| L2 Cache |  | 28 | 5.50% |  |
+| L3 Cache | 29 | 57 |  | 1.71 |
+| RAM | 45 |  | 3.28% | 3.3456 |
+| Disk | 7380 |  | 0.82% | 61.3524 |
+|  |  |  | AMAT: |  |
+
+---
+
+### Solution Outline
+
+1. Compute L1 Global Hit Rate from L1 Weighted Time and L1 Cumulative Time.
+2. Compute L2 Isolated Time from L2 and L1 Cumulative Times, then compute L2 Weighted Time.
+3. Compute L3 Global Hit Rate from L3 Weighted Time and L3 Cumulative Time.
+4. Compute RAM Cumulative Time from L3 Cumulative Time and RAM Isolated Time; verify RAM Weighted Time.
+5. Compute Disk Cumulative Time from RAM Cumulative Time and Disk Isolated Time; verify Disk Weighted Time.
+6. Sum all Weighted Times for AMAT to four decimal places.
+7. Compare 10% of AMAT against maximum possible L1 savings.
+
+---
+
+### Step-by-Step Arithmetic
+
+**Step 1: L1 Cache**
+* $\text{Global Hit Rate} = \text{Weighted Time} \div \text{Cumulative Time}$
+* $8.74 \div 10 = 0.874 = 87.40\%$
+
+**Step 2: L2 Cache**
+* $\text{Isolated Time} = \text{Cumulative Time}_{L2} - \text{Cumulative Time}_{L1}$
+* $28 - 10 = 18$
+* $\text{Weighted Time} = \text{Cumulative Time} \times \text{Global Hit Rate}$
+* $28 \times 5.50\% = 28 \times 0.055 = 1.54$
+
+**Step 3: L3 Cache**
+* $\text{Global Hit Rate} = \text{Weighted Time} \div \text{Cumulative Time}$
+* $1.71 \div 57 = 0.03 = 3.00\%$
+
+**Step 4: RAM**
+* $\text{Cumulative Time} = \text{Cumulative Time}_{L3} + \text{Isolated Time}_{RAM}$
+* $57 + 45 = 102$
+* Check: $102 \times 3.28\% = 102 \times 0.0328 = 3.3456$ (matches)
+
+**Step 5: Disk**
+* $\text{Cumulative Time} = \text{Cumulative Time}_{RAM} + \text{Isolated Time}_{Disk}$
+* $102 + 7380 = 7482$
+* Check: $7482 \times 0.82\% = 7482 \times 0.0082 = 61.3524$ (matches)
+
+**Step 6: AMAT**
+* Sum hit rates check: $87.40\% + 5.50\% + 3.00\% + 3.28\% + 0.82\% = 100.00\%$
+* $\text{AMAT} = 8.74 + 1.54 + 1.71 + 3.3456 + 61.3524$
+* $8.74 + 1.54 = 10.28$
+* $10.28 + 1.71 = 11.99$
+* $11.99 + 3.3456 = 15.3356$
+* $15.3356 + 61.3524 = 76.6880$
+
+---
+
+### Completed Table
+
+| Memory Hierarchy | Isolated Time (ns) | Cumulative Time (ns) | Global Hit Rate | Weighted Time (ns) |
+|---|---|---|---|---|
+| L1 Cache | 10 | 10 | 87.40% | 8.74 |
+| L2 Cache | 18 | 28 | 5.50% | 1.54 |
+| L3 Cache | 29 | 57 | 3.00% | 1.71 |
+| RAM | 45 | 102 | 3.28% | 3.3456 |
+| Disk | 7380 | 7482 | 0.82% | 61.3524 |
+|  |  |  | AMAT: | 76.6880 |
+
+**AMAT:** `76.6880`
+
+---
+
+### L1 Redesign Question
+
+**a) Yes**
+
+Math proof:
+* $10\%$ of AMAT: $76.6880 \times 0.10 = 7.6688$
+* Every memory access passes through L1, so cutting L1 isolated time by $\Delta t$ cuts every level's cumulative time by $\Delta t$ (total AMAT drop $= \Delta t \times 100\% = \Delta t$).
+* Set $\Delta t = 7.6688$: new L1 isolated time $= 10 - 7.6688 = 2.3312 > 0$.
+* Even looking at L1 weighted time alone ($8.74 > 7.6688$) or raising L1 hit rate (shifting misses away from Disk's $7482$ ns), $10\%$ cut mathematically possible.

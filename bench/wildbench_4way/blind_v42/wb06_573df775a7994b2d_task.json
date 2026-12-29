@@ -1,0 +1,18 @@
+{
+  "tid": "wb06_573df775a7994b2d",
+  "primary_tag": "Reasoning",
+  "intent": "The user wants to identify possible medical conditions that could explain the symptoms and lab results described for a patient.",
+  "prompt": "A 52-year-old male patient, who has uncontrolled diabetes mellitus treated with oral depressants, presents with a history of fatigue and general weakness, yellowing of the skin or jaundice that has been progressing rapidly over the past two days, with epigastric abdominal pain, food hesitant vomiting, dark urine color, no elevation of temperature, systolic pressure. 9, and there are no other precedents.\nAbdominal ultrasound: normal, except for the presence of gallstones and thickening of the gallbladder wall. The bile ducts inside and outside the liver are not dilated, and the liver is normal.\nAxial tomography of the abdomen and pelvis( CT ) : the same findings seen with abdominal ultrasound.\nLaboratory tests: white blood cells 7800, hemoglobin 10.2, platelets 72000, blood sugar 440, creatinine 1.1, urea 113, total bilirubin 13.8, direct bilirubin 10.2, ALT 82, AST 83, ALP 221.\nAfter two days, the tests were as follows: white blood cells 10, hemoglobin 8.5, platelets 62, sugar 345, creatinine 1.2, urea: 108, albumin: 3.6, total bilirubin 53, direct bilirubin 21, ALP: 86, ALT 42, CA19-9 : 64, INR 1.15, LDH 280, serum iron 44, iron binding capacity 220.\n\nWhat is the differential diagnosis for this condition?",
+  "official_checklist": [
+    "Does the AI output correctly identify and list potential differential diagnoses based on the patient's symptoms, lab results, and imaging findings?",
+    "Does the AI output provide a brief explanation or rationale for each differential diagnosis mentioned?",
+    "Does the AI output consider the patient's specific context, such as age, uncontrolled diabetes, and the rapid progression of symptoms?",
+    "Is the medical terminology used in the AI output accurate and appropriate for the context?",
+    "Does the AI output suggest any further diagnostic tests or evaluations that might be necessary to narrow down the diagnosis?",
+    "Does the AI output include the most likely diagnosis based on the patient's symptoms, imaging findings, and laboratory results?",
+    "Does the AI output provide a comprehensive list of differential diagnoses that should be considered given the patient's presentation?",
+    "Does the AI output prioritize the differential diagnoses based on the likelihood of each condition, considering the specific details provided in the case?",
+    "Does the AI output explain the reasoning behind each differential diagnosis, connecting the patient's findings to the pathophysiology of the conditions mentioned?",
+    "Does the AI output use clear and concise medical language, avoiding ambiguity or vagueness in the explanations provided?"
+  ]
+}

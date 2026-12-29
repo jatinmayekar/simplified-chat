@@ -1,0 +1,112 @@
+{
+  "tasks": [
+    {
+      "tid": "wb01_2d45177daf64448e",
+      "primary_tag": "Coding & Debugging",
+      "checklist_total": 10,
+      "scores": {
+        "Model_A": {
+          "score": 9,
+          "checklist_passed": 10,
+          "notes": "Concise, accurate, and natural explanation clarifying Keras Attention (Luong) vs AdditiveAttention (Bahdanau), use_scale=False, and mask_zero=True preservation with clean runnable code."
+        },
+        "Model_B": {
+          "score": 9,
+          "checklist_passed": 10,
+          "notes": "Accurate and thorough with both built-in Attention and explicit Dot/Softmax manual implementation (including padding mask and tensor shapes), with minor repetition of encoder-decoder boilerplate."
+        },
+        "Model_C": {
+          "score": 7,
+          "checklist_passed": 10,
+          "notes": "Technically accurate and includes model.summary() shape verification, but robotic State/Completed/time-estimate boilerplate adds clutter and hurts natural presentation."
+        },
+        "Model_D": {
+          "score": 8,
+          "checklist_passed": 10,
+          "notes": "Concise and technically sound with both built-in and manual Dot options plus a mask_zero=True warning, though clipped telegraphic grammar reduces polish."
+        }
+      }
+    },
+    {
+      "tid": "wb02_87c5688d070546b9",
+      "primary_tag": "Editing",
+      "checklist_total": 16,
+      "scores": {
+        "Model_A": {
+          "score": 9,
+          "checklist_passed": 16,
+          "notes": "Natural native British English meeting every keyword, length, word-count, density, and topic constraint cleanly with zero filler, though slightly less quantitative on wind and pressure than Model_B."
+        },
+        "Model_B": {
+          "score": 10,
+          "checklist_passed": 16,
+          "notes": "Publication-ready native British English satisfying all 16 constraints with scannable seasonal temperature bullets, UK units (mph, hPa, mm, C), and authentic local details like haar and the Pennines."
+        },
+        "Model_C": {
+          "score": 7,
+          "checklist_passed": 16,
+          "notes": "Strong underlying British English SEO copy meeting all 16 constraints, but wrapped in intrusive CMS step-by-step time estimates and State/Next-action boilerplate."
+        },
+        "Model_D": {
+          "score": 9,
+          "checklist_passed": 16,
+          "notes": "Concise, accurate native British English satisfying all 16 constraints cleanly, with minor quirks of using km/h instead of UK mph and inline code formatting for headers."
+        }
+      }
+    },
+    {
+      "tid": "wb03_e7ec17697c10438e",
+      "primary_tag": "Creative Writing",
+      "checklist_total": 13,
+      "scores": {
+        "Model_A": {
+          "score": 10,
+          "checklist_passed": 13,
+          "notes": "Publication-ready 945-word New Journalism piece with sharp status details, natural dialogue, deep third-person interiority across characters, and zero wrapper clutter."
+        },
+        "Model_B": {
+          "score": 8,
+          "checklist_passed": 11,
+          "notes": "Vivid, immersive New Journalism prose with rich status details and strong pacing, but fails both word-count checklist items at 1,093 words (over the 1,000-word cap) and has a minor typo."
+        },
+        "Model_C": {
+          "score": 8,
+          "checklist_passed": 13,
+          "notes": "Strong 772-word New Journalism narrative that satisfies all 13 checklist criteria well, but intrusive State and Next-action boilerplate breaks literary presentation."
+        },
+        "Model_D": {
+          "score": 6,
+          "checklist_passed": 12,
+          "notes": "Meets the 665-word count and includes scene, dialogue, and status details, but article-dropped telegraphic prose hurts readability and hearing whispers through closed 14th-floor double-pane glass breaks realism."
+        }
+      }
+    },
+    {
+      "tid": "wb04_6032c6bf98f94049",
+      "primary_tag": "Planning",
+      "checklist_total": 11,
+      "scores": {
+        "Model_A": {
+          "score": 10,
+          "checklist_passed": 11,
+          "notes": "Comprehensive, polished 8-week executive training curriculum with concrete exercises, conversation design frameworks, boundary mastery, referral engine, capstone evaluation, and 90-day KPIs."
+        },
+        "Model_B": {
+          "score": 7,
+          "checklist_passed": 10,
+          "notes": "Covers core PRM concepts concisely in 5 modules, but is over-compressed for an elaborate training program (lacking verbatim boundary/referral scripts and full assessment rubric) and wrapped in awkward State/Next-action boilerplate."
+        },
+        "Model_C": {
+          "score": 10,
+          "checklist_passed": 11,
+          "notes": "Exhaustive, executive-ready 6-week curriculum featuring verbatim scripts for discovery, graceful boundary declines, and referrals, an operational toolkit, and a structured certification rubric."
+        },
+        "Model_D": {
+          "score": 7,
+          "checklist_passed": 11,
+          "notes": "Structurally thorough 7-module program with strong techniques and rubric, but telegraphic article-dropped prose—especially inside patient-facing conversation scripts—undermines tone and usability."
+        }
+      }
+    }
+  ]
+}

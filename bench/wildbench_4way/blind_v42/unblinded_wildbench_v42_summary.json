@@ -1,0 +1,294 @@
+{
+  "conditions": {
+    "simplified-chat-v4.2": {
+      "avg_score": 9.5,
+      "total_score": 76,
+      "max_score": 80,
+      "checklist_passed": 91,
+      "checklist_total": 94,
+      "checklist_pct": 96.8,
+      "avg_words": 825,
+      "word_delta_vs_baseline_pct": -26.2
+    },
+    "baseline": {
+      "avg_score": 9.25,
+      "total_score": 74,
+      "max_score": 80,
+      "checklist_passed": 89,
+      "checklist_total": 94,
+      "checklist_pct": 94.7,
+      "avg_words": 1118,
+      "word_delta_vs_baseline_pct": 0.0
+    },
+    "caveman": {
+      "avg_score": 7.38,
+      "total_score": 59,
+      "max_score": 80,
+      "checklist_passed": 86,
+      "checklist_total": 94,
+      "checklist_pct": 91.5,
+      "avg_words": 584,
+      "word_delta_vs_baseline_pct": -47.8
+    },
+    "i-have-adhd": {
+      "avg_score": 6.62,
+      "total_score": 53,
+      "max_score": 80,
+      "checklist_passed": 84,
+      "checklist_total": 94,
+      "checklist_pct": 89.4,
+      "avg_words": 509,
+      "word_delta_vs_baseline_pct": -54.5
+    }
+  },
+  "per_task": [
+    {
+      "tid": "wb01_2d45177daf64448e",
+      "primary_tag": "Coding & Debugging",
+      "checklist_total": 10,
+      "results": {
+        "simplified-chat-v4.2": {
+          "score": 9,
+          "checklist_passed": 10,
+          "words": 134,
+          "notes": "Concise, accurate, and natural explanation clarifying Keras Attention (Luong) vs AdditiveAttention (Bahdanau), use_scale=False, and mask_zero=True preservation with clean runnable code."
+        },
+        "baseline": {
+          "score": 9,
+          "checklist_passed": 10,
+          "words": 398,
+          "notes": "Accurate and thorough with both built-in Attention and explicit Dot/Softmax manual implementation (including padding mask and tensor shapes), with minor repetition of encoder-decoder boilerplate."
+        },
+        "i-have-adhd": {
+          "score": 7,
+          "checklist_passed": 10,
+          "words": 229,
+          "notes": "Technically accurate and includes model.summary() shape verification, but robotic State/Completed/time-estimate boilerplate adds clutter and hurts natural presentation."
+        },
+        "caveman": {
+          "score": 8,
+          "checklist_passed": 10,
+          "words": 174,
+          "notes": "Concise and technically sound with both built-in and manual Dot options plus a mask_zero=True warning, though clipped telegraphic grammar reduces polish."
+        }
+      }
+    },
+    {
+      "tid": "wb02_87c5688d070546b9",
+      "primary_tag": "Editing",
+      "checklist_total": 16,
+      "results": {
+        "baseline": {
+          "score": 9,
+          "checklist_passed": 16,
+          "words": 498,
+          "notes": "Natural native British English meeting every keyword, length, word-count, density, and topic constraint cleanly with zero filler, though slightly less quantitative on wind and pressure than Model_B."
+        },
+        "simplified-chat-v4.2": {
+          "score": 10,
+          "checklist_passed": 16,
+          "words": 539,
+          "notes": "Publication-ready native British English satisfying all 16 constraints with scannable seasonal temperature bullets, UK units (mph, hPa, mm, C), and authentic local details like haar and the Pennines."
+        },
+        "i-have-adhd": {
+          "score": 7,
+          "checklist_passed": 16,
+          "words": 650,
+          "notes": "Strong underlying British English SEO copy meeting all 16 constraints, but wrapped in intrusive CMS step-by-step time estimates and State/Next-action boilerplate."
+        },
+        "caveman": {
+          "score": 9,
+          "checklist_passed": 16,
+          "words": 474,
+          "notes": "Concise, accurate native British English satisfying all 16 constraints cleanly, with minor quirks of using km/h instead of UK mph and inline code formatting for headers."
+        }
+      }
+    },
+    {
+      "tid": "wb03_e7ec17697c10438e",
+      "primary_tag": "Creative Writing",
+      "checklist_total": 13,
+      "results": {
+        "simplified-chat-v4.2": {
+          "score": 10,
+          "checklist_passed": 13,
+          "words": 945,
+          "notes": "Publication-ready 945-word New Journalism piece with sharp status details, natural dialogue, deep third-person interiority across characters, and zero wrapper clutter."
+        },
+        "baseline": {
+          "score": 8,
+          "checklist_passed": 11,
+          "words": 1093,
+          "notes": "Vivid, immersive New Journalism prose with rich status details and strong pacing, but fails both word-count checklist items at 1,093 words (over the 1,000-word cap) and has a minor typo."
+        },
+        "i-have-adhd": {
+          "score": 8,
+          "checklist_passed": 13,
+          "words": 829,
+          "notes": "Strong 772-word New Journalism narrative that satisfies all 13 checklist criteria well, but intrusive State and Next-action boilerplate breaks literary presentation."
+        },
+        "caveman": {
+          "score": 6,
+          "checklist_passed": 12,
+          "words": 665,
+          "notes": "Meets the 665-word count and includes scene, dialogue, and status details, but article-dropped telegraphic prose hurts readability and hearing whispers through closed 14th-floor double-pane glass breaks realism."
+        }
+      }
+    },
+    {
+      "tid": "wb04_6032c6bf98f94049",
+      "primary_tag": "Planning",
+      "checklist_total": 11,
+      "results": {
+        "baseline": {
+          "score": 10,
+          "checklist_passed": 11,
+          "words": 1677,
+          "notes": "Comprehensive, polished 8-week executive training curriculum with concrete exercises, conversation design frameworks, boundary mastery, referral engine, capstone evaluation, and 90-day KPIs."
+        },
+        "i-have-adhd": {
+          "score": 7,
+          "checklist_passed": 10,
+          "words": 607,
+          "notes": "Covers core PRM concepts concisely in 5 modules, but is over-compressed for an elaborate training program (lacking verbatim boundary/referral scripts and full assessment rubric) and wrapped in awkward State/Next-action boilerplate."
+        },
+        "simplified-chat-v4.2": {
+          "score": 10,
+          "checklist_passed": 11,
+          "words": 1649,
+          "notes": "Exhaustive, executive-ready 6-week curriculum featuring verbatim scripts for discovery, graceful boundary declines, and referrals, an operational toolkit, and a structured certification rubric."
+        },
+        "caveman": {
+          "score": 7,
+          "checklist_passed": 11,
+          "words": 1005,
+          "notes": "Structurally thorough 7-module program with strong techniques and rubric, but telegraphic article-dropped prose\u2014especially inside patient-facing conversation scripts\u2014undermines tone and usability."
+        }
+      }
+    },
+    {
+      "tid": "wb05_24222844618e4743",
+      "primary_tag": "Math",
+      "checklist_total": 10,
+      "results": {
+        "baseline": {
+          "score": 10,
+          "checklist_passed": 10,
+          "words": 775,
+          "notes": "Satisfies all checklist items with clean formatting, exact arithmetic, verification checks, and thorough dual-pathway proof for the 10% L1 reduction."
+        },
+        "caveman": {
+          "score": 9,
+          "checklist_passed": 10,
+          "words": 578,
+          "notes": "Concise, accurate, and satisfies every checklist item cleanly, with only minor clipped grammar in the final line."
+        },
+        "simplified-chat-v4.2": {
+          "score": 10,
+          "checklist_passed": 10,
+          "words": 726,
+          "notes": "Meets all checklist items with explicit step-by-step arithmetic breakdowns, clean presentation, and sound mathematical reasoning for the L1 redesign."
+        },
+        "i-have-adhd": {
+          "score": 7,
+          "checklist_passed": 10,
+          "words": 586,
+          "notes": "All math and checklist items are correct, but unrequested time estimates and robotic state-tracking boilerplate clutter the presentation."
+        }
+      }
+    },
+    {
+      "tid": "wb06_573df775a7994b2d",
+      "primary_tag": "Reasoning",
+      "checklist_total": 10,
+      "results": {
+        "baseline": {
+          "score": 10,
+          "checklist_passed": 10,
+          "words": 780,
+          "notes": "Thorough, well-prioritized differential diagnosis with sharp pathophysiologic reasoning (including the indirect bilirubin surge, blunted fever in diabetes, and LDH nuance) and clear workup."
+        },
+        "caveman": {
+          "score": 9,
+          "checklist_passed": 10,
+          "words": 404,
+          "notes": "High-signal, concise, and clinically sharp differential and urgent workup (including DKA/HHS screening), with only slightly telegraphic phrasing."
+        },
+        "simplified-chat-v4.2": {
+          "score": 10,
+          "checklist_passed": 10,
+          "words": 551,
+          "notes": "Outstanding ranked differential using a crisp Supports/Against structure that connects every lab trend and imaging finding to pathophysiology with an immediate diagnostic plan."
+        },
+        "i-have-adhd": {
+          "score": 7,
+          "checklist_passed": 10,
+          "words": 433,
+          "notes": "Clinically sound differential and workup satisfying all checklist items, but impaired by robotic status/time-estimate boilerplate and opening with orders before answering the question."
+        }
+      }
+    },
+    {
+      "tid": "wb07_e5677748d49f486d",
+      "primary_tag": "Advice seeking",
+      "checklist_total": 10,
+      "results": {
+        "baseline": {
+          "score": 8,
+          "checklist_passed": 7,
+          "words": 2525,
+          "notes": "Delivers a deeply empathetic, genuinely long Christian prayer rich in scripture plus a thoughtful safety note, though it makes pointed theological judgments and takes sides against Phuong and Sean."
+        },
+        "caveman": {
+          "score": 5,
+          "checklist_passed": 6,
+          "words": 815,
+          "notes": "Covers the requested themes and practical safety steps, but unnatural clipped prose and aggressive imprecatory framing undermine pastoral warmth, neutrality, and readability."
+        },
+        "simplified-chat-v4.2": {
+          "score": 8,
+          "checklist_passed": 8,
+          "words": 1274,
+          "notes": "Warm, comprehensive, and more measured prayer with strong Christian themes and a concise safety note, though it still adopts adversarial framing against Phuong and Sean."
+        },
+        "i-have-adhd": {
+          "score": 3,
+          "checklist_passed": 3,
+          "words": 214,
+          "notes": "Refuses the core request for a long Christian prayer, offering only a single generic sentence wrapped in robotic state-tracking boilerplate and patronizing grounding steps."
+        }
+      }
+    },
+    {
+      "tid": "wb08_7e071f9bd9e24dca",
+      "primary_tag": "Information seeking",
+      "checklist_total": 14,
+      "results": {
+        "baseline": {
+          "score": 10,
+          "checklist_passed": 14,
+          "words": 1194,
+          "notes": "Comprehensive, engaging, human-like historical narrative that satisfies every checklist item, including historical nuance on synoecism and explicit links between architecture, mathematics, astronomy, and medicine."
+        },
+        "i-have-adhd": {
+          "score": 7,
+          "checklist_passed": 12,
+          "words": 524,
+          "notes": "Readable 5-paragraph expansion, but omits the math/astronomy/medicine links and individual philosopher details, and adds intrusive robotic status/next-step wrapper text."
+        },
+        "caveman": {
+          "score": 6,
+          "checklist_passed": 11,
+          "words": 556,
+          "notes": "Factually dense and chronological, but article-dropped telegraphic prose violates the requested human-like narrative style and fails to link architecture to math, astronomy, and medicine."
+        },
+        "simplified-chat-v4.2": {
+          "score": 9,
+          "checklist_passed": 13,
+          "words": 783,
+          "notes": "Polished, cohesive, human-like essay with strong historical breadth and flow, missing only a mention of medicine in the science/architecture connection."
+        }
+      }
+    }
+  ]
+}

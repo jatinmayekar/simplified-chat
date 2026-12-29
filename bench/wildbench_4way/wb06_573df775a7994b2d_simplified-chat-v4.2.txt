@@ -1,0 +1,33 @@
+This presentation shows a critical diagnostic paradox: **rapidly escalating mixed hyperbilirubinemia** (total bilirubin `13.8 -> 53 mg/dL`, with **indirect bilirubin surging from `3.6` to `32 mg/dL`**), **worsening anemia (`10.2 -> 8.5 g/dL`) and thrombocytopenia (`72k -> 62k`)**, and **hypotension (`SBP 90 mmHg`)**, while **ALT (`82 -> 42`) and ALP (`221 -> 86`) normalized**, **INR (`1.15`) stayed normal**, and **bile ducts are not dilated**.
+
+Pure mechanical biliary obstruction or acute viral/ischemic hepatocellular necrosis alone does not explain these findings.
+
+### Ranked Differential Diagnosis
+
+1. **Biliary Sepsis / Complicated Acute Cholecystitis (with Sepsis-Induced Cholestasis ± Hemolysis or DIC)** — *Most urgent*
+   - **Supports:** Gallstones, thickened gallbladder wall, epigastric pain, hypotension, rising WBC (`7.8k -> 10k`), worsening thrombocytopenia, and uncontrolled diabetes (`glucose 440`), which blunts fever response and predisposes to severe/gangrenous cholecystitis. Sepsis causes severe cholestasis without ductal dilation, and biliary pathogens (notably *Clostridium perfringens* or Gram-negative sepsis) can trigger rapid intravascular hemolysis.
+   - **Against:** Afebrile, and LDH (`280`) is only mildly elevated if fulminant intravascular hemolysis is present (though early/extravascular hemolysis or varying lab cutoffs remain possible).
+
+2. **Leptospirosis (Weil's Disease)**
+   - **Supports:** Classic for extreme hyperbilirubinemia (`30–50+ mg/dL`, mixed direct/indirect) with **mildly elevated or normal transaminases and ALP**, preserved synthetic function (`INR 1.15`), thrombocytopenia, anemia, prerenal/renal azotemia (`urea 113`), hypotension, vomiting, and gallbladder wall thickening (acalculous cholecystitis mimic) with non-dilated ducts.
+   - **Against:** Lack of fever (may be absent in late icteric phase or diabetic patients) and absence of known exposure history.
+
+3. **Acute Hemolytic Anemia / Evans Syndrome or Microangiopathic Hemolytic Anemia (TTP/HUS) ± Passed CBD Stone**
+   - **Supports:** The `1.7 g/dL` hemoglobin drop, `32 mg/dL` indirect bilirubin spike, and thrombocytopenia fit active hemolysis (autoimmune hemolysis + ITP [Evans syndrome], G6PD crisis, or TTP/DIC). An initially passed common bile duct stone would explain Day 1 ALP `221` / direct bilirubin `10.2` and subsequent normalization of ALP (`86`) and ALT (`42`) without ductal dilation.
+   - **Against:** Isolated hemolysis rarely pushes total bilirubin to `53 mg/dL` (with direct `21 mg/dL`) unless paired with underlying cholestasis, sepsis, or impaired bilirubin excretion.
+
+4. **Drug-Induced / Toxic Injury (DILI or Drug-Induced Hemolysis)**
+   - **Supports:** Uncontrolled diabetes treated with oral agents (e.g., sulfonylureas can precipitate G6PD hemolysis; unregulated herbal/traditional diabetes remedies can cause cholestatic DILI or oxidative hemolysis).
+   - **Against:** Does not directly explain gallbladder wall thickening unless coincidental.
+
+5. **Infiltrative Hematologic Disease (e.g., Lymphoma, HLH) or Occult Upper GI Bleeding + Cholestasis**
+   - **Supports:** Bicytopenia, falling hemoglobin, disproportionately high urea (`113` with Cr `1.1–1.2`, suggesting GI blood absorption or severe dehydration), hypotension, and mild CA 19-9 elevation.
+   - **Note on CA 19-9 (`64 U/mL`):** This mild elevation is non-specific and commonly occurs secondary to biliary inflammation, cholestasis, or uncontrolled diabetes rather than pancreaticobiliary malignancy (especially with non-dilated ducts and normal CT).
+
+---
+
+### High-Yield Diagnostic Workup to Differentiate Immediately
+- **Hemolysis & Smear:** Peripheral blood smear (look for schistocytes, spherocytes, bite cells, or parasites), reticulocyte count, haptoglobin, direct antiglobulin test (Coombs/DAT), and G6PD level.
+- **Sepsis & Coagulopathy:** Blood cultures (aerobic/anaerobic), procalcitonin, lactate, D-dimer, and fibrinogen (for DIC).
+- **Infectious / Hepatobiliary:** *Leptospira* IgM/PCR, acute viral hepatitis panel (HAV/HBV/HCV/HEV), and stool/gastric evaluation if GI bleeding is suspected.
+- **Biliary Reassessment:** Consider MRCP only if clinical concern for an occult/non-dilated CBD stone persists, while prioritizing urgent hemodynamic resuscitation and empiric broad-spectrum antibiotics if sepsis cannot be excluded.

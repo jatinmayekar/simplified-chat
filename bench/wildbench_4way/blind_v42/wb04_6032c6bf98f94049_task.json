@@ -1,0 +1,19 @@
+{
+  "tid": "wb04_6032c6bf98f94049",
+  "primary_tag": "Planning",
+  "intent": "The user wants to develop a comprehensive training program for an executive specializing in Patient Relationship Management at Dental Clinics, covering all aspects of a patient's journey from attraction to post-treatment referrals.",
+  "prompt": "Hi. Act as an executive trainer specialized in Patient Relationship Management in Dental Clinics. Elaborate a detailed training program in order to prepare an executive to deal with everything that is involved in the patient\u00b4s journey, including attraction, full understanding of his or her needs, expectations, desires and psichyc representation of the desired future, economic constraints and possibilities, and any other fact that could influence in the decision of accepting or rejecting a treatment to be proposed by the dentist. After that, the executive should be prepared to influence in the patient in order to convince him to recommend the clinic and generate referrals in his or her circles of influence (family, friends, job, social relations, social nets) in order to attract new patients to the clinic. The executive should be trained in conversations design in order to get the appropiate answers and get all the relevant data by means of his interactions with the patients through the whole journey, in an ethical but effective way. He should dedicate his time and effort to build a strong and personalized relation with each patient as to be so close that he could be invited to his or her private events, although he is not supposed to attend.",
+  "official_checklist": [
+    "Does the output provide a comprehensive training program that covers all aspects of the patient's journey in a dental clinic?",
+    "Is there a clear strategy outlined for understanding and addressing patient needs, expectations, desires, and economic constraints?",
+    "Does the training program include methods for ethically influencing patients to recommend the clinic and generate referrals?",
+    "Are conversation design techniques included in the training to ensure effective and ethical data collection during patient interactions?",
+    "Does the program emphasize the importance of building strong, personalized relationships with patients?",
+    "Is the training structured in a way that prepares the executive to be close enough to patients to potentially be invited to private events, while maintaining professional boundaries?",
+    "Does the training program cover all key aspects of the patient journey, including attraction, understanding needs/expectations/desires, economic considerations, and factors influencing treatment decisions?",
+    "Does the program prepare the executive to effectively influence patients to recommend the clinic and generate referrals within their circles of influence (family, friends, job, social relations, social media)?",
+    "Does the program train the executive in designing conversations to ethically and effectively gather relevant patient data throughout the entire journey?",
+    "Does the program emphasize building strong, personalized relationships with each patient, to the point of potentially being invited to private events (without necessarily attending)?",
+    "Is the training program sufficiently detailed, providing specific strategies, techniques, and examples for each aspect of patient relationship management in dental clinics?"
+  ]
+}

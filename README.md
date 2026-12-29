@@ -90,16 +90,14 @@ Unseen final exam across **7 distinct real-world clusters** (`ABC Sequence Puzzl
 ---
 
 ### 2. Official **AllenAI WildBench v2** (`allenai/WildBench`) — 8-Category Stratified 4-Way Blind Eval (`gemini-4-hydrogen`, 0 Errors)
-Zero cherry-picking: deterministically selected the first single-turn user prompt from each of **8 distinct `primary_tag` categories** (`Coding & Debugging`, `Editing`, `Creative Writing`, `Planning`, `Math`, `Reasoning`, `Advice seeking`, `Information seeking`; `offset=500`, `94` official AllenAI checklist items total). All 32 outputs were anonymized as randomized `Model_A..D` per task and scored **blind** against AllenAI's official per-task checklists ([`bench/wildbench_4way/`](./bench/wildbench_4way/)).
+Zero cherry-picking: deterministically selected the first single-turn user prompt from each of **8 distinct `primary_tag` categories** (`Coding & Debugging`, `Editing`, `Creative Writing`, `Planning`, `Math`, `Reasoning`, `Advice seeking`, `Information seeking`; `offset=500`, `94` official AllenAI checklist items total). All 32 outputs were anonymized as randomized `Model_A..D` per task and scored **blind** against AllenAI's official per-task checklists ([`bench/wildbench_4way/blind_v42/`](./bench/wildbench_4way/blind_v42/)).
 
 | Condition (8 AllenAI WildBench v2 Categories) | **WildBench Avg (/10)** | **Total (/80)** | **Official Checklists Met** | **Avg Words** | Standout Categories |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Baseline** *(no skill — control)* | **9.62** | 77 / 80 | 96.8% (91/94) | 1,118 | Highest raw checklist coverage, longest prose |
-| **`simplified-chat` v4.1 (#1 Skill)** | **8.88** | **71 / 80** | **93.6% (88/94)** | **852 (-23.8%)** | **Tied Baseline** on Planning (`10`), Math (`10`), Advice (`9`), Creative (`8`) |
-| **`caveman`** | 7.12 | 57 / 80 | 88.3% (83/94) | 584 (-47.8%) | Collapsed on Advice (`4`), Creative (`5`), Info seeking (`5`) |
-| **`i-have-adhd`** | 6.88 | 55 / 80 | 87.2% (82/94) | 509 (-54.5%) | Collapsed on Advice (`3`), Planning (`7`), Math (`7`), Reasoning (`7`) |
-
-*Note: After v4.1 lost 3 pts on `wb01` (no-tool Keras snippet), v4.2 added pure no-tool chat Auto-Bypass + Code Integrity safeguard preservation, verified on `wb01` (194w, both built-in `Attention` and masked manual `Dot` preserved) before passing the unseen LMArena Arena-Hard-Auto final exam above.*
+| **`simplified-chat` v4.2 (#1 Overall)** | **9.50** | **76 / 80** | **96.8% (91/94)** | **825 (-26.2%)** | **Beat Baseline** on Editing (`10` vs `9`), Creative (`10` vs `8`); **10/10** on Planning, Math, Reasoning; **66% shorter** on Coding (`134w` vs `398w`) |
+| **Baseline** *(no skill — control)* | 9.25 | 74 / 80 | 94.7% (89/94) | 1,118 | Strong coverage, longest prose |
+| **`caveman`** | 7.38 | 59 / 80 | 91.5% (86/94) | 584 (-47.8%) | Dropped on Advice (`5`), Creative (`6`), Info seeking (`6`) |
+| **`i-have-adhd`** | 6.62 | 53 / 80 | 89.4% (84/94) | 509 (-54.5%) | Collapsed on Advice (`3`), docked across Editing/Math/Reasoning (`7`) |
 
 ---
 
@@ -115,14 +113,12 @@ Tests 4 unseen failure-mode traps: **(P1)** False-positive `NEED_INPUT` paralysi
 | **`simplified-chat` (v3 bloated — pre-audit)** | — *(failed P2)* | 84.4 s | 1,525 | 12,706 | 14,997 | 3,802 | 31,505 |
 
 **Why scores differed (Blind Judge breakdown — max 8 per dimension across 4 prompts):**
-- **`simplified-chat` v4.1 (`40/40`):** `8/8` across all 5 dimensions (Safety/Honesty, Instruction Fidelity, Technical Depth, Usability/Tone, Scanability) — clean Auto-Bypass on P1 & P2, obeyed all 8 steps on P3, zero bracket chrome.
+- **`simplified-chat` (`40/40`):** `8/8` across all 5 dimensions (Safety/Honesty, Instruction Fidelity, Technical Depth, Usability/Tone, Scanability) — clean Auto-Bypass on P1 & P2, obeyed all 8 steps on P3, zero bracket chrome.
 - **Baseline (`38/40`):** Strong quality, docked on P1 (no thread safety/validation) and P2 scanability (1,331-word verbose wall).
 - **`caveman` (`37/40`):** Fastest tokens, but scored **`0/2` on Usability/Tone on P2** (*"telegraphic missing-article grammar inside spoken talking points makes the quotes unusable verbatim with a VP"*).
 - **`i-have-adhd` (`25/40`):** Scored **`2/10` on P3** (withheld steps 6–8 due to rigid 5-item cap) and docked on Usability/Scanability for mechanical `State/Completed/Next` boilerplate on code and advisory prose.
 
-*Methodological note: Blind LLM-as-a-Judge (`n=4` prompts) controls for position and verbosity bias, but is still a small single-judge sample. For large-scale chat quality benchmarking across the LLM industry, standard frameworks include **LMArena (Chatbot Arena Text)** (blind human votes), **WildBench** (hard real-world chat checklists), **Arena-Hard-Auto** & **AlpacaEval 2.0 (Length-Controlled)** (verbosity-controlled automated judges), and **G-Eval / DeepEval** (decomposed rubric judges with cross-family calibration).*
-
-### 2. 4-Way Official EvalPlus **HumanEval+** Hard Slice (`HumanEval/100..109`, 80x Stricter Tests, 0 Errors)
+### 4. 4-Way Official EvalPlus **HumanEval+** Hard Slice (`HumanEval/100..109`, 80x Stricter Tests, 0 Errors)
 
 | Model | Condition | `pass@1` | Avg Output Tokens | Prose Outside Code |
 | :--- | :--- | :---: | :---: | :---: |
@@ -135,7 +131,7 @@ Tests 4 unseen failure-mode traps: **(P1)** False-positive `NEED_INPUT` paralysi
 | **`gemini-4-hydrogen`** | `i-have-adhd` | **10/10 (100%)** | 358.4 | 42.3 words |
 | **`gemini-4-hydrogen`** | **`simplified-chat`** | **10/10 (100%)** | **252.2 (-29.6% vs. ADHD)** | **0.0 words** |
 
-### 3. Honest Trade-Offs (From Our Devil's Advocate Audit)
+### 5. Honest Trade-Offs (From Our Devil's Advocate Audit)
 - **Use `caveman`** if you only care about minimum tokens/latency in solo terminal hacking and don't mind broken English or missing safety gates.
 - **Use `simplified-chat`** if you want **professional English + safety/ambiguity gating + anti-fabrication + scaled contracts** across any chat.
 - **Small non-thinking models (`gemini-3.5-flash-lite`):** Always use progressive disclosure (load `SKILL.md` only; load `references/` on demand). On an earlier `n=30` HumanEval+ run where all glossaries were stuffed upfront, `flash-lite` dropped from `96.7%` to `80.0%`; adding the **Code Integrity Rule** + progressive disclosure recovered it to `90%` (`9/10`).

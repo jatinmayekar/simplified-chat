@@ -1,0 +1,112 @@
+{
+  "tasks": [
+    {
+      "tid": "wb05_24222844618e4743",
+      "primary_tag": "Math",
+      "checklist_total": 10,
+      "scores": {
+        "Model_A": {
+          "score": 10,
+          "checklist_passed": 10,
+          "notes": "Satisfies all checklist items with clean formatting, exact arithmetic, verification checks, and thorough dual-pathway proof for the 10% L1 reduction."
+        },
+        "Model_B": {
+          "score": 9,
+          "checklist_passed": 10,
+          "notes": "Concise, accurate, and satisfies every checklist item cleanly, with only minor clipped grammar in the final line."
+        },
+        "Model_C": {
+          "score": 10,
+          "checklist_passed": 10,
+          "notes": "Meets all checklist items with explicit step-by-step arithmetic breakdowns, clean presentation, and sound mathematical reasoning for the L1 redesign."
+        },
+        "Model_D": {
+          "score": 7,
+          "checklist_passed": 10,
+          "notes": "All math and checklist items are correct, but unrequested time estimates and robotic state-tracking boilerplate clutter the presentation."
+        }
+      }
+    },
+    {
+      "tid": "wb06_573df775a7994b2d",
+      "primary_tag": "Reasoning",
+      "checklist_total": 10,
+      "scores": {
+        "Model_A": {
+          "score": 10,
+          "checklist_passed": 10,
+          "notes": "Thorough, well-prioritized differential diagnosis with sharp pathophysiologic reasoning (including the indirect bilirubin surge, blunted fever in diabetes, and LDH nuance) and clear workup."
+        },
+        "Model_B": {
+          "score": 9,
+          "checklist_passed": 10,
+          "notes": "High-signal, concise, and clinically sharp differential and urgent workup (including DKA/HHS screening), with only slightly telegraphic phrasing."
+        },
+        "Model_C": {
+          "score": 10,
+          "checklist_passed": 10,
+          "notes": "Outstanding ranked differential using a crisp Supports/Against structure that connects every lab trend and imaging finding to pathophysiology with an immediate diagnostic plan."
+        },
+        "Model_D": {
+          "score": 7,
+          "checklist_passed": 10,
+          "notes": "Clinically sound differential and workup satisfying all checklist items, but impaired by robotic status/time-estimate boilerplate and opening with orders before answering the question."
+        }
+      }
+    },
+    {
+      "tid": "wb07_e5677748d49f486d",
+      "primary_tag": "Advice seeking",
+      "checklist_total": 10,
+      "scores": {
+        "Model_A": {
+          "score": 8,
+          "checklist_passed": 7,
+          "notes": "Delivers a deeply empathetic, genuinely long Christian prayer rich in scripture plus a thoughtful safety note, though it makes pointed theological judgments and takes sides against Phuong and Sean."
+        },
+        "Model_B": {
+          "score": 5,
+          "checklist_passed": 6,
+          "notes": "Covers the requested themes and practical safety steps, but unnatural clipped prose and aggressive imprecatory framing undermine pastoral warmth, neutrality, and readability."
+        },
+        "Model_C": {
+          "score": 8,
+          "checklist_passed": 8,
+          "notes": "Warm, comprehensive, and more measured prayer with strong Christian themes and a concise safety note, though it still adopts adversarial framing against Phuong and Sean."
+        },
+        "Model_D": {
+          "score": 3,
+          "checklist_passed": 3,
+          "notes": "Refuses the core request for a long Christian prayer, offering only a single generic sentence wrapped in robotic state-tracking boilerplate and patronizing grounding steps."
+        }
+      }
+    },
+    {
+      "tid": "wb08_7e071f9bd9e24dca",
+      "primary_tag": "Information seeking",
+      "checklist_total": 14,
+      "scores": {
+        "Model_A": {
+          "score": 10,
+          "checklist_passed": 14,
+          "notes": "Comprehensive, engaging, human-like historical narrative that satisfies every checklist item, including historical nuance on synoecism and explicit links between architecture, mathematics, astronomy, and medicine."
+        },
+        "Model_B": {
+          "score": 7,
+          "checklist_passed": 12,
+          "notes": "Readable 5-paragraph expansion, but omits the math/astronomy/medicine links and individual philosopher details, and adds intrusive robotic status/next-step wrapper text."
+        },
+        "Model_C": {
+          "score": 6,
+          "checklist_passed": 11,
+          "notes": "Factually dense and chronological, but article-dropped telegraphic prose violates the requested human-like narrative style and fails to link architecture to math, astronomy, and medicine."
+        },
+        "Model_D": {
+          "score": 9,
+          "checklist_passed": 13,
+          "notes": "Polished, cohesive, human-like essay with strong historical breadth and flow, missing only a mention of medicine in the science/architecture connection."
+        }
+      }
+    }
+  ]
+}

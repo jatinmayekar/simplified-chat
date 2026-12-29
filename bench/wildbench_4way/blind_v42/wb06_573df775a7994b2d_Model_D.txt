@@ -1,0 +1,21 @@
+Order STAT peripheral blood smear, reticulocyte count, blood cultures (2 sets), and a direct antiglobulin (Coombs) test.
+
+State: Case vitals, imaging, and Day 1–3 labs analyzed (SBP 90 mmHg, non-dilated biliary ducts, total bilirubin 13.8 → 53 mg/dL [direct 21, indirect 32], Hb 10.2 → 8.5 g/dL, platelets 72k → 62k); presenting top 5 differential diagnoses and next diagnostic steps (2 minutes to read).
+
+**Differential Diagnosis (Top 5):**
+1. **Biliary sepsis / Acute cholecystitis (including *Clostridium perfringens* or Gram-negative infection) with sepsis-induced cholestasis and hemolysis/DIC:** Uncontrolled diabetes, gallbladder wall thickening, gallstones, hypotension (SBP 90 mmHg), falling platelets (72k → 62k), and rising WBC (7.8k → 10k) point to occult sepsis despite being afebrile; hyperbilirubinemia of 53 mg/dL without duct dilation fits sepsis-associated cholestasis plus hemolysis.
+2. **Acute hemolytic crisis (G6PD deficiency, sulfonylurea-induced, autoimmune, or thrombotic microangiopathy) superimposed on gallbladder disease:** Explains the rapid Hb drop (10.2 → 8.5 g/dL), indirect bilirubin surge (3.6 → 32 mg/dL), and gallstones; LDH (280) is mildly elevated and requires smear and reticulocyte confirmation.
+3. **Leptospirosis (Weil's disease) or severe systemic infection (e.g., malaria):** Classically causes extreme hyperbilirubinemia (>30–50 mg/dL) with disproportionately mild transaminases (ALT 42–82, ALP 86–221), thrombocytopenia, hypotension, high urea (108–113), and acalculous gallbladder wall thickening.
+4. **Occult GI or retroperitoneal hemorrhage with concurrent hepatobiliary dysfunction:** Explains SBP 90 mmHg, Hb drop, and elevated urea-to-creatinine ratio (113 / 1.1), though resorbed blood alone rarely drives total bilirubin to 53 mg/dL.
+5. **Drug-induced liver injury (DILI) or non-dilated biliary lesion (passed stone / Mirizzi syndrome):** Less likely as the sole driver given normalizing ALP (221 → 86) and non-dilated ducts on CT/US; mildly elevated CA 19-9 (64) is nonspecific during cholestasis and uncontrolled diabetes.
+
+**Immediate Stabilization & Workup (5 steps):**
+1. Place two large-bore IVs and start crystalloid resuscitation plus empiric broad-spectrum IV antibiotics covering biliary flora and anaerobes (10 minutes).
+2. Draw venous/arterial blood gas, lactate, serum ketones, haptoglobin, fibrinogen, and D-dimer to assess for DKA, sepsis severity, and DIC/hemolysis (5 minutes).
+3. Perform a digital rectal exam or check nasogastric aspirate/stool guaiac to rule out upper or lower GI bleeding (3 minutes).
+4. Order *Leptospira* serology/PCR and thick/thin blood smears if any travel, occupational water, or vector exposure exists (2 minutes).
+5. Review the patient's exact oral diabetes medications and recent exposures to screen for G6PD triggers or DILI (5 minutes).
+
+Completed: Consolidated clinical presentation, imaging, and serial labs into a 5-item differential diagnosis and a 5-step stabilization plan.
+
+Next action (under 2 minutes): Enter the STAT order for a peripheral blood smear, reticulocyte count, blood cultures, and lactate before administering the first antibiotic dose.

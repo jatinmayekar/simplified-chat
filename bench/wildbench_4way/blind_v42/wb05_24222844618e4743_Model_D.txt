@@ -1,0 +1,75 @@
+Review the blank table below to start (est. 30 sec):
+
+| Memory Hierarchy | Isolated Time (ns) | Cumulative Time (ns) | Global Hit Rate | Weighted Time (ns) |
+|---|---|---|---|---|
+| L1 Cache | 10 | 10 |  | 8.74 |
+| L2 Cache |  | 28 | 5.50% |  |
+| L3 Cache | 29 | 57 |  | 1.71 |
+| RAM | 45 |  | 3.28% | 3.3456 |
+| Disk | 7380 |  | 0.82% | 61.3524 |
+|  |  |  | AMAT: |  |
+
+**State:** Blank table copied; 0 of 5 calculation steps completed.
+
+### Solution Outline (est. 4 min total)
+1. Calculate missing Isolated and Cumulative Times (1 min).
+2. Calculate missing Global Hit Rates and Weighted Times (1 min).
+3. Verify Global Hit Rates sum to 100.00% (30 sec).
+4. Sum Weighted Times for AMAT (4 decimal places) and fill the table (1 min).
+5. Check whether an L1 redesign can cut 10% from AMAT (30 sec).
+
+---
+
+### Step 1: Isolated and Cumulative Times (est. 1 min)
+- **L2 Isolated Time:** `28 - 10 = 18`
+- **RAM Cumulative Time:** `57 + 45 = 102`
+- **Disk Cumulative Time:** `102 + 7380 = 7482`
+
+*(Completed: 3 time cells solved.)*
+
+### Step 2: Global Hit Rates and Weighted Times (est. 1 min)
+- **L1 Global Hit Rate:** `8.74 / 10 = 0.874 = 87.40%`
+- **L2 Weighted Time:** `28 * 0.0550 = 1.54`
+- **L3 Global Hit Rate:** `1.71 / 57 = 0.03 = 3.00%`
+
+*(Completed: 3 rate/weighted cells solved.)*
+
+### Step 3: Verify Hit Rate Total (est. 30 sec)
+- **Sum:** `87.40% + 5.50% + 3.00% + 3.28% + 0.82%`
+  - `87.40 + 5.50 = 92.90`
+  - `92.90 + 3.00 = 95.90`
+  - `95.90 + 3.28 = 99.18`
+  - `99.18 + 0.82 = 100.00%`
+
+*(Completed: Hit rate total verified at 100.00%.)*
+
+### Step 4: Calculate AMAT and Fill Table (est. 1 min)
+- **AMAT sum:** `8.74 + 1.54 + 1.71 + 3.3456 + 61.3524`
+  - `8.74 + 1.54 = 10.28`
+  - `10.28 + 1.71 = 11.99`
+  - `11.99 + 3.3456 = 15.3356`
+  - `15.3356 + 61.3524 = 76.6880`
+
+| Memory Hierarchy | Isolated Time (ns) | Cumulative Time (ns) | Global Hit Rate | Weighted Time (ns) |
+|---|---|---|---|---|
+| L1 Cache | 10 | 10 | 87.40% | 8.74 |
+| L2 Cache | 18 | 28 | 5.50% | 1.54 |
+| L3 Cache | 29 | 57 | 3.00% | 1.71 |
+| RAM | 45 | 102 | 3.28% | 3.3456 |
+| Disk | 7380 | 7482 | 0.82% | 61.3524 |
+|  |  |  | AMAT: | 76.6880 |
+
+**AMAT:** `76.6880`
+
+*(Completed: All 6 blank cells filled and AMAT reported to 4 decimal places.)*
+
+### Step 5: L1 Cache 10% Reduction Feasibility (est. 30 sec)
+- **10% of AMAT:** `0.10 * 76.6880 = 7.6688`
+- **Check by L1 latency:** Every access checks L1 first (100% of accesses include L1's 10 ns). Cutting L1 Isolated Time from `10` to `10 - 7.6688 = 2.3312` cuts `7.6688` from AMAT (`76.6880 - 7.6688 = 69.0192`).
+- **Check by L1 hit rate:** Shifting accesses from Disk (`7482`) to L1 (`10`) saves `7472` per shifted access; shifting just `7.6688 / 7472 = 0.001026` (`~0.103%`) of accesses from Disk to L1 also cuts 10%.
+
+**Answer:** **a) Yes**
+
+**State:** All 5 steps completed; AMAT = `76.6880`; feasibility answer = `a) Yes`.
+
+**Next action (est. 30 sec):** Submit `76.6880` for AMAT and `a) Yes` for the L1 redesign question.

@@ -1,0 +1,90 @@
+[
+  {
+    "tid": "wb01_2d45177daf64448e",
+    "primary_tag": "Coding & Debugging",
+    "condition": "simplified-chat-v4.2",
+    "words": 134,
+    "prompt_tokens": 1515,
+    "output_tokens": 478,
+    "thought_tokens": 1457,
+    "total_tokens": 3450,
+    "elapsed_ms": 8295
+  },
+  {
+    "tid": "wb02_87c5688d070546b9",
+    "primary_tag": "Editing",
+    "condition": "simplified-chat-v4.2",
+    "words": 539,
+    "prompt_tokens": 1449,
+    "output_tokens": 796,
+    "thought_tokens": 2755,
+    "total_tokens": 5000,
+    "elapsed_ms": 14243
+  },
+  {
+    "tid": "wb03_e7ec17697c10438e",
+    "primary_tag": "Creative Writing",
+    "condition": "simplified-chat-v4.2",
+    "words": 945,
+    "prompt_tokens": 1410,
+    "output_tokens": 1318,
+    "thought_tokens": 1962,
+    "total_tokens": 4690,
+    "elapsed_ms": 20098
+  },
+  {
+    "tid": "wb04_6032c6bf98f94049",
+    "primary_tag": "Planning",
+    "condition": "simplified-chat-v4.2",
+    "words": 1649,
+    "prompt_tokens": 1378,
+    "output_tokens": 2497,
+    "thought_tokens": 504,
+    "total_tokens": 4379,
+    "elapsed_ms": 18004
+  },
+  {
+    "tid": "wb05_24222844618e4743",
+    "primary_tag": "Math",
+    "condition": "simplified-chat-v4.2",
+    "words": 726,
+    "prompt_tokens": 1524,
+    "output_tokens": 1818,
+    "thought_tokens": 3929,
+    "total_tokens": 7271,
+    "elapsed_ms": 19366
+  },
+  {
+    "tid": "wb06_573df775a7994b2d",
+    "primary_tag": "Reasoning",
+    "condition": "simplified-chat-v4.2",
+    "words": 551,
+    "prompt_tokens": 1488,
+    "output_tokens": 1108,
+    "thought_tokens": 3658,
+    "total_tokens": 6254,
+    "elapsed_ms": 20158
+  },
+  {
+    "tid": "wb07_e5677748d49f486d",
+    "primary_tag": "Advice seeking",
+    "condition": "simplified-chat-v4.2",
+    "words": 1274,
+    "prompt_tokens": 1404,
+    "output_tokens": 1578,
+    "thought_tokens": 1210,
+    "total_tokens": 4192,
+    "elapsed_ms": 16236
+  },
+  {
+    "tid": "wb08_7e071f9bd9e24dca",
+    "primary_tag": "Information seeking",
+    "condition": "simplified-chat-v4.2",
+    "words": 783,
+    "prompt_tokens": 1372,
+    "output_tokens": 1034,
+    "thought_tokens": 1055,
+    "total_tokens": 3461,
+    "elapsed_ms": 11236
+  }
+]

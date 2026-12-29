@@ -1,0 +1,22 @@
+{
+  "tid": "wb08_7e071f9bd9e24dca",
+  "primary_tag": "Information seeking",
+  "intent": "The user wants to expand on the provided brief history of Athens with more detailed and comprehensive information, using a human-like style that avoids repetition and randomness.",
+  "prompt": "A Brief History\n\nStretching back over 3,400 years, Athens is one of the oldest cities in the world and is often considered the birthplace of Western civilization. Emblematic of Ancient Greece, the city-state was the center of arts, philosophy, and the sciences. Home to some of the Western world\u2019s most influential thinkers, such as Socrates, Plato, and Aristotle, the city\u2019s contribution to human thought continues to reverberate globally.\n\nOriginally a cluster of small villages, Athens evolved into a powerful city under the rule of King Theseus. As democracy flourished, Athens went on to create impressive works of architecture and art that showcased their incredible advancements in fields like mathematics, astronomy, and medicine.\n\nSurviving various invasions and suppressions, Athens has been redrawn and recast multiple times under new rulers. However, it was in the modern era that the city experienced a true renaissance, evolving into a cosmopolitan center while simultaneously working to retain and preserve its rich cultural and historical legacy.\nExpand more on the above content with more detailed and comprehensive history using Human like style, non repetitive phrases and avoiding randomness.",
+  "official_checklist": [
+    "Does the output provide additional historical details that expand on Athens' evolution from a cluster of villages to a powerful city-state?",
+    "Is the information about Athens' contributions to arts, philosophy, and sciences further elaborated with specific examples or notable historical events?",
+    "Does the output maintain a human-like narrative style that is engaging and free from repetitive phrases and randomness?",
+    "Are the descriptions of architectural and artistic achievements in Athens linked to their advancements in mathematics, astronomy, and medicine?",
+    "Does the output discuss the impact of various invasions and rulers on Athens' cultural and historical landscape?",
+    "Is there a clear explanation of how Athens managed to preserve its cultural heritage while evolving into a cosmopolitan center in the modern era?",
+    "Are the contributions of key historical figures like Socrates, Plato, and Aristotle to global thought further detailed?",
+    "Does the output avoid anachronisms and historically inaccurate statements?",
+    "Does the output provide a more detailed and comprehensive history of Athens compared to the original content?",
+    "Does the output maintain a human-like writing style, using varied and non-repetitive phrases?",
+    "Does the output avoid randomness and stay focused on expanding the relevant historical information about Athens?",
+    "Does the output cover key historical periods and events in the development of Athens, such as its origins, the rule of King Theseus, the flourishing of democracy, and its modern renaissance?",
+    "Does the output elaborate on the cultural, artistic, philosophical, and scientific achievements of Athens throughout its history?",
+    "Does the output maintain coherence and logical flow while expanding on the original content?"
+  ]
+}
