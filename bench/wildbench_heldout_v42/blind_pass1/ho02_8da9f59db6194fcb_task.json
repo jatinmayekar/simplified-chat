@@ -1,0 +1,18 @@
+{
+  "tid": "ho02_8da9f59db6194fcb",
+  "primary_tag": "Information seeking",
+  "intent": "The user wants to know the cutoffs for MBBS, BDS, and BA-MS programs for 2022 in various colleges across India, considering their NEET 2023 score, state of residence, and caste category. They request the information in a tabular format, including state and general category quotas, and ask for verification from different websites including government data.",
+  "prompt": "Consider that I have scored 570 in ug neet 2023 and I am the resident of Uttar pradesh state and of General Category Caste. I want to know the cut offs of the following streams : MBBS , BDS and BA-MS according to 2022 data for various colleges across the country which there is a chance for me for clearing the cutoffs and I could get admission. Also include colleges who vary at max 10 percent cutoff rank variation.\nProvide me in a tabular form and for state colleges include state quota and for rest include general category quota\ncross verify from diff websites including the govt data.",
+  "official_checklist": [
+    "Does the AI output provide a table listing the cutoffs for MBBS, BDS, and BA-MS streams for various colleges across the country based on 2022 data?",
+    "Does the AI output include the state quota for state colleges and the general category quota for other colleges as specified by the user?",
+    "Has the AI output included colleges with a maximum of 10 percent cutoff rank variation as requested by the user?",
+    "Has the AI output cross-verified the cutoff data from different websites including government data as requested by the user?",
+    "Is the information in the AI output clear, well-organized, and easy to understand for the user?",
+    "Does the output provide a tabular format with columns for college name, stream (MBBS, BDS, BA-MS), and cutoff ranks for the given score of 570?",
+    "For state colleges in Uttar Pradesh, does the output include the state quota cutoff ranks? For colleges outside Uttar Pradesh, does it include the general category quota cutoff ranks?",
+    "Does the output cover colleges where the cutoff ranks are close to the given score (570), as well as colleges with cutoff ranks that vary by a maximum of 10 percent?",
+    "Is the data in the output based on the 2022 NEET UG cutoff information, and has it been cross-verified from different websites, including government data sources?",
+    "Does the output provide a comprehensive list of colleges across the country that the student has a chance of getting admission to, based on their score and category?"
+  ]
+}

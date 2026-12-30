@@ -1,0 +1,66 @@
+Certainty impossible. Markets stochastic, non-stationary, driven by future surprises (news, earnings, black swans). Historical data alone blind to regime shifts and exogenous shocks. Dumping all factors causes massive overfitting (memorizing noise, failing live). 
+
+Goal must shift: predict probability distributions and risk-adjusted edges, not certain prices.
+
+### 1. Data Architecture (Prevent Lookahead Bias)
+Must use **Point-in-Time (PIT)** databases. Macro data gets revised months later; training on revised numbers leaks future.
+*   **Market Data:** OHLCV (Open, High, Low, Close, Volume), survivorship-bias-free universes (include delisted stocks).
+*   **Technical Features:** Log returns, rolling volatility (ATR), momentum (RSI, MACD), moving average ratios, volume-weighted metrics (VWAP).
+*   **Macro Features:** Central bank rates, yield curve spreads (`10Y - 2Y` Treasury), CPI, unemployment claims, VIX, high-yield credit spreads. Align macro features to *release date*, not measurement period.
+
+### 2. Preprocessing & Stationarity
+Raw stock prices non-stationary (mean/variance shift over time). Models break on raw prices.
+*   Transform prices to log returns: `r_t = ln(P_t / P_{t-1})`
+*   Or use **Fractional Differentiation** (keeps price memory while making series stationary).
+*   Normalize features using rolling/expanding windows only (`(x - rolling_mean) / rolling_std`). Never normalize over entire dataset before splitting.
+
+### 3. Model Selection
+*   **Gradient Boosted Trees (`LightGBM`, `XGBoost`, `CatBoost`):** Best baseline for tabular mix of macro + technical indicators. Handles non-linear interactions well.
+*   **Hidden Markov Models (HMM):** Use first to classify market regimes (low-vol bull, high-vol bear, sideways). Train separate sub-models per regime.
+*   **Deep Learning (`LSTM`, `Temporal Fusion Transformer`):** Captures sequence dependencies, but extreme overfitting risk due to low signal-to-noise ratio in finance. Use heavy dropout and L1/L2 regularization.
+*   **Target Variable:** Do not predict raw price. Predict forward risk-adjusted return, triple-barrier labels (take-profit / stop-loss / time-limit hit), or cross-sectional rank.
+
+### 4. Validation (Avoid Illusion of Edge)
+Standard random K-Fold CV leaks future into past. Backtest will look amazing, live trading will lose money.
+*   **Walk-Forward Validation:** Train on window `[t0, t1]`, test on `[t1, t2]`, slide forward.
+*   **Purged & Embargoed K-Fold:** Drop overlapping label periods between train and test sets (Lopez de Prado method).
+*   Include realistic **slippage, commissions, and market impact** in simulation.
+
+### 5. Minimal Pipeline Skeleton
+```python
+import numpy as np
+import pandas as pd
+import lightgbm as lgb
+from sklearn.model_selection import TimeSeriesSplit
+
+# 1. Stationary target & features (assumes PIT dataframe)
+df['log_ret'] = np.log(df['close'] / df['close'].shift(1))
+df['vol_20'] = df['log_ret'].rolling(20).std()
+df['target'] = df['log_ret'].shift(-1) > 0  # Next-day direction
+
+features = ['log_ret', 'vol_20', 'rsi_14', 'yield_spread_10y_2y', 'vix']
+df = df.dropna()
+
+X = df[features]
+y = df['target'].astype(int)
+
+# 2. Walk-forward validation (never shuffle)
+tscv = TimeSeriesSplit(n_splits=5, gap=5) # gap prevents serial correlation leakage
+scores = []
+
+for train_idx, test_idx in tscv.split(X):
+    X_train, X_test = X.iloc[train_idx], X.iloc[test_idx]
+    y_train, y_test = y.iloc[train_idx], y.iloc[test_idx]
+    
+    model = lgb.LGBMClassifier(n_estimators=100, max_depth=4, learning_rate=0.03)
+    model.fit(X_train, y_train)
+    
+    preds = model.predict_proba(X_test)[:, 1]
+    # Evaluate Sharpe Ratio of strategy returns, not just accuracy
+```
+
+### 6. Execution & Risk
+Model prediction only half of system. Edge dies without position sizing:
+*   Use **Volatility Targeting** (scale position inverse to asset ATR/volatility).
+*   Use **Fractional Kelly Criterion** to cap drawdown risk when model wrong.
+*   Monitor live feature drift; retrain or halt model when market regime breaks historical correlations.

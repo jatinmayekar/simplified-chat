@@ -89,15 +89,28 @@ Unseen final exam across **7 distinct real-world clusters** (`ABC Sequence Puzzl
 
 ---
 
-### 2. Official **AllenAI WildBench v2** (`allenai/WildBench`) — 8-Category Stratified 4-Way Blind Eval (`gemini-4-hydrogen`, 0 Errors)
-Zero cherry-picking: deterministically selected the first single-turn user prompt from each of **8 distinct `primary_tag` categories** (`Coding & Debugging`, `Editing`, `Creative Writing`, `Planning`, `Math`, `Reasoning`, `Advice seeking`, `Information seeking`; `offset=500`, `94` official AllenAI checklist items total). All 32 outputs were anonymized as randomized `Model_A..D` per task and scored **blind** against AllenAI's official per-task checklists ([`bench/wildbench_4way/blind_v42/`](./bench/wildbench_4way/blind_v42/)).
+### 2. Official **AllenAI WildBench v2** (`allenai/WildBench`) — Strictly Held-Out 2-Pass Neutral Blind Eval (`gemini-4-hydrogen`)
+To eliminate both **dev-set leakage** and **rubric verbosity bias**, we fetched a completely disjoint held-out slice (`offset=700`, zero overlap with our earlier `offset=500` validation slice) across **6 unseen `primary_tag` categories** (`Reasoning`, `Information seeking`, `Creative Writing`, `Coding & Debugging`, `Math`, `Data Analysis`; 24 responses at `temperature=0.0`). Two independent blind judges scored **two different randomized `Model_A..D` shuffles** using a **strictly neutral rubric** (zero preference for brevity or verbosity; [`bench/wildbench_heldout_v42/`](./bench/wildbench_heldout_v42/)).
 
-| Condition (8 AllenAI WildBench v2 Categories) | **WildBench Avg (/10)** | **Total (/80)** | **Official Checklists Met** | **Avg Words** | Standout Categories |
+| Condition (6 Unseen WildBench v2 Categories) | **2-Pass Ensemble (/10)** | **Pass 1 / Pass 2 (MAD)** | **Official Checklists** | **Avg Words** | Standout Categories |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **`simplified-chat` v4.2 (#1 Overall)** | **9.50** | **76 / 80** | **96.8% (91/94)** | **825 (-26.2%)** | **Beat Baseline** on Editing (`10` vs `9`), Creative (`10` vs `8`); **10/10** on Planning, Math, Reasoning; **66% shorter** on Coding (`134w` vs `398w`) |
-| **Baseline** *(no skill — control)* | 9.25 | 74 / 80 | 94.7% (89/94) | 1,118 | Strong coverage, longest prose |
-| **`caveman`** | 7.38 | 59 / 80 | 91.5% (86/94) | 584 (-47.8%) | Dropped on Advice (`5`), Creative (`6`), Info seeking (`6`) |
-| **`i-have-adhd`** | 6.62 | 53 / 80 | 89.4% (84/94) | 509 (-54.5%) | Collapsed on Advice (`3`), docked across Editing/Math/Reasoning (`7`) |
+| **Baseline** *(no skill — control)* | **9.67** | 9.67 / 9.67 (`0.00`) | 88.9% | 893 | Highest unconstrained completeness, longest prose |
+| **`simplified-chat` v4.2 (#1 Skill)** | **9.00** | **9.00 / 9.00 (`0.00`)** | **85.7%** | **632 (-29.2%)** | **Tied Baseline `10/10`** on Coding & Math; `9/10` on Reasoning (`-60%` words) & Data Analysis (`-69%` words) |
+| **`caveman`** | 7.58 | 7.50 / 7.67 (`0.17`) | 81.7% | 446 (-50.1%) | Dropped on Reasoning (`6.0`), Creative Writing (`6.0`) |
+| **`i-have-adhd`** | 6.33 | 6.50 / 6.17 (`0.33`) | 71.4% | 458 (-48.7%) | Collapsed on Reasoning (`2.5`), Info Seeking (`5.5`) |
+
+*Note: On our earlier `offset=500` dev/validation slice scored with an anti-verbosity rubric ([`bench/wildbench_4way/blind_v42/`](./bench/wildbench_4way/blind_v42/)), `simplified-chat` v4.2 scored `9.50/10` vs. Baseline `9.25/10`. Switching to a strictly unseen held-out slice (`offset=700`) and removing the anti-verbosity judge nudge revealed the honest neutral ranking above: Baseline leads slightly on unconstrained prose (`9.67`), while `simplified-chat` v4.2 is **#1 among all skills by `+1.42` pts over `caveman` and `+2.67` pts over `i-have-adhd`** while cutting **29.2%** of words.*
+
+---
+
+### Methodology, Anti-Bias Controls & Limitations
+- **Zero cherry-picking & strict held-out splits:** Prompts were deterministically selected (first single-turn prompt per distinct category/cluster at `temperature=0.0`). `LMArena Arena-Hard-Auto` and `AllenAI WildBench v2 (offset=700)` were strictly held out (zero prompt tuning after viewing).
+- **Blind, multi-pass neutral judging:** All outputs were anonymized as freshly shuffled `Model_A..D` files per task (`key_do_not_read_during_eval.json` withheld from judges). On the held-out WildBench v2 run, we removed our anti-verbosity judge nudge and ran **2 independent shuffled passes** (inter-pass MAD `0.00` on Baseline and `simplified-chat` v4.2).
+- **Honest limitations:**
+  1. **Same-family judge:** Both generation and blind judging used Gemini models (no cross-family OpenAI/Anthropic judge key was configured).
+  2. **Small sample sizes (`n=6` to `n=10`):** Strong directional signal, not statistically significant at full leaderboard scale (`n=500+`). Note that `LMArena` (`lm08`) and `WildBench held-out` (`ho07`) stopped on Gemini API HTTP 429 quota; partial tasks were excluded before blind judging.
+  3. **Single-turn scope:** WildBench v2 and Arena-Hard-Auto test single-turn chat; multi-turn agentic tool-use is not covered by these datasets.
+  4. **Reproducible audit:** All raw outputs, prompts, blind shuffles, and judge JSONs are committed in [`bench/`](./bench/) so anyone can re-score with a cross-family judge or human blind A/B votes.
 
 ---
 

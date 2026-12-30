@@ -1,0 +1,20 @@
+Set `x = 0` at the end of the dock and write down the initial positions: `x_m = 4.50 m` (5.00 m - 0.500 m) and `x_c = 2.50 m`.
+
+State: Both parts (a) and (b) unsolved; starting part (a) (~2 min total).
+
+1. Compute part (a), the center of mass from the dock (~45 sec):
+   `x_CM = (75.0 kg * 4.50 m + 40.0 kg * 2.50 m) / (75.0 kg + 40.0 kg) = 437.5 / 115.0 = 3.80 m`
+   Completed: `(a) x_CM = 3.80 m` (`3.804 m` unrounded).
+
+2. Write the final canoe center-of-mass position in terms of the man's final position `x_m,f` (~20 sec):
+   `x_c,f = x_m,f + 2.00 m`
+
+3. Apply constant `x_CM` (no horizontal drag) to set up part (b) (~30 sec):
+   `437.5 = 75.0 * x_m,f + 40.0 * (x_m,f + 2.00)`
+   `437.5 = 115.0 * x_m,f + 80.0`
+
+4. Solve for `x_m,f` (~25 sec):
+   `x_m,f = (437.5 - 80.0) / 115.0 = 357.5 / 115.0 = 3.11 m`
+   Completed: `(b) 3.11 m` from the dock.
+
+Next action (30 sec): Check `75.0 * (3.109 - 4.50) + 40.0 * (5.109 - 2.50)` on your calculator to confirm the net shift equals `0`.

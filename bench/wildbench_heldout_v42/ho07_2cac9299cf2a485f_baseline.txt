@@ -1,0 +1,192 @@
+Deploying a Laravel + MongoDB application to an **offline Windows Server** using Docker involves two phases:
+1. **Online Machine:** Build the custom PHP/Apache image, install Composer dependencies (`vendor/`), pull the MongoDB image, and export everything into `.tar` files.
+2. **Offline Windows Server:** Import the images, mount your code and persistent data volumes, and start the containers.
+
+> **Prerequisite on Windows Server:** Ensure Docker is installed and configured to run **Linux containers** (via Docker Desktop with WSL2, or Docker Engine inside a Linux VM/WSL2). Official PHP-Apache and MongoDB images are Linux-based.
+
+---
+
+### Phase 1: Setup Files (Do this on your Online Machine)
+
+Create the following folder structure for your project:
+
+```text
+my-project/
+├── docker/
+│   └── 000-default.conf
+├── Dockerfile
+├── docker-compose.yml
+└── (your Laravel files: app/, composer.json, .env, etc.)
+```
+
+#### 1. Apache Config (`docker/000-default.conf`)
+Laravel requires Apache's `DocumentRoot` to point to `/public` and `AllowOverride All` enabled for `.htaccess` routing:
+
+```apache
+<VirtualHost *:80>
+    DocumentRoot /var/www/html/public
+
+    <Directory /var/www/html/public>
+        Options Indexes FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+    ErrorLog ${APACHE_LOG_DIR}/error.log
+    CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+```
+
+#### 2. `Dockerfile`
+This installs PHP 8.1 with Apache, `mod_rewrite`, Laravel's required extensions, and the **`mongodb` PECL extension** required by `jenssegers/mongodb`:
+
+```dockerfile
+FROM php:8.1-apache
+
+# Install system dependencies & PHP extensions
+RUN apt-get update && apt-get install -y \
+    git \
+    unzip \
+    libzip-dev \
+    libssl-dev \
+    pkg-config \
+    && docker-php-ext-install zip bcmath pcntl \
+    && pecl install mongodb \
+    && docker-php-ext-enable mongodb \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Enable Apache mod_rewrite and copy virtual host config
+RUN a2enmod rewrite
+COPY docker/000-default.conf /etc/apache2/sites-available/000-default.conf
+
+# Include Composer (used during online preparation)
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+WORKDIR /var/www/html
+```
+
+#### 3. `docker-compose.yml`
+Notice there is no `build:` section here—only `image:`. This guarantees the offline server will never try to build or pull from the internet.
+
+```yaml
+services:
+  app:
+    image: laravel-mongo-app:1.0
+    container_name: laravel-app
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      # Bind mount: gives you direct access to code on Windows
+      - ./:/var/www/html
+    depends_on:
+      - mongodb
+
+  scheduler:
+    image: laravel-mongo-app:1.0
+    container_name: laravel-scheduler
+    restart: unless-stopped
+    volumes:
+      - ./:/var/www/html
+    # Laravel 10 built-in scheduler worker (replaces the cronjob)
+    command: php /var/www/html/artisan schedule:work
+    depends_on:
+      - mongodb
+
+  mongodb:
+    image: mongo:6.0
+    container_name: laravel-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      # Named volume for MongoDB data (safe from Windows NTFS locking issues)
+      - mongo_data:/data/db
+      # Bind mount for easy access to database backups on Windows
+      - ./mongo-backups:/backups
+
+volumes:
+  mongo_data:
+```
+
+> **Why a separate `scheduler` service instead of `cron`?**
+> In Docker, each container should run one foreground process. Laravel 10 includes `php artisan schedule:work`, which runs continuously and triggers `schedule:run` at the start of every minute—replacing `cd /path && php artisan schedule:run` cleanly without needing to configure a Linux cron daemon inside your Apache container.
+
+---
+
+### Phase 2: Build & Export (Online Machine)
+
+Run these commands in your project root on the **online** machine:
+
+1. **Build the custom PHP/Apache image:**
+   ```bash
+   docker build -t laravel-mongo-app:1.0 .
+   ```
+
+2. **Pull the MongoDB image:**
+   ```bash
+   docker pull mongo:6.0
+   ```
+
+3. **Install Composer dependencies using the container:**
+   Running Composer *inside* your new image ensures `vendor/` matches PHP 8.1 and `ext-mongodb` (especially important since you are using `jenssegers/mongodb: dev-master`):
+   ```bash
+   docker run --rm -v "${PWD}:/var/www/html" laravel-mongo-app:1.0 composer install --no-dev --optimize-autoloader
+   ```
+
+4. **Save the Docker images into a single `.tar` archive:**
+   ```bash
+   docker save -o offline-images.tar laravel-mongo-app:1.0 mongo:6.0
+   ```
+
+5. **Transfer to the offline Windows Server:**
+   Copy the entire project directory (including `vendor/`, `.env`, `docker-compose.yml`, and `offline-images.tar`) to your Windows Server via USB drive or internal network.
+
+---
+
+### Phase 3: Deploy (Offline Windows Server)
+
+Open PowerShell in your project folder on the **offline Windows Server**:
+
+1. **Load the Docker images:**
+   ```powershell
+   docker load -i offline-images.tar
+   ```
+
+2. **Configure `.env`:**
+   Update your Laravel `.env` file so the `app` and `scheduler` containers connect to the `mongodb` container by its service name:
+   ```env
+   DB_CONNECTION=mongodb
+   DB_HOST=mongodb
+   DB_PORT=27017
+   DB_DATABASE=your_database_name
+   DB_USERNAME=
+   DB_PASSWORD=
+   ```
+
+3. **Start the application:**
+   ```powershell
+   docker compose up -d
+   ```
+
+4. **Verify all 3 containers are running:**
+   ```powershell
+   docker compose ps
+   ```
+   You can check the scheduler logs anytime with:
+   ```powershell
+   docker logs -f laravel-scheduler
+   ```
+
+---
+
+### Accessing Code & Data (Persistence Notes)
+
+* **Code & Logs (`./:/var/www/html`):** Your Laravel files, `.env`, `vendor/`, and `storage/logs/` are directly accessible and editable in the Windows folder where you placed the project.
+* **MongoDB Data (`mongo_data`):** Your database persists across container restarts and updates inside the `mongo_data` Docker volume.
+  * *Why not bind-mount a Windows folder directly to `/data/db`?* MongoDB's WiredTiger storage engine uses file-locking/fsync operations that frequently fail or corrupt data when mapped directly to a Windows NTFS directory.
+  * **To access/backup database files directly on Windows:** Use the `./mongo-backups` folder we mounted to `/backups` and run:
+    ```powershell
+    docker exec laravel-mongo mongodump --out /backups/backup-$(Get-Date -Format yyyy-MM-dd)
+    ```
+* **CPU Requirement Note for `mongo:6.0`:** MongoDB 5.0+ requires a CPU with **AVX** instruction support. If your Windows Server is an older VM without AVX passed through, the `mongodb` container will crash on start—in that case, use `mongo:4.4` instead on Phase 1 & 2.

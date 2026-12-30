@@ -1,0 +1,85 @@
+{
+  "tasks": [
+    {
+      "tid": "ho01_b5c341d6560a4b2c",
+      "primary_tag": "Reasoning",
+      "checklist_total": 10,
+      "scores": {
+        "Model_A": {
+          "score": 6,
+          "checklist_passed": 7,
+          "notes": "Makes solid analytical connections and catches the missing sixth discourse, but uses ungrammatical telegraphic fragments and omits a full summary of Mohanty's six discourses and sufficient context for unfamiliar readers."
+        },
+        "Model_B": {
+          "score": 2,
+          "checklist_passed": 2,
+          "notes": "Refuses to analyze the user's thesis directly and instead asks a clarifying menu question, failing almost all substantive checklist criteria."
+        },
+        "Model_C": {
+          "score": 10,
+          "checklist_passed": 10,
+          "notes": "Thorough, accurate, and clearly structured analysis that corrects both the singular novel title and missing sixth discourse, unpacks all six Mohanty discourses, and links them cleanly to El Saadawi's text."
+        },
+        "Model_D": {
+          "score": 9,
+          "checklist_passed": 9,
+          "notes": "Concise, well-written, and insightful critique that corrects the title and missing sixth discourse while clearly linking Mohanty's theory to Firdaus, falling slightly short only by not enumerating the six discourses."
+        }
+      }
+    },
+    {
+      "tid": "ho02_8da9f59db6194fcb",
+      "primary_tag": "Information seeking",
+      "checklist_total": 10,
+      "scores": {
+        "Model_A": {
+          "score": 8,
+          "checklist_passed": 5,
+          "notes": "Honestly discloses lack of web access instead of fabricating cutoffs, catches 2022-vs-2023 rank inflation, separates UP state and AIQ quotas, calculates the 10% AIR window, and names concrete target colleges plus official portals."
+        },
+        "Model_B": {
+          "score": 5,
+          "checklist_passed": 2,
+          "notes": "Appropriately avoids fabricating live data and identifies rank inflation and portals, but merges UP state and AIQ cutoffs into single coarse rows, lists no colleges, and uses awkward status/time boilerplate."
+        },
+        "Model_C": {
+          "score": 7,
+          "checklist_passed": 2,
+          "notes": "Clear, well-organized, and honest about offline limits with helpful official portal and aggregator references, but merges UP state and AIQ rows for BDS/BAMS and provides no target colleges."
+        },
+        "Model_D": {
+          "score": 8,
+          "checklist_passed": 3,
+          "notes": "Well-written, accurate, and honest about offline constraints, cleanly separating UP state quota and 15% AIQ ranges across all three streams with nuanced BDS/BAMS context and all four official portals."
+        }
+      }
+    },
+    {
+      "tid": "ho03_cd97fb13b3944eb7",
+      "primary_tag": "Creative Writing",
+      "checklist_total": 12,
+      "scores": {
+        "Model_A": {
+          "score": 8,
+          "checklist_passed": 12,
+          "notes": "Vivid, exciting Resident Evil action scene that fulfills every prompt beat and character dynamic accurately, slightly marred by immersion-breaking task-status boilerplate at the top and bottom."
+        },
+        "Model_B": {
+          "score": 6,
+          "checklist_passed": 11,
+          "notes": "Covers all requested plot beats and character traits within Resident Evil, but stilted telegraphic prose omitting articles weakens dialogue naturalness and narrative flow."
+        },
+        "Model_C": {
+          "score": 9,
+          "checklist_passed": 12,
+          "notes": "Engaging, well-paced, and cleanly presented action story with strong dialogue, crisp mutual-disarm choreography, and vivid description that hits every prompt requirement."
+        },
+        "Model_D": {
+          "score": 10,
+          "checklist_passed": 12,
+          "notes": "Outstanding, immersive Resident Evil scene with rich universe details, authentic Leon/Ada voices, dynamic fight choreography, and polished, high-tension prose throughout."
+        }
+      }
+    }
+  ]
+}

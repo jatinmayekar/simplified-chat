@@ -1,0 +1,73 @@
+`New-Item -Path Dockerfile, docker-compose.yml -ItemType File -Force`
+
+State: 0/5 steps complete (Completed: none). Total estimated time: ~20 minutes. Prerequisite: Docker on the Windows Server must be set to **Linux containers** mode.
+
+1. Paste this into `Dockerfile` (~2 min) to build PHP 8.1 + Apache + `ext-mongodb` + Composer:
+```dockerfile
+FROM php:8.1-apache
+
+RUN apt-get update && apt-get install -y \
+    git unzip libzip-dev libssl-dev \
+    && pecl install mongodb \
+    && docker-php-ext-enable mongodb \
+    && docker-php-ext-install zip bcmath \
+    && a2enmod rewrite \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
+RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
+    && sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+WORKDIR /var/www/html
+```
+
+2. Paste this into `docker-compose.yml` (~2 min) for host-mounted code (`./`), persistent MongoDB data (`./mongo-data`), and the `schedule:run` loop:
+```yaml
+services:
+  app:
+    build: .
+    image: laravel-app:latest
+    ports:
+      - "80:80"
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - mongo
+
+  scheduler:
+    image: laravel-app:latest
+    volumes:
+      - ./:/var/www/html
+    command: sh -c "while true; do php /var/www/html/artisan schedule:run >> /dev/null 2>&1; sleep 60; done"
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:6.0
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./mongo-data:/data/db
+```
+
+3. Build the images and generate `vendor/` on the **online** machine (~6 min):
+```powershell
+docker compose build
+docker pull mongo:6.0
+docker compose run --rm --no-deps app composer install --no-dev --optimize-autoloader
+```
+
+4. Export both images and transfer everything to the offline Windows Server (~6 min):
+```powershell
+docker save -o images.tar laravel-app:latest mongo:6.0
+```
+Copy your entire project folder (including `vendor/`, `.env`, `Dockerfile`, `docker-compose.yml`) and `images.tar` to the Windows Server.
+
+5. Load the images and start the stack on the **offline** Windows Server (~4 min):
+```powershell
+docker load -i images.tar
+docker compose up -d --no-build
+```
+
+Next action (~1 min): Open PowerShell in your Laravel project root on the online machine and run `New-Item -Path Dockerfile, docker-compose.yml -ItemType File -Force`.

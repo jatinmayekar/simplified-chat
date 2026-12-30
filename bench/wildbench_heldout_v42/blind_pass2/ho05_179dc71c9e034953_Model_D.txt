@@ -1,0 +1,23 @@
+**Answers:** **(a)** $3.80\text{ m}$ from the dock; **(b)** $3.11\text{ m}$ from the dock *(taking `M 5 75.0 kg` as $M = 75.0\text{ kg}$)*.
+
+### (a) Center of mass of the canoe–man system
+
+Set the origin $x = 0$ at the end of the dock, with the $+x$-axis pointing into the water along the canoe:
+- **Canoe:** $m_c = 40.0\text{ kg}$. Assuming a uniform canoe of length $5.00\text{ m}$, its initial center of mass is at $x_{c,i} = 2.50\text{ m}$.
+- **Man:** $M = 75.0\text{ kg}$. He starts $0.500\text{ m}$ from the outer end, at $x_{m,i} = 5.00\text{ m} - 0.500\text{ m} = 4.50\text{ m}$.
+
+$$x_{\text{CM}} = \frac{M x_{m,i} + m_c x_{c,i}}{M + m_c} = \frac{(75.0\text{ kg})(4.50\text{ m}) + (40.0\text{ kg})(2.50\text{ m})}{75.0\text{ kg} + 40.0\text{ kg}} = \frac{437.5}{115.0}\text{ m} \approx 3.80\text{ m}$$
+
+### (b) Man's final distance from the dock
+
+With no horizontal drag forces, there is no net external horizontal force on the canoe–man system, so $x_{\text{CM}}$ stays fixed at $\frac{437.5}{115.0}\text{ m}$.
+
+At the end, the man stands $0.500\text{ m}$ from the dock-side end of the canoe, while the canoe's center of mass is $2.50\text{ m}$ from that same end. Thus:
+$$x_{c,f} = x_{m,f} + 2.00\text{ m}$$
+
+Substitute into the center-of-mass equation:
+$$x_{\text{CM}} = \frac{M x_{m,f} + m_c (x_{m,f} + 2.00\text{ m})}{M + m_c}$$
+
+$$\frac{437.5}{115.0} = \frac{75.0\,x_{m,f} + 40.0(x_{m,f} + 2.00)}{115.0}$$
+
+$$437.5 = 115.0\,x_{m,f} + 80.0 \implies x_{m,f} = \frac{357.5}{115.0}\text{ m} \approx 3.11\text{ m}$$

@@ -1,0 +1,36 @@
+Note: `M 5 75.0 kg` = typo for $M = 75.0\text{ kg}$.
+
+**Given:**
+- Man mass: $M = 75.0\text{ kg}$
+- Canoe mass: $m_c = 40.0\text{ kg}$, length $L = 5.00\text{ m}$
+- Origin $x = 0$ at dock end.
+
+---
+
+### (a) Center of mass of canoe–man system
+
+Initially, canoe spans $x = 0$ to $x = 5.00\text{ m}$:
+- Canoe CM position: $x_{c,i} = \frac{5.00}{2} = 2.50\text{ m}$
+- Man starts $0.500\text{ m}$ from far end (away from dock): $x_{m,i} = 5.00 - 0.500 = 4.50\text{ m}$
+
+$$x_{\text{CM}} = \frac{M x_{m,i} + m_c x_{c,i}}{M + m_c}$$
+
+$$x_{\text{CM}} = \frac{(75.0\text{ kg})(4.50\text{ m}) + (40.0\text{ kg})(2.50\text{ m})}{75.0\text{ kg} + 40.0\text{ kg}} = \frac{337.5 + 100.0}{115.0} = \frac{437.5}{115.0} \approx 3.80\text{ m}$$
+
+---
+
+### (b) Man's final distance from dock
+
+No external horizontal force $\implies x_{\text{CM}}$ stays constant.
+
+Final canoe CM: $x_{c,f} = x_{m,f} + 2.00\text{ m}$
+
+$$x_{\text{CM}} = \frac{M x_{m,f} + m_c (x_{m,f} + 2.00)}{M + m_c}$$
+
+$$(M + m_c)x_{\text{CM}} = (M + m_c)x_{m,f} + 2.00\,m_c$$
+
+$$437.5 = 115.0\,x_{m,f} + (2.00)(40.0)$$
+
+$$115.0\,x_{m,f} = 437.5 - 80.0 = 357.5$$
+
+$$x_{m,f} = \frac{357.5}{115.0} \approx 3.11\text{ m}$$

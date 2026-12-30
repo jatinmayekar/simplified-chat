@@ -1,0 +1,85 @@
+{
+  "tasks": [
+    {
+      "tid": "ho04_baa6c08a8ead45e1",
+      "primary_tag": "Coding & Debugging",
+      "checklist_total": 11,
+      "scores": {
+        "Model_A": {
+          "score": 8,
+          "checklist_passed": 11,
+          "notes": "Complete and mathematically accurate piecewise exponential PH implementation in R, though weakened by distracting task-tracker/time-estimate framing and lack of a restricted-horizon option or practical clinical caveats."
+        },
+        "Model_B": {
+          "score": 9,
+          "checklist_passed": 11,
+          "notes": "Accurate, concise piecewise exponential PH code using quantile cutpoints and analytical integration with helpful practical notes, slightly held back by terse prose and manual design-matrix indexing."
+        },
+        "Model_C": {
+          "score": 10,
+          "checklist_passed": 11,
+          "notes": "Well-structured, defensive R implementation using survSplit, Poisson GLM, and closed-form conditional survival integration, complete with event-count guards, unrestricted and restricted horizon predictions, and practical guidance."
+        },
+        "Model_D": {
+          "score": 10,
+          "checklist_passed": 11,
+          "notes": "Clear step-by-step tutorial with quantile cutpoints, numerically stable expm1 closed-form integration supporting arbitrary time horizons, and oncology-specific guidance on extrapolation, confidence intervals, and treatment arms."
+        }
+      }
+    },
+    {
+      "tid": "ho05_179dc71c9e034953",
+      "primary_tag": "Math",
+      "checklist_total": 10,
+      "scores": {
+        "Model_A": {
+          "score": 8,
+          "checklist_passed": 9,
+          "notes": "Correctly computes both 3.80 m and 3.11 m and notes the OCR typo, but is terse on explaining the man's movement and drops units in intermediate algebra steps."
+        },
+        "Model_B": {
+          "score": 10,
+          "checklist_passed": 10,
+          "notes": "Thorough, crystal-clear physics solution with explicit coordinate system, uniform-canoe assumption, geometric explanation of the hint, and consistent units and significant figures throughout."
+        },
+        "Model_C": {
+          "score": 10,
+          "checklist_passed": 10,
+          "notes": "Concise, well-organized solution presenting answers upfront, clear conservation-of-CM reasoning, geometric justification of the hint, and exact fraction arithmetic yielding 3.80 m and 3.11 m."
+        },
+        "Model_D": {
+          "score": 7,
+          "checklist_passed": 8,
+          "notes": "Obtains the correct numerical answers (3.80 m and 3.11 m), but omits units in intermediate steps, skips explaining the hint and OCR typo, and uses distracting task-tracker/time-estimate formatting."
+        }
+      }
+    },
+    {
+      "tid": "ho06_fcce3c8c56b34b08",
+      "primary_tag": "Data Analysis",
+      "checklist_total": 10,
+      "scores": {
+        "Model_A": {
+          "score": 8,
+          "checklist_passed": 9,
+          "notes": "Technically rich guide covering point-in-time data, stationarity, LightGBM/HMM/DL trade-offs, purged walk-forward CV, and a runnable Python skeleton, but impaired by clipped, ungrammatical telegraphic prose."
+        },
+        "Model_B": {
+          "score": 10,
+          "checklist_passed": 10,
+          "notes": "Comprehensive, well-written roadmap addressing certainty myths, overfitting, look-ahead/survivorship bias, specific technical and macro features, model choices, regime-aware walk-forward validation, risk sizing, and a Python tech stack."
+        },
+        "Model_C": {
+          "score": 9,
+          "checklist_passed": 10,
+          "notes": "Clear, well-structured, and concise five-step guide covering certainty caveats, overfitting, point-in-time data, technical/macro/cross-asset features, regularized models, walk-forward validation, and risk management."
+        },
+        "Model_D": {
+          "score": 7,
+          "checklist_passed": 9,
+          "notes": "Practical, runnable Python-oriented outline naming specific libraries, indicators, macro series, and TimeSeriesSplit validation, but too brief on overfitting from all factors, survivorship bias, and model trade-offs, with awkward task-tracker framing."
+        }
+      }
+    }
+  ]
+}

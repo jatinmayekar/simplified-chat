@@ -1,0 +1,85 @@
+{
+  "tasks": [
+    {
+      "tid": "ho01_b5c341d6560a4b2c",
+      "primary_tag": "Reasoning",
+      "checklist_total": 10,
+      "scores": {
+        "Model_A": {
+          "score": 9,
+          "checklist_passed": 9,
+          "notes": "Insightful, accurate, and well-written analysis that catches both the singular title and the missing sixth discourse, with only a minor gap in standalone context for newcomers."
+        },
+        "Model_B": {
+          "score": 10,
+          "checklist_passed": 10,
+          "notes": "Comprehensive, well-structured, and objective analysis that explicitly enumerates all six of Mohanty's discourses, corrects the title and missing category, and connects them thoroughly to El Saadawi's novel with clear context."
+        },
+        "Model_C": {
+          "score": 6,
+          "checklist_passed": 7,
+          "notes": "Captures the core analytical points and flags the missing sixth discourse, but telegraphic, ungrammatical fragments and lack of a full discourse summary hurt clarity and accessibility."
+        },
+        "Model_D": {
+          "score": 3,
+          "checklist_passed": 2,
+          "notes": "Flags the count mismatch between six and five discourses but defers answering the prompt entirely in favor of a menu and status-report template."
+        }
+      }
+    },
+    {
+      "tid": "ho02_8da9f59db6194fcb",
+      "primary_tag": "Information seeking",
+      "checklist_total": 10,
+      "scores": {
+        "Model_A": {
+          "score": 6,
+          "checklist_passed": 2,
+          "notes": "Appropriately avoids fabricating unverified college cutoffs and notes NEET 2023 AIR mapping, but uses robotic status-block formatting, merges UP state and AIQ quotas in its table, and omits college-level pointers."
+        },
+        "Model_B": {
+          "score": 8,
+          "checklist_passed": 3,
+          "notes": "Honestly discloses inability to cross-verify live portals without inventing data, accurately explains 2022 vs. 2023 AIR inflation, cleanly separates UP state and AIQ cutoff ranges across all three streams, and lists all official government portals."
+        },
+        "Model_C": {
+          "score": 8,
+          "checklist_passed": 5,
+          "notes": "Combines honest disclosure of offline limits and accurate UP-vs-AIQ stream cutoff tables with a uniquely helpful list of realistic target colleges in the +/-10% AIR band to verify in official PDFs, despite slightly clipped phrasing."
+        },
+        "Model_D": {
+          "score": 7,
+          "checklist_passed": 2,
+          "notes": "Clear, honest, and well-organized with accurate AIR inflation context and official portal links, but merges UP state and AIQ rows for BDS/BAMS and overstates UP state-quota government BDS chances."
+        }
+      }
+    },
+    {
+      "tid": "ho03_cd97fb13b3944eb7",
+      "primary_tag": "Creative Writing",
+      "checklist_total": 12,
+      "scores": {
+        "Model_A": {
+          "score": 6,
+          "checklist_passed": 10,
+          "notes": "Hits all requested Resident Evil plot beats and character dynamics, but unnatural article-dropped telegraphic prose and stilted dialogue detract from engagement."
+        },
+        "Model_B": {
+          "score": 9,
+          "checklist_passed": 12,
+          "notes": "Vivid, well-paced, and engaging story that nails Leon and Ada's banter, mutual disarming, detailed chokehold, teasing, and unconsciousness with polished prose."
+        },
+        "Model_C": {
+          "score": 10,
+          "checklist_passed": 12,
+          "notes": "Outstanding, cinematic creative writing with authentic Resident Evil lore, crisp weapon-disarm and grappling choreography, natural dialogue, and complete adherence to every prompt detail."
+        },
+        "Model_D": {
+          "score": 8,
+          "checklist_passed": 12,
+          "notes": "Exciting, lore-accurate scene that fulfills every story and character requirement well, slightly diminished by the immersion-breaking State/Next-action wrapper around the narrative."
+        }
+      }
+    }
+  ]
+}

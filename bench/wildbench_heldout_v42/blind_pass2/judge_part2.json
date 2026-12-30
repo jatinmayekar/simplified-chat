@@ -1,0 +1,85 @@
+{
+  "tasks": [
+    {
+      "tid": "ho04_baa6c08a8ead45e1",
+      "primary_tag": "Coding & Debugging",
+      "checklist_total": 11,
+      "scores": {
+        "Model_A": {
+          "score": 8,
+          "checklist_passed": 11,
+          "notes": "Correct piecewise exponential Poisson GLM and closed-form conditional survival integration in R, though distracted by time-estimate/state boilerplate and lacking practical notes on restricted horizons or CIs."
+        },
+        "Model_B": {
+          "score": 10,
+          "checklist_passed": 11,
+          "notes": "Mathematically rigorous and production-ready R implementation with defensive data checks, both unrestricted and restricted horizon options, clear step-by-step explanations, and practical clinical notes."
+        },
+        "Model_C": {
+          "score": 10,
+          "checklist_passed": 11,
+          "notes": "Clear, thorough step-by-step R guide using event-quantile cutpoints, numerically stable closed-form integration via -expm1(), optional restricted horizon, and practical oncology trial considerations."
+        },
+        "Model_D": {
+          "score": 9,
+          "checklist_passed": 11,
+          "notes": "Accurate, well-structured R implementation with event-quantile cutpoints and solid practical notes, though the prose is slightly telegraphic and manual model.matrix extraction is less robust than predict()."
+        }
+      }
+    },
+    {
+      "tid": "ho05_179dc71c9e034953",
+      "primary_tag": "Math",
+      "checklist_total": 10,
+      "scores": {
+        "Model_A": {
+          "score": 7,
+          "checklist_passed": 9,
+          "notes": "Reaches the correct numerical answers (3.80 m and 3.11 m), but is cluttered with time-estimate/state boilerplate, uses plain code formatting instead of math notation, and barely explains the man's movement."
+        },
+        "Model_B": {
+          "score": 9,
+          "checklist_passed": 9,
+          "notes": "Accurate, clean LaTeX solution that catches the OCR typo and uses proper significant figures, though slightly terse in explaining the geometry of the man's movement in part (b)."
+        },
+        "Model_C": {
+          "score": 10,
+          "checklist_passed": 10,
+          "notes": "Textbook-quality physics solution with explicit coordinate setup, clear physical reasoning for constant center of mass and final geometry, consistent units throughout, and accurate significant figures."
+        },
+        "Model_D": {
+          "score": 10,
+          "checklist_passed": 10,
+          "notes": "Concise yet complete solution that leads with final answers, catches the typo, preserves exact fractions to avoid rounding error, and clearly explains the physics, geometry, and units."
+        }
+      }
+    },
+    {
+      "tid": "ho06_fcce3c8c56b34b08",
+      "primary_tag": "Data Analysis",
+      "checklist_total": 10,
+      "scores": {
+        "Model_A": {
+          "score": 7,
+          "checklist_passed": 10,
+          "notes": "Covers core pipeline steps, specific Python libraries, look-ahead bias, and impossibility of certainty, but is shallow on modeling methodologies and overfitting/survivorship pitfalls and uses distracting timer boilerplate."
+        },
+        "Model_B": {
+          "score": 9,
+          "checklist_passed": 10,
+          "notes": "Clear, well-structured, and authoritative guide addressing certainty limits, overfitting, point-in-time/survivorship biases, specific technical/macro features, regularized models, walk-forward validation, and risk management."
+        },
+        "Model_C": {
+          "score": 8,
+          "checklist_passed": 9,
+          "notes": "Technically strong coverage including fractional differentiation, purged K-fold, and a LightGBM Python skeleton, but marred by pervasive telegraphic, ungrammatical prose that hurts readability."
+        },
+        "Model_D": {
+          "score": 10,
+          "checklist_passed": 10,
+          "notes": "Comprehensive, crystal-clear, grammatically polished guide covering role clarity, certainty and overfitting limits, specific technical/macro features, stationarity, model families, walk-forward/regime validation, risk management, and Python tooling."
+        }
+      }
+    }
+  ]
+}

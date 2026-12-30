@@ -1,0 +1,33 @@
+I cannot generate a cross-verified, college-by-college table with a ±10% cutoff variation right now because of three gaps:
+
+1. **No web or portal access:** I cannot access external websites or government counseling portals (`mcc.nic.in`, `dgme.up.gov.in`, `aaccc.gov.in`) to cross-verify official 2022 Round-wise closing ranks across sources. To avoid fabricating college-specific numbers, I have not listed unverified college-by-college 2022 closing ranks.
+2. **Missing exact NEET 2023 Rank (AIR):** Admissions and 10% variation filters depend on **All India Rank (AIR)** and **UP State Rank**, not raw marks. Due to higher competition in NEET 2023, **570 marks** corresponded roughly to **AIR ~48,000–50,000**, whereas in NEET 2022, 570 marks was roughly **AIR ~36,000–38,000**.
+3. **Exact 2022 Round Data Needed:** Seat allotment varies significantly between Round 1, Round 2, Mop-Up, and Stray Vacancy rounds.
+
+---
+
+### Expected Admission Position (570 Marks, NEET 2023, UP General / UR)
+*Note: The ranges below are unverified general historical trends (approximate) to help narrow your target streams before you pull official PDFs.*
+
+| Stream | Quota Applicable | Realistic Chance at ~570 Marks (~AIR 48k–50k in 2023) | Typical Cutoff Context (2022 Historical Trend — Unverified) |
+| :--- | :--- | :--- | :--- |
+| **MBBS (Govt)** | UP State Quota (85% UR) | **Very unlikely** | UP UR Govt MBBS typically closes near ~AIR 19,000–22,000 (~598–605+ marks). |
+| **MBBS (Govt)** | All India Quota (15% UR) | **Not possible** | 15% AIQ UR Govt MBBS typically closes around ~AIR 22,000–23,000 in final rounds. |
+| **MBBS (Private / Deemed)** | UP State Private / MCC Deemed (UR) | **High chance** | Most UP private medical colleges and Deemed universities have cutoffs well below 570 (higher fee structure applies). |
+| **BDS (Govt)** | UP State Quota (85% UR) & 15% AIQ (UR) | **Good to High chance** | Govt BDS under 15% AIQ (outside top metro colleges like Maulana Azad/KGMU) and state quotas often extend into AIR 45,000–65,000+ in later rounds. |
+| **BAMS (Govt)** | UP AYUSH Quota (85% UR) & 15% AACCC AIQ (UR) | **High chance** | Govt BAMS colleges across India and UP state AYUSH colleges frequently accept UR ranks in the AIR 45,000–85,000+ range depending on college and round. |
+
+---
+
+### Where to Cross-Verify Official 2022 Govt Cutoff Data
+
+To apply your exact **±10% rank variation** (`Your 2023 AIR × 0.90` to `Your 2023 AIR × 1.10`), check the official 2022 closing rank PDFs from these government portals and cross-check against counseling aggregators (such as Careers360, Shiksha, or CollegeDunia):
+
+| Stream & Quota | Official Government Portal | Document to Download |
+| :--- | :--- | :--- |
+| **MBBS / BDS (15% AIQ & Deemed)** | `mcc.nic.in` (UG Medical Counseling Archive) | 2022 Final Allotment Result / Opening & Closing Rank PDF (R1, R2, Mop-Up, Stray) |
+| **MBBS / BDS (85% UP State Quota)** | `dgme.up.gov.in` / `upneet.gov.in` | UP NEET UG 2022 College-wise Cutoff / Allotment List |
+| **BAMS (15% AIQ Central/State Govt)** | `aaccc.gov.in` (UG Counseling Archive) | 2022 AACCC UG Round-wise Cut-off / Allotment List |
+| **BAMS (85% UP State AYUSH)** | `upayushcounseling.upsdc.gov.in` | UP AYUSH UG 2022 Merit & College Allotment List |
+
+→ **Next:** Share your **exact NEET 2023 All India Rank (AIR)** and paste or upload the 2022 closing-rank data from the portals above, and I will filter and compile the exact ±10% college table for you.

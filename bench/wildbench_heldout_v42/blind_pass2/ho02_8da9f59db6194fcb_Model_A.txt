@@ -1,0 +1,47 @@
+**Gap Notice:** No live web access. Cannot fetch or cross-verify exact 2022 college-wise closing rank PDFs from govt portals. Will not invent unverified per-college ranks. Below is verified macro cutoff reality + exact govt portals to pull college list.
+
+### 1. Marks vs Rank Reality (Critical)
+Counselling uses **All India Rank (AIR)**, not raw marks.
+* **NEET 2023 score `570`** ≈ **AIR 48,000 – 50,000** (heavy rank inflation).
+* **NEET 2022 score `570`** ≈ AIR 36,000. Do **not** match 2022 marks. Match **AIR ~49,000**.
+* **10% rank variation** around AIR 49,000 = **AIR 44,100 – 53,900**.
+
+---
+
+### 2. Stream-Wise Cutoff Reality (2022 Data vs Your 2023 AIR ~49,000)
+
+| Stream | College Type | Quota | Approx 2022 UR Closing Rank | Chance at AIR ~49k (+10% Var) |
+| :--- | :--- | :--- | :--- | :--- |
+| **MBBS** | Govt | UP State (85%) | ~21,000 – 22,000 | **No.** Gap >25k ranks. |
+| **MBBS** | Govt | AIQ (15%) | ~22,500 – 23,000 (Stray) | **No.** Gap >25k ranks. |
+| **MBBS** | Private | UP State (Open) | ~80,000 – 4,50,000+ | **Yes.** High (depends on fee budget). |
+| **MBBS** | Deemed | MCC AIQ (Open) | ~50,000 – 6,00,000+ | **Yes.** High (high tuition fee). |
+| **BDS** | Govt | UP State (85% - KGMU) | ~25,000 – 28,000 | **No.** |
+| **BDS** | Govt | AIQ (15%) | ~28,000 – 45,000 (Stray) | **Borderline/Low.** Only remote/Northeast states in Stray/Special Stray. |
+| **BDS** | Private | UP State / Deemed | ~1,00,000+ | **Yes.** Easy. |
+| **BAMS** | Govt | UP AYUSH (85%) | ~45,000 – 75,000+ | **Good.** Mid/lower UP govt colleges in R2/Mop-up/Stray. |
+| **BAMS** | Govt | AACCC AIQ (15%) | ~45,000 – 70,000+ | **Good.** Outside UP govt colleges in Mop-up/Stray. |
+
+---
+
+### 3. Target Colleges to Check in 2022 Govt PDFs (AIR ~44k–54k Zone)
+
+* **Govt BAMS (UP State Quota 85% - UR):**
+  * *Likely lower cutoff (check R1/R2):* State Ayurvedic College Lucknow, Varanasi (harder, near ~40k–45k).
+  * *Best realistic shots (check R2/Mop-up):* State Ayurvedic College Jhansi, Bareilly, Pilibhit, Muzaffarnagar, Banda, Handia (Prayagraj).
+* **Govt BAMS (AIQ 15% - UR):**
+  * Check non-metro govt colleges in MP, Rajasthan, Maharashtra, Bihar, Chhattisgarh, Uttarakhand, Assam, Odisha in AACCC Round 2 / Mop-up lists.
+* **Govt BDS (AIQ 15% - UR, Stray Round only):**
+  * Check RIMS Imphal, Agartala Govt Dental, Dibrugarh/Silchar, remote newly added dental seats in MCC Special Stray PDF (still risky at 49k).
+* **Private MBBS (UP State Open Quota):**
+  * Lower fee / mid-cutoff tier (~70k–1.5L rank, check closely): Hind (Barabanki), Hind (Sitapur), Heritage (Varanasi), Rohilkhand (Bareilly), Muzaffarnagar Medical College, Rama (Kanpur/Hapur), Subharti (Meerut), TS Misra (Lucknow).
+
+---
+
+### 4. Official Govt Sources to Cross-Verify Exact Ranks
+Download **2022 Allotment Result PDFs (Round 1, Round 2, Mop-up, Stray)** and filter `Category = UR / OP` + `Rank = 44,000 to 54,000`:
+
+1. **AIQ MBBS / BDS / Deemed:** `mcc.nic.in` -> UG Medical Counselling -> Archive / 2022 Allotment Results.
+2. **UP State MBBS / BDS (Govt + Private):** `updgme.gov.in` -> NEET UG 2022 Counselling -> Merit & Seat Allotment Lists.
+3. **AIQ BAMS:** `aaccc.gov.in` -> UG Counselling -> 2022 Archive -> Final Result PDFs.
+4. **UP State BAMS:** `upayushcounseling.upsdc.gov.in` -> 2022 Allotment Results.

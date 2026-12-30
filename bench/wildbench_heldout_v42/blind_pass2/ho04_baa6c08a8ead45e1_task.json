@@ -1,0 +1,19 @@
+{
+  "tid": "ho04_baa6c08a8ead45e1",
+  "primary_tag": "Coding & Debugging",
+  "intent": "The user wants to predict additional survival time for patients in an oncology clinical trial using R software, considering various factors like baseline characteristics and varying death hazards over time.",
+  "prompt": "In an oncology clinical trial, how to predict additional survival time in addition to current time already observed for remaining patients who have been observed for some time and still alive based on data observed up to date? Taking into below considerations of baseline characteristics of the patients who are still alive, like age and gender, and the death hazard varies over time, so piecewise hazard by time interval should be used.  I want an avarage of additional time weighted by the probalibity of a tiime. Please provide the R software code with explanation step by step.",
+  "official_checklist": [
+    "Does the output provide a step-by-step explanation of how to use R software to predict additional survival time for patients in an oncology clinical trial?",
+    "Does the output correctly implement the piecewise hazard model by time interval, considering the varying death hazard over time?",
+    "Does the output include code that accounts for baseline characteristics such as age and gender of the patients?",
+    "Is the provided R code syntactically correct and executable without errors?",
+    "Does the output explain how to calculate the average additional time weighted by the probability of time?",
+    "Does the code use a suitable survival analysis method (e.g., Cox proportional hazards model, Kaplan-Meier estimator) to predict additional survival time?",
+    "Does the code take into account the baseline characteristics of the patients, such as age and gender, in the survival analysis?",
+    "Does the code use piecewise hazard by time interval to account for the varying death hazard over time?",
+    "Does the code calculate the average additional survival time weighted by the probability of each time interval?",
+    "Is the code well-explained, with step-by-step comments or explanations for each major part of the analysis?",
+    "Is the code written in R and does it appear to be syntactically correct and complete?"
+  ]
+}

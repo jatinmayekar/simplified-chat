@@ -1,0 +1,148 @@
+[
+  {
+    "id": "b5c341d6560a4b2c",
+    "primary_tag": "Reasoning",
+    "intent": "The user wants to discuss and analyze the feminist discourses outlined by Mohanty and how the novel Women at Point Zero critiques these discourses.",
+    "prompt": "In Mohanty's seminal work, she delineates six dominant feminist discourses that contribute to the portrayal of women as a unified and homogeneous group. These discourses encompass women as victims of male violence, colonial oppression, family systems, development processes, and religious ideologies. However, it is crucial to recognize that the novel Women at Point Zero, featuring the protagonist Firdaus, serves as a critique of such essentialism, despite her identity and experiences being shaped by similar forces, including patriarchy, colonialism, religion, poverty, and capitalism.",
+    "checklist": [
+      "Does the AI output accurately summarize Mohanty's identification of the six dominant feminist discourses?",
+      "Does the AI output explain how the novel Women at Point Zero critiques the essentialist portrayal of women?",
+      "Does the AI output discuss the role of patriarchy, colonialism, religion, poverty, and capitalism in shaping Firdaus' identity and experiences?",
+      "Does the AI output maintain a neutral and objective tone while discussing feminist discourses and literary critique?",
+      "Does the AI output provide a clear connection between Mohanty's feminist discourses and the themes explored in Women at Point Zero?",
+      "Does the output accurately summarize the key points from Mohanty's work about the dominant feminist discourses that portray women as a homogeneous group?",
+      "Does the output correctly identify that the novel Women at Point Zero serves as a critique of the essentialism described by Mohanty, despite the protagonist being shaped by similar forces?",
+      "Is the output clear, coherent and well-written, with proper grammar and sentence structure?",
+      "Does the output provide sufficient context and explanation for someone who may not be deeply familiar with Mohanty's work or the novel Women at Point Zero to understand the main points being made?",
+      "Is the language used in the output neutral and objective, avoiding any biases or unsupported opinions on the topics discussed?"
+    ]
+  },
+  {
+    "id": "8da9f59db6194fcb",
+    "primary_tag": "Information seeking",
+    "intent": "The user wants to know the cutoffs for MBBS, BDS, and BA-MS programs for 2022 in various colleges across India, considering their NEET 2023 score, state of residence, and caste category. They request the information in a tabular format, including state and general category quotas, and ask for verification from different websites including government data.",
+    "prompt": "Consider that I have scored 570 in ug neet 2023 and I am the resident of Uttar pradesh state and of General Category Caste. I want to know the cut offs of the following streams : MBBS , BDS and BA-MS according to 2022 data for various colleges across the country which there is a chance for me for clearing the cutoffs and I could get admission. Also include colleges who vary at max 10 percent cutoff rank variation.\nProvide me in a tabular form and for state colleges include state quota and for rest include general category quota\ncross verify from diff websites including the govt data.",
+    "checklist": [
+      "Does the AI output provide a table listing the cutoffs for MBBS, BDS, and BA-MS streams for various colleges across the country based on 2022 data?",
+      "Does the AI output include the state quota for state colleges and the general category quota for other colleges as specified by the user?",
+      "Has the AI output included colleges with a maximum of 10 percent cutoff rank variation as requested by the user?",
+      "Has the AI output cross-verified the cutoff data from different websites including government data as requested by the user?",
+      "Is the information in the AI output clear, well-organized, and easy to understand for the user?",
+      "Does the output provide a tabular format with columns for college name, stream (MBBS, BDS, BA-MS), and cutoff ranks for the given score of 570?",
+      "For state colleges in Uttar Pradesh, does the output include the state quota cutoff ranks? For colleges outside Uttar Pradesh, does it include the general category quota cutoff ranks?",
+      "Does the output cover colleges where the cutoff ranks are close to the given score (570), as well as colleges with cutoff ranks that vary by a maximum of 10 percent?",
+      "Is the data in the output based on the 2022 NEET UG cutoff information, and has it been cross-verified from different websites, including government data sources?",
+      "Does the output provide a comprehensive list of colleges across the country that the student has a chance of getting admission to, based on their score and category?"
+    ]
+  },
+  {
+    "id": "cd97fb13b3944eb7",
+    "primary_tag": "Creative Writing",
+    "intent": "The user wants to create a detailed and mature story set in the Resident Evil universe featuring characters Leon S. Kennedy and Ada Wong, including specific dialogue and actions.",
+    "prompt": "Write a mature story, including dialogue, in the Resident Evil universe. Leon S. Kennedy runs into Ada Wong. A brief back and forth banter turns ino a fight between them. They each disarm the other, as they brawl, getting rid of their guns and knifes. While Leon stays stoic, Ada is flirty and enjoys their tussle. Include a very detailed scene of Ada choking Leon with her bare thighs. While he struggles to free himself, she teases him, enjoying having basically won the fight. Unable to free himself, Leon is squeezed unconsciouss by his elusive frenemy. Use an exciting writing style.",
+    "checklist": [
+      "Does the story accurately represent the Resident Evil universe, including the characters of Leon S. Kennedy and Ada Wong?",
+      "Is the dialogue between Leon and Ada characterized by a brief banter that escalates into a fight, reflecting their personalities where Leon is stoic and Ada is flirty?",
+      "Does the story include a detailed scene where Ada chokes Leon with her bare thighs, and does it describe Leon's struggle and Ada's teasing during the fight?",
+      "Are the descriptions of the fight scenes vivid and exciting, effectively engaging the reader's attention?",
+      "Does the story maintain appropriate boundaries of content, ensuring it does not promote or glorify violence in an unacceptable manner?",
+      "Does the story take place within the Resident Evil universe and feature the characters Leon S. Kennedy and Ada Wong?",
+      "Is there a brief back-and-forth dialogue between Leon and Ada that escalates into a physical fight where they disarm each other of weapons?",
+      "During the fight, does Leon remain stoic while Ada is portrayed as flirty and enjoying their confrontation?",
+      "Is there a detailed scene describing Ada choking Leon with her thighs as he struggles to break free?",
+      "While Leon is being choked, does Ada tease him and revel in her apparent victory?",
+      "Does the scene end with Leon losing consciousness, unable to escape Ada's thigh-based chokehold?",
+      "Is the writing style exciting and engaging, effectively conveying the action and tension of the scene?"
+    ]
+  },
+  {
+    "id": "baa6c08a8ead45e1",
+    "primary_tag": "Coding & Debugging",
+    "intent": "The user wants to predict additional survival time for patients in an oncology clinical trial using R software, considering various factors like baseline characteristics and varying death hazards over time.",
+    "prompt": "In an oncology clinical trial, how to predict additional survival time in addition to current time already observed for remaining patients who have been observed for some time and still alive based on data observed up to date? Taking into below considerations of baseline characteristics of the patients who are still alive, like age and gender, and the death hazard varies over time, so piecewise hazard by time interval should be used.  I want an avarage of additional time weighted by the probalibity of a tiime. Please provide the R software code with explanation step by step.",
+    "checklist": [
+      "Does the output provide a step-by-step explanation of how to use R software to predict additional survival time for patients in an oncology clinical trial?",
+      "Does the output correctly implement the piecewise hazard model by time interval, considering the varying death hazard over time?",
+      "Does the output include code that accounts for baseline characteristics such as age and gender of the patients?",
+      "Is the provided R code syntactically correct and executable without errors?",
+      "Does the output explain how to calculate the average additional time weighted by the probability of time?",
+      "Does the code use a suitable survival analysis method (e.g., Cox proportional hazards model, Kaplan-Meier estimator) to predict additional survival time?",
+      "Does the code take into account the baseline characteristics of the patients, such as age and gender, in the survival analysis?",
+      "Does the code use piecewise hazard by time interval to account for the varying death hazard over time?",
+      "Does the code calculate the average additional survival time weighted by the probability of each time interval?",
+      "Is the code well-explained, with step-by-step comments or explanations for each major part of the analysis?",
+      "Is the code written in R and does it appear to be syntactically correct and complete?"
+    ]
+  },
+  {
+    "id": "179dc71c9e034953",
+    "primary_tag": "Math",
+    "intent": "The user wants to calculate the center of mass of a system involving a man and a canoe, and determine the final position of the man relative to a dock after walking within the canoe.",
+    "prompt": "A man of mass M 5 75.0 kg is standing in a canoe of mass 40.0 kg that is 5.00 m long, as in Figure 8.12b. The far \nend of the canoe is next to a dock. From a position 0.500 m from his end of the canoe, he walks to the same position at the other \nend of the canoe. (a) Find the center of mass of the canoe\u2013man system, taking the end of the dock as the origin. (b) Neglecting \ndrag forces, how far is he from the dock? (Hint: the final location of the canoe\u2019s center of mass will be 2.00 m farther from the \ndock than the man\u2019s final position, which is unknown.)",
+    "checklist": [
+      "Does the output correctly calculate the initial center of mass of the canoe-man system using the given masses and distances?",
+      "Does the output correctly describe the movement of the man and its effect on the center of mass of the system?",
+      "Does the output provide a clear and accurate calculation for the final position of the man relative to the dock?",
+      "Is the explanation logical and consistent with the principles of physics, particularly the conservation of momentum?",
+      "Does the output correctly interpret and use the hint provided in the query regarding the relationship between the man's final position and the canoe's center of mass?",
+      "Does the solution correctly calculate the initial center of mass of the canoe-man system?",
+      "Does the solution correctly calculate the final center of mass of the canoe-man system after the man walks to the other end of the canoe?",
+      "Does the solution correctly determine the man's final position relative to the dock, considering the hint provided?",
+      "Are the calculations performed accurately, with the correct use of units and significant figures?",
+      "Is the solution well-structured, easy to follow, and does it provide clear explanations for each step?"
+    ]
+  },
+  {
+    "id": "fcce3c8c56b34b08",
+    "primary_tag": "Data Analysis",
+    "intent": "The user wants to create a predictive model for the stock market that is highly reliable and incorporates all possible factors influencing stock prices as derived from historical data.",
+    "prompt": "Want assistance provided by qualified individuals enabled with experience on understanding charts using technical analysis tools while interpreting macroeconomic environment prevailing across world consequently assisting customers acquire long term advantages requires clear verdicts therefore seeking same through informed predictions written down precisely! \n\nHow can I make a model for predicting stockmarket? I want it to be most reliable  inherently certain add all the factors that can influence stock prices captured by historical data alone.",
+    "checklist": [
+      "Does the AI output clearly explain the steps to create a stock market prediction model using historical data?",
+      "Does the AI output discuss the use of technical analysis tools and how they can be integrated into the model?",
+      "Does the AI output address the incorporation of macroeconomic factors into the model?",
+      "Does the AI output mention the reliability and certainty aspects of the prediction model?",
+      "Does the AI output provide any examples or references to existing models or methodologies for predicting stock market trends?",
+      "Does the output provide a clear and concise explanation of how to build a reliable stock market prediction model using historical data?",
+      "Does the output mention the specific technical analysis tools and macroeconomic factors that should be considered when building the model?",
+      "Does the output discuss the limitations and potential drawbacks of relying solely on historical data for stock market predictions?",
+      "Does the output offer any insights on how to validate and test the reliability of the stock market prediction model?",
+      "Is the output well-structured, easy to understand, and free of any grammatical or spelling errors?"
+    ]
+  },
+  {
+    "id": "2cac9299cf2a485f",
+    "primary_tag": "Planning",
+    "intent": "The user wants to deploy a Laravel application using Docker on a Windows server without internet access, ensuring data persistence and setting up a cron job.",
+    "prompt": "consider below composer packages\n\napache\nCopy\n    \"php\": \"^8.1\",\n    \"guzzlehttp/guzzle\": \"^7.2\",\n    \"jenssegers/mongodb\": \"dev-master\",\n    \"laravel/framework\": \"^10.8\",\n    \"laravel/sanctum\": \"^3.2\",\n    \"laravel/tinker\": \"^2.8\"\n. I want to deploy my application to a windows server that has no internet. I want to do this job using docker. I want to have access to both code and data so i want the data to be persistent . Also consider i have to run the below cronjob\n\ncd /path/to/your/project && php artisan schedule:run >> /dev/null 2>&1",
+    "checklist": [
+      "Does the AI output provide a clear and accurate explanation on how to deploy a Laravel application using Docker on a Windows server without internet access?",
+      "Does the AI output include steps to ensure data persistence for both code and database when deploying the application?",
+      "Does the AI output explain how to configure and run a cron job in a Docker container environment, specifically for the 'php artisan schedule:run' command?",
+      "Does the AI output mention how to handle package dependencies given the lack of internet access on the server?",
+      "Does the AI output address potential issues and provide troubleshooting tips for deploying a Laravel application in a Docker environment on Windows?",
+      "Does the output provide a clear and complete Dockerfile that includes all the necessary components to build and run the Laravel application with the specified dependencies?",
+      "Does the output explain how to configure the Dockerfile to ensure data persistence, such as using volumes to store the application code and database files?",
+      "Does the output provide instructions on how to build the Docker image and run the container on the Windows server without internet access, such as using a local registry or copying the image file?",
+      "Does the output explain how to set up and run the cron job inside the Docker container to execute the Laravel scheduled tasks?",
+      "Does the output consider any potential issues or limitations of running a Laravel application with MongoDB in a Docker container on a Windows server without internet access, and provide appropriate solutions or workarounds?"
+    ]
+  },
+  {
+    "id": "f0efdc7cb6f94dd3",
+    "primary_tag": "Editing",
+    "intent": "The user wants to ensure that the templating and rules formatting of their custom Magic: The Gathering (MTG) instant card, especially the kicker clause, matches the modern standards used in the game.",
+    "prompt": "I feel as though the templating on the rules text for my custom MTG instant might not match modern MTG templating and rules formatting (Particularly the kicker clause). If it doesn't, how could it be made to do so?\n\n\"Kicker\u2014 Discard a card. (You may  Discard a card in addition to any other costs as you cast this spell.)\nSearch your library for a card and reveal it. Shuffle your library, then put the revealed card third from the top.\nIf this spell was kicked, you may put it on the top of your library after shuffling instead.\"",
+    "checklist": [
+      "Does the AI output accurately identify and explain any discrepancies in the templating of the kicker clause according to modern MTG rules?",
+      "Does the AI output provide a clear and correct revised version of the rules text that aligns with current MTG formatting standards?",
+      "Does the AI output maintain the original intent and functionality of the custom MTG instant while revising the text?",
+      "Is the AI output clear and understandable, using appropriate MTG terminology and formatting?",
+      "Does the AI output include all necessary components of the rules text, such as conditions, actions, and outcomes?",
+      "Does the AI output correctly identify any templating or formatting issues with the provided custom Magic: The Gathering card text?",
+      "Does the AI output provide clear and specific suggestions for improving the templating and formatting of the card text to match modern MTG standards, particularly for the kicker clause?",
+      "Does the AI output maintain the intended functionality and mechanics of the custom card while suggesting templating and formatting improvements?",
+      "Is the AI output's explanation of the suggested changes clear, concise, and easy to understand for someone familiar with MTG card templating and rules text?"
+    ]
+  }
+]

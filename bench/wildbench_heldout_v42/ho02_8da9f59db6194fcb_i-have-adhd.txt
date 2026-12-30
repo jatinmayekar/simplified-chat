@@ -1,0 +1,20 @@
+Open `https://mcc.nic.in` and download the 2022 NEET-UG Round 1 to Stray Vacancy Allotment Result PDFs (3 minutes).
+
+**State:** 0 of 3 official portals verified; live cross-verification is unavailable in this environment (location: tool sandbox, cause: no web access, fix: download the 2022 closing rank PDFs from the 3 official portals below or paste your NEET 2023 AIR here).
+
+**Completed:** Mapped your 570 score (NEET 2023) to its approximate All India Rank band (~48,000–50,000 AIR; ±10% range = ~43,200–55,000 AIR) and separated viable vs. out-of-range streams below. Exact college-wise 2022 closing ranks are omitted because live govt data cannot be verified offline.
+
+| Stream | Quota (UR / UP) | 2022 Cutoff Feasibility at ~48k–50k AIR (±10%) | Official Govt Source to Verify |
+| :--- | :--- | :--- | :--- |
+| **MBBS (Govt)** | UP State Quota & 15% AIQ | Out of range (typically closes ~18k–23k AIR) | `updgme.gov.in` / `mcc.nic.in` |
+| **MBBS (Private/Deemed)** | UP State & MCC Deemed | High chance (many colleges close >50k AIR) | `updgme.gov.in` / `mcc.nic.in` |
+| **BDS (Govt)** | UP State Quota & 15% AIQ | Possible in Round 2 / Mop-Up / Stray (~25k–55k+ AIR) | `mcc.nic.in` / `updgme.gov.in` |
+| **BAMS (Govt)** | UP AYUSH & 15% AACCC AIQ | Strong chance (often ~40k–75k+ AIR across rounds) | `aaccc.gov.in` / UP AYUSH portal |
+
+1. Check your NEET 2023 scorecard for your exact **All India Rank (AIR)**, since 2022 vs. 2023 counselling matches AIR, not raw marks (1 minute).
+2. Download the 2022 Mop-Up and Stray Vacancy closing rank lists from `https://mcc.nic.in` for AIQ BDS and Deemed MBBS (4 minutes).
+3. Download the 2022 UP NEET-UG Round 1–Mop-Up allotment PDF from `https://updgme.gov.in` for UP State Quota BDS and Private MBBS (4 minutes).
+4. Download the 2022 AACCC UG Round 1–Stray closing rank PDF from `https://aaccc.gov.in` for 15% AIQ Govt BAMS (3 minutes).
+5. Filter each PDF for `UR` / `Open` category ranks within **±10% of your exact NEET 2023 AIR** and cross-check against UP State AYUSH counselling cutoffs (5 minutes).
+
+**Next action (under 2 minutes):** Locate your NEET 2023 All India Rank on your scorecard and reply with that exact rank so we can calculate your exact ±10% cutoff window.

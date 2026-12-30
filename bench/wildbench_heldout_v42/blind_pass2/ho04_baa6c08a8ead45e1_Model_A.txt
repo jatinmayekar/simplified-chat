@@ -1,0 +1,123 @@
+```r
+install.packages("survival"); library(survival)
+```
+
+State: 0/5 steps complete; building and running an R piecewise-hazard model to predict conditional expected additional survival time $E[T - t_0 \mid T > t_0, X]$ (~10 min total).
+
+**1. Load or simulate trial data and set interval cutpoints (~2 min)**
+Define time intervals where hazard is constant (here `[0, 6)`, `[6, 12)`, `[12, Inf)` months; choose cutpoints so the final interval still contains observed deaths). Output: `trial_df` with 300 patients.
+
+```r
+set.seed(42)
+n <- 300
+trial_df <- data.frame(
+  id = 1:n,
+  age = rnorm(n, mean = 62, sd = 10),
+  gender = factor(sample(c("F", "M"), n, replace = TRUE))
+)
+
+cuts <- c(6, 12)
+true_base_h <- c(0.05, 0.03, 0.015)
+lp <- 0.02 * (trial_df$age - 60) + 0.25 * (trial_df$gender == "M")
+
+sim_pw_exp <- function(rate_vec, cuts, lp_val) {
+  target <- -log(runif(1))
+  cum_h <- 0
+  bounds <- c(0, cuts, Inf)
+  for (k in seq_along(rate_vec)) {
+    h_k <- rate_vec[k] * exp(lp_val)
+    width <- bounds[k + 1] - bounds[k]
+    if (is.infinite(width) || cum_h + h_k * width >= target) {
+      return(bounds[k] + (target - cum_h) / h_k)
+    }
+    cum_h <- cum_h + h_k * width
+  }
+}
+
+trial_df$true_time <- sapply(lp, function(x) sim_pw_exp(true_base_h, cuts, x))
+trial_df$censor_time <- runif(n, min = 3, max = 36)
+trial_df$obs_time <- pmin(trial_df$true_time, trial_df$censor_time)
+trial_df$status <- as.integer(trial_df$true_time <= trial_df$censor_time) # 1=dead, 0=alive
+```
+
+**2. Split patient follow-up by time interval (~2 min)**
+Use `survSplit()` so each patient contributes person-time (`exposure`) to every interval they survived through, allowing baseline hazard to change across intervals. Output: `split_df`.
+
+```r
+split_df <- survSplit(
+  Surv(obs_time, status) ~ .,
+  data = trial_df[, c("id", "obs_time", "status", "age", "gender")],
+  cut = cuts,
+  episode = "interval"
+)
+split_df$interval <- factor(split_df$interval)
+split_df$exposure <- split_df$obs_time - split_df$tstart
+split_df <- split_df[split_df$exposure > 0, ]
+```
+
+**3. Fit the piecewise exponential proportional hazards model (~2 min)**
+A Poisson GLM with `offset(log(exposure))` is mathematically equivalent to a piecewise exponential PH model: $h_k(X_i) = \lambda_k \exp(X_i^\top \beta)$. Using `- 1` estimates a separate baseline log-hazard $\log(\lambda_k)$ per interval plus log-hazard-ratios for `age` and `gender`. Output: `pw_model`.
+
+```r
+pw_model <- glm(
+  status ~ interval + age + gender - 1 + offset(log(exposure)),
+  family = poisson(link = "log"),
+  data = split_df
+)
+summary(pw_model)
+```
+
+**4. Define the conditional expected additional survival function (~3 min)**
+The probability-weighted average additional survival time given survival to $t_0$ is $E[T - t_0 \mid T > t_0, X_i] = \int_0^\infty s f(s \mid T > t_0, X_i)\, ds = \int_{t_0}^\infty \frac{S(u \mid X_i)}{S(t_0 \mid X_i)}\, du$. For each remaining interval $[a, b)$, the integral is $\frac{1 - e^{-h_k(b-a)}}{h_k}$ weighted by the conditional probability of surviving to $a$, and $\frac{1}{h_K}$ in the final open interval. Output: `predict_residual_life()`.
+
+```r
+predict_residual_life <- function(model, patient_row, cuts) {
+  bounds <- c(0, cuts, Inf)
+  n_int <- length(bounds) - 1
+  t0 <- patient_row$obs_time
+
+  # Setting exposure = 1 makes predict(..., type = "response") return h_k(X)
+  nd <- patient_row[rep(1, n_int), , drop = FALSE]
+  nd$interval <- factor(seq_len(n_int), levels = seq_len(n_int))
+  nd$exposure <- 1
+  h <- as.numeric(predict(model, newdata = nd, type = "response"))
+
+  if (h[n_int] <= 0) {
+    stop("predict_residual_life: last interval hazard is <= 0; merge the last cutpoint so the tail has >= 1 death.")
+  }
+
+  k0 <- min(findInterval(t0, bounds, rightmost.closed = FALSE), n_int)
+  expected_add_time <- 0
+  cond_surv <- 1.0
+
+  for (k in k0:n_int) {
+    start_k <- max(t0, bounds[k])
+    end_k <- bounds[k + 1]
+    width <- end_k - start_k
+
+    if (is.infinite(width)) {
+      expected_add_time <- expected_add_time + cond_surv * (1 / h[k])
+    } else {
+      contrib <- if (h[k] < 1e-12) width else (1 - exp(-h[k] * width)) / h[k]
+      expected_add_time <- expected_add_time + cond_surv * contrib
+      cond_surv <- cond_surv * exp(-h[k] * width)
+    }
+  }
+  expected_add_time
+}
+```
+
+**5. Predict additional survival time for currently alive patients (~1 min)**
+Filter to `status == 0` and compute `pred_additional_time` and `pred_total_time`. Output: `alive_df` summary table.
+
+```r
+alive_df <- trial_df[trial_df$status == 0, ]
+alive_df$pred_additional_time <- sapply(seq_len(nrow(alive_df)), function(i) {
+  predict_residual_life(pw_model, alive_df[i, ], cuts)
+})
+alive_df$pred_total_time <- alive_df$obs_time + alive_df$pred_additional_time
+
+head(alive_df[, c("id", "age", "gender", "obs_time", "pred_additional_time", "pred_total_time")])
+```
+
+Next action (< 2 min): Open R, run `install.packages("survival"); library(survival)`, and execute Step 1 to generate `trial_df`.

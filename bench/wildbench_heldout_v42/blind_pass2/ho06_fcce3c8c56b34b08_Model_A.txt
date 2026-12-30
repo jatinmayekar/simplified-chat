@@ -1,0 +1,11 @@
+`pip install yfinance pandas pandas-ta fredapi scikit-learn`
+
+State: Starting from scratch (0/5 steps completed; ~20 minutes total). Target output: a walk-forward backtested `model.py` script. Note: No model built on historical data can be inherently certain because future earnings shocks, policy surprises, and structural market regime shifts do not exist in past data; the achievable objective is probabilistic edge over buy-and-hold.
+
+1. **Create workspace and verify data access (~2 min):** Run the `pip install` command above and create an empty `model.py` file in your working directory.
+2. **Load price and macro series without look-ahead bias (~5 min):** Pull historical OHLCV data via `yfinance` (e.g., `SPY`) and macro series via `fredapi` (Fed Funds Rate, CPI, 10Y-2Y Treasury spread `T10Y2Y`), shifting macro release dates forward to publication lag and using `.ffill()` only.
+3. **Generate technical and macro features (~5 min):** Add lagged technical indicators via `pandas_ta` (14-day RSI, MACD, 50/200 SMA ratios, ATR volatility) plus macro rate-of-change features (3-month and 12-month deltas) in a single DataFrame.
+4. **Train using strict time-series validation (~5 min):** Replace standard random splits with `sklearn.model_selection.TimeSeriesSplit` and train a gradient-boosted model (`HistGradientBoostingClassifier`) to predict positive vs. negative forward returns.
+5. **Evaluate net-of-cost performance (~3 min):** Convert predictions into daily positions, deduct 0.05%–0.10% per trade for slippage/fees, and verify out-of-sample Sharpe ratio and max drawdown against `SPY` buy-and-hold.
+
+Next action (1 min): Run `pip install yfinance pandas pandas-ta fredapi scikit-learn && python -c "import yfinance as yf; print(yf.download('SPY', period='1mo').tail(2))"` in your terminal to confirm your environment pulls market data.

@@ -1,0 +1,276 @@
+{
+  "conditions": {
+    "baseline": {
+      "ensemble_avg": 9.67,
+      "pass1_avg": 9.67,
+      "pass2_avg": 9.67,
+      "inter_pass_mad": 0.0,
+      "checklist_pct": 88.9,
+      "avg_words": 893,
+      "word_delta_vs_baseline_pct": 0.0
+    },
+    "simplified-chat-v4.2": {
+      "ensemble_avg": 9.0,
+      "pass1_avg": 9.0,
+      "pass2_avg": 9.0,
+      "inter_pass_mad": 0.0,
+      "checklist_pct": 85.7,
+      "avg_words": 632,
+      "word_delta_vs_baseline_pct": -29.2
+    },
+    "caveman": {
+      "ensemble_avg": 7.58,
+      "pass1_avg": 7.5,
+      "pass2_avg": 7.67,
+      "inter_pass_mad": 0.17,
+      "checklist_pct": 81.7,
+      "avg_words": 446,
+      "word_delta_vs_baseline_pct": -50.1
+    },
+    "i-have-adhd": {
+      "ensemble_avg": 6.33,
+      "pass1_avg": 6.5,
+      "pass2_avg": 6.17,
+      "inter_pass_mad": 0.33,
+      "checklist_pct": 71.4,
+      "avg_words": 458,
+      "word_delta_vs_baseline_pct": -48.7
+    }
+  },
+  "per_task": [
+    {
+      "tid": "ho01_b5c341d6560a4b2c",
+      "primary_tag": "Reasoning",
+      "checklist_total": 10,
+      "results": {
+        "baseline": {
+          "pass1_score": 10,
+          "pass2_score": 10,
+          "ensemble_score": 10.0,
+          "pass1_chk": 10,
+          "pass2_chk": 10,
+          "words": 632
+        },
+        "caveman": {
+          "pass1_score": 6,
+          "pass2_score": 6,
+          "ensemble_score": 6.0,
+          "pass1_chk": 7,
+          "pass2_chk": 7,
+          "words": 164
+        },
+        "i-have-adhd": {
+          "pass1_score": 3,
+          "pass2_score": 2,
+          "ensemble_score": 2.5,
+          "pass1_chk": 2,
+          "pass2_chk": 2,
+          "words": 106
+        },
+        "simplified-chat-v4.2": {
+          "pass1_score": 9,
+          "pass2_score": 9,
+          "ensemble_score": 9.0,
+          "pass1_chk": 9,
+          "pass2_chk": 9,
+          "words": 251
+        }
+      }
+    },
+    {
+      "tid": "ho02_8da9f59db6194fcb",
+      "primary_tag": "Information seeking",
+      "checklist_total": 10,
+      "results": {
+        "baseline": {
+          "pass1_score": 8,
+          "pass2_score": 8,
+          "ensemble_score": 8.0,
+          "pass1_chk": 3,
+          "pass2_chk": 3,
+          "words": 649
+        },
+        "caveman": {
+          "pass1_score": 8,
+          "pass2_score": 8,
+          "ensemble_score": 8.0,
+          "pass1_chk": 5,
+          "pass2_chk": 5,
+          "words": 555
+        },
+        "i-have-adhd": {
+          "pass1_score": 6,
+          "pass2_score": 5,
+          "ensemble_score": 5.5,
+          "pass1_chk": 2,
+          "pass2_chk": 2,
+          "words": 374
+        },
+        "simplified-chat-v4.2": {
+          "pass1_score": 7,
+          "pass2_score": 7,
+          "ensemble_score": 7.0,
+          "pass1_chk": 2,
+          "pass2_chk": 2,
+          "words": 568
+        }
+      }
+    },
+    {
+      "tid": "ho03_cd97fb13b3944eb7",
+      "primary_tag": "Creative Writing",
+      "checklist_total": 12,
+      "results": {
+        "baseline": {
+          "pass1_score": 10,
+          "pass2_score": 10,
+          "ensemble_score": 10.0,
+          "pass1_chk": 12,
+          "pass2_chk": 12,
+          "words": 1400
+        },
+        "caveman": {
+          "pass1_score": 6,
+          "pass2_score": 6,
+          "ensemble_score": 6.0,
+          "pass1_chk": 10,
+          "pass2_chk": 11,
+          "words": 511
+        },
+        "i-have-adhd": {
+          "pass1_score": 8,
+          "pass2_score": 8,
+          "ensemble_score": 8.0,
+          "pass1_chk": 12,
+          "pass2_chk": 12,
+          "words": 1144
+        },
+        "simplified-chat-v4.2": {
+          "pass1_score": 9,
+          "pass2_score": 9,
+          "ensemble_score": 9.0,
+          "pass1_chk": 12,
+          "pass2_chk": 12,
+          "words": 1385
+        }
+      }
+    },
+    {
+      "tid": "ho04_baa6c08a8ead45e1",
+      "primary_tag": "Coding & Debugging",
+      "checklist_total": 11,
+      "results": {
+        "baseline": {
+          "pass1_score": 10,
+          "pass2_score": 10,
+          "ensemble_score": 10.0,
+          "pass1_chk": 11,
+          "pass2_chk": 11,
+          "words": 1167
+        },
+        "caveman": {
+          "pass1_score": 9,
+          "pass2_score": 9,
+          "ensemble_score": 9.0,
+          "pass1_chk": 11,
+          "pass2_chk": 11,
+          "words": 739
+        },
+        "i-have-adhd": {
+          "pass1_score": 8,
+          "pass2_score": 8,
+          "ensemble_score": 8.0,
+          "pass1_chk": 11,
+          "pass2_chk": 11,
+          "words": 674
+        },
+        "simplified-chat-v4.2": {
+          "pass1_score": 10,
+          "pass2_score": 10,
+          "ensemble_score": 10.0,
+          "pass1_chk": 11,
+          "pass2_chk": 11,
+          "words": 1009
+        }
+      }
+    },
+    {
+      "tid": "ho05_179dc71c9e034953",
+      "primary_tag": "Math",
+      "checklist_total": 10,
+      "results": {
+        "baseline": {
+          "pass1_score": 10,
+          "pass2_score": 10,
+          "ensemble_score": 10.0,
+          "pass1_chk": 10,
+          "pass2_chk": 10,
+          "words": 370
+        },
+        "caveman": {
+          "pass1_score": 8,
+          "pass2_score": 9,
+          "ensemble_score": 8.5,
+          "pass1_chk": 9,
+          "pass2_chk": 9,
+          "words": 183
+        },
+        "i-have-adhd": {
+          "pass1_score": 7,
+          "pass2_score": 7,
+          "ensemble_score": 7.0,
+          "pass1_chk": 8,
+          "pass2_chk": 9,
+          "words": 199
+        },
+        "simplified-chat-v4.2": {
+          "pass1_score": 10,
+          "pass2_score": 10,
+          "ensemble_score": 10.0,
+          "pass1_chk": 10,
+          "pass2_chk": 10,
+          "words": 234
+        }
+      }
+    },
+    {
+      "tid": "ho06_fcce3c8c56b34b08",
+      "primary_tag": "Data Analysis",
+      "checklist_total": 10,
+      "results": {
+        "baseline": {
+          "pass1_score": 10,
+          "pass2_score": 10,
+          "ensemble_score": 10.0,
+          "pass1_chk": 10,
+          "pass2_chk": 10,
+          "words": 1139
+        },
+        "caveman": {
+          "pass1_score": 8,
+          "pass2_score": 8,
+          "ensemble_score": 8.0,
+          "pass1_chk": 9,
+          "pass2_chk": 9,
+          "words": 523
+        },
+        "i-have-adhd": {
+          "pass1_score": 7,
+          "pass2_score": 7,
+          "ensemble_score": 7.0,
+          "pass1_chk": 9,
+          "pass2_chk": 10,
+          "words": 249
+        },
+        "simplified-chat-v4.2": {
+          "pass1_score": 9,
+          "pass2_score": 9,
+          "ensemble_score": 9.0,
+          "pass1_chk": 10,
+          "pass2_chk": 10,
+          "words": 348
+        }
+      }
+    }
+  ]
+}

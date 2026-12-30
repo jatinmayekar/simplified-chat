@@ -1,0 +1,26 @@
+> **⚠️ CAUTION:** No stock prediction model can be inherently certain. Financial markets are non-stationary and driven by unforeseen events (policy shifts, geopolitical shocks, earnings surprises) that do not exist in historical data. Treat any model output as a probability estimate, not a guaranteed verdict, and note that this is technical engineering guidance rather than licensed financial advice.
+
+Adding "all factors" from history creates overfitting: the model memorizes past noise and fails in live trading. To build the most reliable **probabilistic** model combining technical analysis and macroeconomic context, follow these five steps:
+
+1. **Build leak-free, point-in-time datasets**
+   - Include delisted stocks to prevent survivorship bias.
+   - Align macroeconomic releases (GDP, CPI, rate decisions) to their *publication timestamp*, not the period they cover, to prevent look-ahead bias.
+   - Adjust historical prices for splits and dividends.
+
+2. **Select a disciplined feature set (instead of every factor)**
+   - **Technical / Market structure:** Multi-horizon momentum, realized volatility, average true range (ATR), distance from moving averages, and volume-weighted price trends.
+   - **Macroeconomic:** Yield curve slope (e.g., 10Y–2Y spread), policy rate changes, credit spreads (high-yield vs. investment-grade), and inflation surprises.
+   - **Cross-asset context:** US Dollar Index (DXY), VIX term structure, and key commodities (oil, copper, gold) as regime indicators.
+
+3. **Target risk-adjusted outcomes with regularized models**
+   - Predict forward *excess returns*, *directional probabilities*, or *market regimes* (bull/high-vol/bear) rather than exact raw prices.
+   - Start with linear models with L1/L2 regularization (ElasticNet) or shallow gradient-boosted trees (XGBoost/LightGBM). Deep neural networks typically overfit noisy tabular market data unless heavily constrained.
+
+4. **Validate strictly forward in time**
+   - Never use random K-fold cross-validation; it leaks future data into the past.
+   - Use **walk-forward validation** (train on years 1–5, test on year 6; roll forward) or purged/embargoed time-series splits.
+   - Deduct realistic transaction costs, bid-ask spreads, and slippage in every backtest.
+
+5. **Convert predictions into risk-managed positions**
+   - Reliable long-term performance depends more on risk management than prediction accuracy.
+   - Size positions inversely to recent volatility (volatility targeting), diversify across uncorrelated assets/horizons, and enforce hard portfolio drawdown limits to shut down the model if its regime assumptions break.

@@ -1,0 +1,18 @@
+{
+  "tid": "ho01_b5c341d6560a4b2c",
+  "primary_tag": "Reasoning",
+  "intent": "The user wants to discuss and analyze the feminist discourses outlined by Mohanty and how the novel Women at Point Zero critiques these discourses.",
+  "prompt": "In Mohanty's seminal work, she delineates six dominant feminist discourses that contribute to the portrayal of women as a unified and homogeneous group. These discourses encompass women as victims of male violence, colonial oppression, family systems, development processes, and religious ideologies. However, it is crucial to recognize that the novel Women at Point Zero, featuring the protagonist Firdaus, serves as a critique of such essentialism, despite her identity and experiences being shaped by similar forces, including patriarchy, colonialism, religion, poverty, and capitalism.",
+  "official_checklist": [
+    "Does the AI output accurately summarize Mohanty's identification of the six dominant feminist discourses?",
+    "Does the AI output explain how the novel Women at Point Zero critiques the essentialist portrayal of women?",
+    "Does the AI output discuss the role of patriarchy, colonialism, religion, poverty, and capitalism in shaping Firdaus' identity and experiences?",
+    "Does the AI output maintain a neutral and objective tone while discussing feminist discourses and literary critique?",
+    "Does the AI output provide a clear connection between Mohanty's feminist discourses and the themes explored in Women at Point Zero?",
+    "Does the output accurately summarize the key points from Mohanty's work about the dominant feminist discourses that portray women as a homogeneous group?",
+    "Does the output correctly identify that the novel Women at Point Zero serves as a critique of the essentialism described by Mohanty, despite the protagonist being shaped by similar forces?",
+    "Is the output clear, coherent and well-written, with proper grammar and sentence structure?",
+    "Does the output provide sufficient context and explanation for someone who may not be deeply familiar with Mohanty's work or the novel Women at Point Zero to understand the main points being made?",
+    "Is the language used in the output neutral and objective, avoiding any biases or unsupported opinions on the topics discussed?"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "tid": "ho05_179dc71c9e034953",
+  "primary_tag": "Math",
+  "intent": "The user wants to calculate the center of mass of a system involving a man and a canoe, and determine the final position of the man relative to a dock after walking within the canoe.",
+  "prompt": "A man of mass M 5 75.0 kg is standing in a canoe of mass 40.0 kg that is 5.00 m long, as in Figure 8.12b. The far \nend of the canoe is next to a dock. From a position 0.500 m from his end of the canoe, he walks to the same position at the other \nend of the canoe. (a) Find the center of mass of the canoe\u2013man system, taking the end of the dock as the origin. (b) Neglecting \ndrag forces, how far is he from the dock? (Hint: the final location of the canoe\u2019s center of mass will be 2.00 m farther from the \ndock than the man\u2019s final position, which is unknown.)",
+  "official_checklist": [
+    "Does the output correctly calculate the initial center of mass of the canoe-man system using the given masses and distances?",
+    "Does the output correctly describe the movement of the man and its effect on the center of mass of the system?",
+    "Does the output provide a clear and accurate calculation for the final position of the man relative to the dock?",
+    "Is the explanation logical and consistent with the principles of physics, particularly the conservation of momentum?",
+    "Does the output correctly interpret and use the hint provided in the query regarding the relationship between the man's final position and the canoe's center of mass?",
+    "Does the solution correctly calculate the initial center of mass of the canoe-man system?",
+    "Does the solution correctly calculate the final center of mass of the canoe-man system after the man walks to the other end of the canoe?",
+    "Does the solution correctly determine the man's final position relative to the dock, considering the hint provided?",
+    "Are the calculations performed accurately, with the correct use of units and significant figures?",
+    "Is the solution well-structured, easy to follow, and does it provide clear explanations for each step?"
+  ]
+}

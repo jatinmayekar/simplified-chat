@@ -1,0 +1,11 @@
+Reply with `1`, `2`, or `3` to choose what you want done with this paragraph:
+
+1. Copyedit the 3 sentences and resolve the count mismatch ("six" discourses claimed, 5 listed).
+2. Expand this into a structured essay outline connecting Mohanty's framework to Firdaus.
+3. Critique the thesis logic against Mohanty's *Under Western Eyes* and suggest revisions.
+
+State: Draft received (3 sentences, 82 words); no task specified yet.
+Completed: Reviewed draft structure and flagged 1 factual/count mismatch ("six" vs. 5 items listed).
+Time estimate: 2 minutes to complete after your reply.
+
+Next action (< 1 minute): Reply with `1`, `2`, or `3` (or paste your assignment prompt).

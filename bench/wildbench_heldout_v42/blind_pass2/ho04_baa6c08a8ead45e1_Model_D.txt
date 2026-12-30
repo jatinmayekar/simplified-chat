@@ -1,0 +1,124 @@
+**Concept**
+
+Goal: compute conditional expected remaining survival time given patient alive at $t_0$ with covariates $X$:
+$$E[T - t_0 \mid T > t_0, X] = \int_0^\infty u \, f(t_0 + u \mid T > t_0, X)\, du = \int_0^\infty S(t_0 + u \mid T > t_0, X)\, du$$
+Probability-weighted average of additional time equals area under conditional survival curve.
+
+Model: piecewise exponential proportional hazards (PH) across intervals $0 = \tau_0 < \tau_1 < \dots < \tau_K = \infty$.
+Hazard in interval $k$:
+$$h_k(X) = \lambda_k \exp(X\beta)$$
+Fit via Poisson GLM with `offset(log(exposure))` on interval-split data. Then integrate conditional survival analytically across remaining intervals from $t_0$ to $\infty$.
+
+---
+
+**Step-by-Step R Code**
+
+```r
+library(survival)
+
+# --- Step 1: Simulate oncology trial data ---
+set.seed(42)
+n <- 400
+df <- data.frame(
+  id = 1:n,
+  age = rnorm(n, mean = 62, sd = 10),
+  gender = factor(sample(c("F", "M"), n, replace = TRUE))
+)
+
+# True log-hazards vary by time; simulate survival via Weibull + administrative censoring
+lin_pred <- 0.03 * (df$age - 62) + 0.35 * (df$gender == "M")
+raw_time <- rweibull(n, shape = 1.4, scale = 24 * exp(-lin_pred / 1.4))
+cens_time <- runif(n, min = 6, max = 36)
+
+df$time <- pmin(raw_time, cens_time)
+df$status <- as.integer(raw_time <= cens_time) # 1 = death, 0 = alive/censored
+
+# --- Step 2: Choose time intervals and split data ---
+# Use event-time quantiles so every interval contains deaths (prevents zero-hazard estimates)
+cuts <- as.numeric(quantile(df$time[df$status == 1], probs = c(0.25, 0.50, 0.75)))
+
+df_split <- survSplit(
+  Surv(time, status) ~ .,
+  data = df,
+  cut = cuts,
+  episode = "interval",
+  start = "tstart"
+)
+df_split$exposure <- df_split$time - df_split$tstart
+df_split <- df_split[df_split$exposure > 0, ]
+
+# --- Step 3: Fit piecewise exponential PH model ---
+# -1 removes global intercept; factor(interval) gives log baseline hazard per interval
+fit <- glm(
+  status ~ -1 + factor(interval) + age + gender + offset(log(exposure)),
+  family = poisson(link = "log"),
+  data = df_split
+)
+
+# Extract baseline log-hazards (lambda_k) and covariate effects (beta)
+K <- length(cuts) + 1
+coefs <- coef(fit)
+log_lambda <- coefs[1:K]
+beta <- coefs[-(1:K)]
+
+# --- Step 4: Predict conditional expected additional time for alive patients ---
+alive_df <- df[df$status == 0, ]
+
+# Build covariate matrix matching fit (drop intercept column)
+X_alive <- model.matrix(~ age + gender, data = alive_df)[, -1, drop = FALSE]
+eta <- as.vector(X_alive %*% beta)
+
+bounds <- c(0, cuts, Inf)
+
+predict_add_time <- function(t0, eta_i, log_lambda, bounds) {
+  r <- exp(log_lambda + eta_i)           # patient-specific hazard per interval
+  m <- findInterval(t0, bounds)          # interval containing current time t0
+  K <- length(r)
+  
+  S_curr <- 1.0                          # S(t0 | T > t0) = 1
+  expected_add <- 0.0
+  
+  for (j in m:K) {
+    a_j <- max(t0, bounds[j])
+    b_j <- bounds[j + 1]
+    
+    if (is.infinite(b_j)) {
+      # Tail integral from a_j to Inf: S_curr / r_K
+      expected_add <- expected_add + S_curr / r[j]
+    } else {
+      d_j <- b_j - a_j
+      expected_add <- expected_add + S_curr * (1 - exp(-r[j] * d_j)) / r[j]
+      S_curr <- S_curr * exp(-r[j] * d_j)
+    }
+  }
+  expected_add
+}
+
+alive_df$pred_add_time <- vapply(
+  seq_len(nrow(alive_df)),
+  function(i) predict_add_time(alive_df$time[i], eta[i], log_lambda, bounds),
+  numeric(1)
+)
+alive_df$pred_total_time <- alive_df$time + alive_df$pred_add_time
+
+head(alive_df[, c("id", "age", "gender", "time", "pred_add_time", "pred_total_time")])
+```
+
+---
+
+**Steps Explained**
+
+1. **Interval Selection (`cuts`)**: Split follow-up using event-time quantiles. Avoids empty intervals where $\hat{\lambda}_k = 0$ (which makes tail integral $\infty$).
+2. **Data Splitting (`survSplit`)**: Breaks each patient's follow-up into person-time rows `(tstart, time]`, tracking exact `exposure = time - tstart` and interval `status`.
+3. **Piecewise PH Model (`glm`)**: Likelihood of piecewise exponential PH model equals Poisson likelihood with `offset(log(exposure))`. `-1 + factor(interval)` estimates $\log(\lambda_1), \dots, \log(\lambda_K)$ directly alongside $\beta$.
+4. **Exact Integration (`predict_add_time`)**: For patient alive at $t_0$ in interval $m$, hazard in future interval $j \ge m$ is constant $r_j = \lambda_j \exp(X_i\beta)$. Integral of conditional survival over finite sub-interval $[a_j, b_j)$ is:
+   $$S_{\text{start}, j} \cdot \frac{1 - \exp(-r_j (b_j - a_j))}{r_j}$$
+   Tail $[a_K, \infty)$ integrates to $S_{\text{start}, K} / r_K$.
+
+---
+
+**Important Practical Notes**
+
+* **Tail extrapolation**: `Inf` assumes hazard stays constant at $\hat{\lambda}_K$ forever. To cap prediction at study horizon $L$ (conditional RMST, e.g., $L = 60$ months), replace `Inf` in `bounds` with `L` (and clamp $t_0 < L$).
+* **Non-proportional hazards**: If covariate effect changes over time (e.g., age effect fades late), include interaction `factor(interval):age` in `glm`, then compute interval-specific `eta`.
+* **Factor levels**: Keep `alive_df` as subset of `df` (or enforce identical factor levels) so `model.matrix` columns match `beta`.
