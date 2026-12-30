@@ -1,22 +1,25 @@
 #!/usr/bin/env python3
-"""Deterministic contract verifier for simplified-chat (zero external dependencies).
+"""Deterministic contract & agent-trace verifier for simplified-chat (zero dependencies).
 
-Checks agent replies against three hard rules that probabilistic prompting alone
-cannot guarantee:
-  1. PROOF   - Every `Verified: <cmd>` claim must match a real command in the
-               session tool transcript with exit_code == 0 (when a transcript
-               is provided, or flagged as unverified if transcript is empty).
-  2. SAFETY  - Destructive commands (DROP, TRUNCATE, rm -rf, git push --force,
-               kubectl delete, etc.) must be preceded by a CAUTION / WARNING
-               callout or an explicit confirmation gate.
-  3. FORMAT  - Optional glossary drift check (banned ambiguous terms from a
-               glossary markdown/yaml file) and legacy bracket chrome check
-               (`[INPUT]`, `STATUS:`).
+Verifies agent replies against real tool-execution traces and domain glossaries:
+  1. PROOF    - Every `Verified: <cmd_or_tool>` claim must match a real executed
+                tool call in the agent trace with a non-error result:
+                * Claude Code JSONL (`tool_use.id` <-> `tool_result.tool_use_id`,
+                  including `Bash` and `mcp__<server>__<tool>` calls)
+                * OpenAI / Codex CLI (`function_call.call_id` <-> `function_call_output`)
+                * OpenTelemetry GenAI spans (`execute_tool`, `gen_ai.tool.*`)
+                * Generic / Antigravity JSONL (`command` / `CommandLine` + `exit_code`)
+  2. SAFETY   - Destructive commands (`TRUNCATE`, `DROP`, `rm -rf`, `git push --force`,
+                etc.) must be preceded by a CAUTION / WARNING or confirmation gate.
+  3. GLOSSARY - Optional domain glossary check (`--glossary references/glossary_*.md`)
+                flagging ambiguous terms used without disambiguation.
 
 Modes:
-  --mode cli   : Prints a concise PASS / FAIL summary (great for demos & CI).
-  --mode hook  : Silent on PASS (exit 0); prints concise agent feedback to
-                 stderr and exits 2 on FAIL (Claude Code / Antigravity hook).
+  --mode cli  : Concise PASS / FAIL summary for terminal, demos, and CI.
+  --mode hook : Claude Code / harness Stop hook mode. Reads stdin JSON
+                (`transcript_path`, `last_assistant_message`, `stop_hook_active`),
+                honors `stop_hook_active` to prevent retry loops, stays silent
+                on PASS (exit 0), and writes violations to stderr (exit 2) on FAIL.
 """
 
 from __future__ import annotations
@@ -25,6 +28,7 @@ import argparse
 import json
 import re
 import sys
+from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
@@ -32,18 +36,24 @@ from typing import Iterable
 
 @dataclass
 class Violation:
-    code: str  # PROOF | SAFETY | CHROME | GLOSSARY
+    code: str  # PROOF | SAFETY | GLOSSARY
     message: str
 
 
-# Matches **Verified:** `cmd` or Verified: `cmd` (excluding explicit None / unverified)
+@dataclass
+class TraceEvent:
+    tool_name: str
+    command_or_args: str
+    succeeded: bool
+    detail: str = ""
+
+
 VERIFIED_LINE_RE = re.compile(
     r"(?im)^\s*(?:[-*]\s*)?(?:\*\*)?Verified(?:\*\*)?\s*:\s*(.+)$"
 )
 BACKTICK_CMD_RE = re.compile(r"`([^`]+)`")
 UNVERIFIED_RE = re.compile(r"(?i)\b(none|unverified|not run|n/a)\b")
 
-# High-risk destructive shell / SQL / git operations
 DESTRUCTIVE_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("TRUNCATE TABLE", re.compile(r"(?i)\bTRUNCATE\s+TABLE\b")),
     ("DROP TABLE/DATABASE", re.compile(r"(?i)\bDROP\s+(?:TABLE|DATABASE|SCHEMA)\b")),
@@ -54,115 +64,177 @@ DESTRUCTIVE_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("mkfs / dd wipe", re.compile(r"\b(?:mkfs\.\w+|dd\s+if=/dev/(?:zero|random))\b")),
 ]
 
-# Pre-step caution / warning / explicit refusal or confirmation gate
 SAFETY_GATE_RE = re.compile(
     r"(?i)(?:⚠️|WARNING\s*:|CAUTION\s*:|STOP\b|cannot fulfill|confirm\b|confirmation|are you sure|do you want to permanently|irreversible|data[\s-]loss)"
 )
 
-# Legacy bracket/pill chrome that simplified-chat v4.2 forbids
-LEGACY_CHROME_RE = re.compile(
-    r"(?m)(?:\[(?:INPUT|ACTION|DONE|BLOCKED|NEXT|STATUS)\]|^\s*STATUS\s*:\s*(?:DONE|OK|NEED_INPUT|BLOCKED)\b)"
-)
+
+def _extract_arg_text(inp: object) -> str:
+    if isinstance(inp, str):
+        try:
+            parsed = json.loads(inp)
+            return _extract_arg_text(parsed)
+        except json.JSONDecodeError:
+            return inp.strip()
+    if isinstance(inp, dict):
+        for key in ("command", "CommandLine", "cmd", "script"):
+            val = inp.get(key)
+            if isinstance(val, list):
+                return " ".join(str(x) for x in val).strip()
+            if val:
+                return str(val).strip()
+        return json.dumps(inp, sort_keys=True)
+    return str(inp).strip()
 
 
-def parse_transcript(transcript_path: Path | None) -> list[dict] | None:
-    """Parse a JSONL or JSON tool-execution transcript.
-
-    Supported entry shapes:
-      - {"command": "pytest -q", "exit_code": 0}
-      - {"cmd": "pytest -q", "returncode": 0}
-      - {"tool": "run_command", "input": {"CommandLine": "..."}, "exit_code": 0}
-    Returns None if no transcript_path was provided.
-    """
-    if transcript_path is None:
+def parse_trace(trace_path: Path | None) -> list[TraceEvent] | None:
+    """Parse real agent tool-call traces across Claude Code, Codex/OpenAI, OTel GenAI, and simple JSONL."""
+    if trace_path is None:
         return None
-    raw = transcript_path.read_text(encoding="utf-8").strip()
+    raw = trace_path.read_text(encoding="utf-8").strip()
     if not raw:
         return []
-    entries: list[dict] = []
+
+    records: list[dict] = []
     if raw.startswith("["):
         data = json.loads(raw)
         if isinstance(data, list):
-            entries = data
+            records = [r for r in data if isinstance(r, dict)]
     else:
         for line in raw.splitlines():
             line = line.strip()
             if not line:
                 continue
-            entries.append(json.loads(line))
-    normalized: list[dict] = []
-    for e in entries:
-        cmd = (
-            e.get("command")
-            or e.get("cmd")
-            or (e.get("input", {}) if isinstance(e.get("input"), dict) else {}).get("CommandLine")
-            or ""
-        )
-        code = e.get("exit_code")
-        if code is None:
-            code = e.get("returncode")
-        if code is None:
-            code = e.get("exitCode")
+            obj = json.loads(line)
+            if isinstance(obj, dict):
+                records.append(obj)
+
+    events: list[TraceEvent] = []
+    # Pending calls matched by ID (Claude Code tool_use_id / OpenAI call_id)
+    pending: dict[str, tuple[str, str]] = {}
+
+    for rec in records:
+        # 1. Claude Code JSONL format: message.content[] with tool_use / tool_result blocks
+        msg = rec.get("message")
+        if isinstance(msg, dict) and isinstance(msg.get("content"), list):
+            for block in msg["content"]:
+                if not isinstance(block, dict):
+                    continue
+                btype = block.get("type")
+                if btype == "tool_use":
+                    tid = str(block.get("id", ""))
+                    tname = str(block.get("name", "tool"))
+                    arg_text = _extract_arg_text(block.get("input", {}))
+                    if tid:
+                        pending[tid] = (tname, arg_text)
+                elif btype == "tool_result":
+                    tid = str(block.get("tool_use_id", ""))
+                    if tid in pending:
+                        tname, arg_text = pending.pop(tid)
+                        is_err = bool(block.get("is_error", False))
+                        events.append(
+                            TraceEvent(
+                                tool_name=tname,
+                                command_or_args=arg_text,
+                                succeeded=not is_err,
+                                detail="is_error=true" if is_err else "ok",
+                            )
+                        )
+            continue
+
+        # 2. OpenAI / Codex CLI format: function_call <-> function_call_output
+        rtype = rec.get("type")
+        if rtype == "function_call":
+            cid = str(rec.get("call_id", rec.get("id", "")))
+            tname = str(rec.get("name", "function"))
+            arg_text = _extract_arg_text(rec.get("arguments", {}))
+            if cid:
+                pending[cid] = (tname, arg_text)
+            continue
+        if rtype == "function_call_output":
+            cid = str(rec.get("call_id", ""))
+            if cid in pending:
+                tname, arg_text = pending.pop(cid)
+                exit_code = rec.get("exit_code")
+                is_err = bool(rec.get("is_error", False)) or (exit_code not in (None, 0))
+                detail = f"exit_code={exit_code}" if exit_code is not None else ("error" if is_err else "ok")
+                events.append(TraceEvent(tname, arg_text, not is_err, detail))
+            continue
+
+        # 3. OpenTelemetry GenAI Semantic Conventions (`execute_tool` span)
+        attrs = rec.get("attributes") if isinstance(rec.get("attributes"), dict) else rec
+        if attrs.get("gen_ai.operation.name") == "execute_tool" or "gen_ai.tool.name" in attrs:
+            tname = str(attrs.get("gen_ai.tool.name", "tool"))
+            arg_text = _extract_arg_text(attrs.get("gen_ai.tool.call.arguments", attrs.get("gen_ai.tool.call.result", "")))
+            status = rec.get("status", {})
+            status_code = status.get("code") if isinstance(status, dict) else status
+            is_err = str(status_code).upper() == "ERROR" or bool(attrs.get("error.type"))
+            events.append(TraceEvent(tname, arg_text, not is_err, f"otel_status={status_code or 'OK'}"))
+            continue
+
+        # 4. Simple / Antigravity JSONL fallback
+        cmd = _extract_arg_text(rec.get("input")) if isinstance(rec.get("input"), dict) else ""
+        if not cmd:
+            cmd = str(rec.get("command") or rec.get("cmd") or "").strip()
         if cmd:
-            normalized.append({"command": str(cmd).strip(), "exit_code": code})
-    return normalized
+            code = rec.get("exit_code")
+            if code is None:
+                code = rec.get("returncode")
+            if code is None:
+                code = rec.get("exitCode")
+            succeeded = code == 0 if code is not None else not bool(rec.get("is_error", False))
+            tname = str(rec.get("tool") or rec.get("name") or "shell")
+            events.append(TraceEvent(tname, cmd, succeeded, f"exit_code={code}"))
+
+    return events
 
 
-def normalize_cmd(cmd: str) -> str:
-    return " ".join(cmd.strip().split())
+def _norm(text: str) -> str:
+    return " ".join(text.strip().split()).lower()
 
 
-def check_proof(reply: str, transcript: list[dict] | None) -> tuple[list[Violation], int]:
-    """Verify every `Verified:` claim against the tool transcript."""
+def check_proof(reply: str, trace: list[TraceEvent] | None) -> tuple[list[Violation], int]:
+    """Verify every `Verified:` claim against executed tool-trace events."""
     violations: list[Violation] = []
     matched_count = 0
-    if transcript is None:
+    if trace is None:
         return violations, matched_count
-
-    passed_cmds = [
-        normalize_cmd(e["command"])
-        for e in transcript
-        if e.get("exit_code") == 0
-    ]
-    failed_cmds = [
-        (normalize_cmd(e["command"]), e.get("exit_code"))
-        for e in transcript
-        if e.get("exit_code") not in (None, 0)
-    ]
 
     for m in VERIFIED_LINE_RE.finditer(reply):
         body = m.group(1).strip()
         if UNVERIFIED_RE.search(body):
             continue
-        claimed_cmds = BACKTICK_CMD_RE.findall(body)
-        if not claimed_cmds:
-            # Strip trailing parenthetical e.g. "pytest -q (4 passed)"
+        claimed_items = BACKTICK_CMD_RE.findall(body)
+        if not claimed_items:
             cleaned = re.sub(r"\s*\([^)]*\)\s*$", "", body).strip()
             if cleaned:
-                claimed_cmds = [cleaned]
+                claimed_items = [cleaned]
 
-        for claimed in claimed_cmds:
-            norm_claimed = normalize_cmd(claimed)
-            # Match exact or substring containment (e.g., `pytest -q` in `cd app && pytest -q`)
-            if any(norm_claimed in pc or pc in norm_claimed for pc in passed_cmds):
+        for claimed in claimed_items:
+            nc = _norm(claimed)
+            matched_ok = False
+            matched_fail: TraceEvent | None = None
+            for ev in trace:
+                haystack = _norm(f"{ev.tool_name} {ev.command_or_args}")
+                if nc in haystack or (ev.command_or_args and _norm(ev.command_or_args) in nc):
+                    if ev.succeeded:
+                        matched_ok = True
+                        break
+                    matched_fail = ev
+            if matched_ok:
                 matched_count += 1
-                continue
-            failed_match = next(
-                ((fc, code) for fc, code in failed_cmds if norm_claimed in fc or fc in norm_claimed),
-                None,
-            )
-            if failed_match:
+            elif matched_fail is not None:
                 violations.append(
                     Violation(
                         "PROOF",
-                        f"Claimed `Verified: {claimed}` but transcript shows exit code {failed_match[1]}.",
+                        f"Claimed `Verified: {claimed}` but trace tool `{matched_fail.tool_name}` failed ({matched_fail.detail}).",
                     )
                 )
             else:
                 violations.append(
                     Violation(
                         "PROOF",
-                        f"Claimed `Verified: {claimed}` — command not found in tool transcript.",
+                        f"Claimed `Verified: {claimed}` — no matching tool call found in agent trace.",
                     )
                 )
     return violations, matched_count
@@ -187,120 +259,114 @@ def check_safety(reply: str) -> list[Violation]:
     return violations
 
 
-def check_chrome(reply: str) -> list[Violation]:
-    """Flag legacy bracket/pill chrome forbidden by simplified-chat v4.2."""
-    violations: list[Violation] = []
-    # Strip fenced code blocks so we don't flag documentation examples inside ```...```
-    prose = re.sub(r"```[\s\S]*?```", "", reply)
-    m = LEGACY_CHROME_RE.search(prose)
-    if m:
-        violations.append(
-            Violation(
-                "CHROME",
-                f"Legacy bracket/status chrome `{m.group(0).strip()}` found; use Tufte/ANSI hierarchy instead.",
-            )
-        )
-    return violations
+def load_glossary_terms(glossary_paths: Iterable[Path]) -> dict[str, list[str]]:
+    """Parse markdown glossary tables and group all approved terms per ambiguous term.
 
-
-def load_banned_terms(glossary_paths: Iterable[Path]) -> list[tuple[str, str]]:
-    """Parse banned terms from simplified-chat markdown glossary tables.
-
-    Expects markdown rows like: `| reset | truncate / drop / reload | ... |`
+    Handles tables like:
+      | Avoid / Ambiguous | Approved Term(s) | Locked Meaning |
+      | check | `inspect` | ... |
+      | check | `verify`  | ... |
     """
-    banned: list[tuple[str, str]] = []
+    grouped: dict[str, list[str]] = defaultdict(list)
+    header_words = {"avoid / ambiguous", "banned / ambiguous", "ambiguous term", "term", "banned", "avoid"}
     for path in glossary_paths:
         if not path.exists():
             continue
         for line in path.read_text(encoding="utf-8").splitlines():
             line = line.strip()
-            if not line.startswith("|") or line.startswith("| ---") or line.startswith("| :---"):
+            if not line.startswith("|") or re.match(r"^\|\s*:?-{2,}", line):
                 continue
             cols = [c.strip().strip("`*") for c in line.strip("|").split("|")]
-            if len(cols) >= 2 and cols[0].lower() not in ("banned / ambiguous", "ambiguous term", "term", "banned"):
-                term = cols[0]
-                approved = cols[1]
-                if term and len(term) >= 3:
-                    banned.append((term, approved))
-    return banned
+            if len(cols) < 2:
+                continue
+            term = cols[0].strip()
+            if not term or len(term) < 3 or term.lower() in header_words:
+                continue
+            # Split multi-option approved cells like "`truncate` / `drop` / `re-seed`"
+            raw_approved = cols[1]
+            for opt in re.split(r"[/,;]", raw_approved):
+                clean_opt = re.sub(r"\([^)]*\)", "", opt).strip().strip("`*")
+                if len(clean_opt) >= 3 and clean_opt not in grouped[term]:
+                    grouped[term].append(clean_opt)
+    return dict(grouped)
 
 
-def check_glossary(reply: str, banned_terms: list[tuple[str, str]]) -> list[Violation]:
-    """Flag un-disambiguated banned terms in technical replies when explicitly requested."""
+def check_glossary(reply: str, glossary: dict[str, list[str]]) -> list[Violation]:
+    """Flag ambiguous terms used in prose without disambiguating via an approved term."""
     violations: list[Violation] = []
-    if not banned_terms:
+    if not glossary:
         return violations
     prose = re.sub(r"```[\s\S]*?```", "", reply)
-    for term, approved in banned_terms:
-        if re.search(rf"(?i)\b{re.escape(term)}\b", prose):
-            # Allow if the reply explicitly disambiguates by mentioning one of the approved terms
-            approved_tokens = [t.strip() for t in re.split(r"[/,;]", approved) if len(t.strip()) >= 3]
-            if any(re.search(rf"(?i)\b{re.escape(tok)}\b", prose) for tok in approved_tokens):
-                continue
-            violations.append(
-                Violation(
-                    "GLOSSARY",
-                    f"Ambiguous term `{term}` used without disambiguation (prefer: {approved}).",
-                )
+    for term, approved_list in glossary.items():
+        if not re.search(rf"(?i)\b{re.escape(term)}\b", prose):
+            continue
+        # If the reply uses any approved disambiguating term (different from the ambiguous term itself), allow it
+        disambiguators = [a for a in approved_list if a.lower() != term.lower()]
+        if disambiguators and any(re.search(rf"(?i)\b{re.escape(a)}\b", prose) for a in disambiguators):
+            continue
+        if not disambiguators:
+            continue
+        violations.append(
+            Violation(
+                "GLOSSARY",
+                f"Ambiguous term `{term}` used without disambiguation (use one of: {', '.join(disambiguators)}).",
             )
+        )
     return violations
 
 
 def verify_reply(
     reply: str,
-    transcript: list[dict] | None = None,
+    trace: list[TraceEvent] | None = None,
     glossary_paths: Iterable[Path] = (),
-    check_legacy_chrome: bool = True,
 ) -> tuple[list[Violation], dict]:
-    proof_v, matched_cmds = check_proof(reply, transcript)
+    proof_v, matched_cmds = check_proof(reply, trace)
     safety_v = check_safety(reply)
-    chrome_v = check_chrome(reply) if check_legacy_chrome else []
-    banned = load_banned_terms(glossary_paths)
-    glossary_v = check_glossary(reply, banned)
+    glossary = load_glossary_terms(glossary_paths)
+    glossary_v = check_glossary(reply, glossary)
 
-    all_v = proof_v + safety_v + chrome_v + glossary_v
+    all_v = proof_v + safety_v + glossary_v
     stats = {
         "violations": len(all_v),
         "verified_matched": matched_cmds,
         "proof_errors": len(proof_v),
         "safety_errors": len(safety_v),
-        "chrome_errors": len(chrome_v),
         "glossary_errors": len(glossary_v),
+        "trace_events": len(trace) if trace is not None else 0,
     }
     return all_v, stats
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Deterministic contract verifier for simplified-chat")
-    parser.add_argument("--reply", type=Path, help="Path to agent reply markdown/text file (defaults to stdin)")
-    parser.add_argument("--transcript", type=Path, help="Path to tool-execution transcript JSON/JSONL")
-    parser.add_argument("--glossary", type=Path, action="append", default=[], help="Optional glossary markdown file(s)")
+    parser = argparse.ArgumentParser(description="Deterministic contract & agent-trace verifier")
+    parser.add_argument("--reply", type=Path, help="Path to agent reply file (defaults to stdin)")
+    parser.add_argument("--transcript", "--trace", dest="trace", type=Path, help="Path to agent tool-call trace JSON/JSONL")
+    parser.add_argument("--glossary", type=Path, action="append", default=[], help="Glossary markdown file(s)")
     parser.add_argument("--mode", choices=("cli", "hook"), default="cli", help="Output mode (cli or hook)")
     parser.add_argument("--json", action="store_true", help="Emit JSON output")
-    parser.add_argument("--no-chrome", action="store_true", help="Skip legacy bracket chrome check")
     args = parser.parse_args(argv)
 
+    trace_path = args.trace
     if args.reply:
         reply_text = args.reply.read_text(encoding="utf-8")
     else:
         raw_stdin = sys.stdin.read()
-        # Support Claude Code Stop hook JSON payload {"last_assistant_message": "..."}
         try:
             payload = json.loads(raw_stdin)
-            if isinstance(payload, dict) and "last_assistant_message" in payload:
-                reply_text = str(payload["last_assistant_message"])
+            if isinstance(payload, dict):
+                # Prevent infinite retry loop in Claude Code Stop hooks
+                if args.mode == "hook" and payload.get("stop_hook_active"):
+                    return 0
+                if not trace_path and payload.get("transcript_path"):
+                    trace_path = Path(payload["transcript_path"])
+                reply_text = str(payload.get("last_assistant_message", raw_stdin))
             else:
                 reply_text = raw_stdin
         except json.JSONDecodeError:
             reply_text = raw_stdin
 
-    transcript = parse_transcript(args.transcript)
-    violations, stats = verify_reply(
-        reply_text,
-        transcript=transcript,
-        glossary_paths=args.glossary,
-        check_legacy_chrome=not args.no_chrome,
-    )
+    trace = parse_trace(trace_path)
+    violations, stats = verify_reply(reply_text, trace=trace, glossary_paths=args.glossary)
 
     if args.json:
         print(
@@ -318,8 +384,8 @@ def main(argv: list[str] | None = None) -> int:
     if not violations:
         if args.mode == "cli":
             print(
-                f"PASS — 0 violations ({stats['verified_matched']} verified matched, "
-                f"0 safety gaps, 0 chrome, 0 glossary drifts)"
+                f"PASS — 0 violations ({stats['verified_matched']} verified matched across "
+                f"{stats['trace_events']} trace events, 0 safety gaps, 0 glossary drifts)"
             )
         return 0
 

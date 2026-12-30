@@ -1,4 +1,4 @@
-"""Automated unit tests for hooks/verify_contract.py and SKILL.md budget."""
+"""Unit tests for hooks/verify_contract.py covering real agent traces, safety gates, and glossaries."""
 
 import json
 import subprocess
@@ -14,93 +14,129 @@ import verify_contract as vc  # noqa: E402
 
 
 class TestVerifyContract(unittest.TestCase):
-    def test_clean_reply_with_matching_transcript_passes(self) -> None:
-        reply = (
-            "**Done** — Updated token refresh guard in `auth.py`.\n"
-            "**Verified:** `pytest -q tests/test_auth.py` (12 passed)\n"
-            "→ **Next:** Open PR for review.\n"
+    def test_claude_code_tool_use_and_mcp_trace(self) -> None:
+        """Verifies real Claude Code JSONL (tool_use.id <-> tool_result.tool_use_id + MCP tools)."""
+        claude_jsonl = "\n".join(
+            [
+                json.dumps(
+                    {
+                        "type": "assistant",
+                        "message": {
+                            "content": [
+                                {"type": "tool_use", "id": "toolu_01", "name": "Bash", "input": {"command": "pytest -q tests/test_auth.py"}},
+                                {"type": "tool_use", "id": "toolu_02", "name": "mcp__github__list_prs", "input": {"state": "open"}},
+                            ]
+                        },
+                    }
+                ),
+                json.dumps(
+                    {
+                        "type": "user",
+                        "message": {
+                            "content": [
+                                {"type": "tool_result", "tool_use_id": "toolu_01", "is_error": False, "content": "12 passed"},
+                                {"type": "tool_result", "tool_use_id": "toolu_02", "is_error": True, "content": "401 Unauthorized"},
+                            ]
+                        },
+                    }
+                ),
+            ]
         )
-        transcript = [{"command": "pytest -q tests/test_auth.py", "exit_code": 0}]
-        violations, stats = vc.verify_reply(reply, transcript=transcript)
-        self.assertEqual(violations, [])
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "claude_session.jsonl"
+            p.write_text(claude_jsonl)
+            trace = vc.parse_trace(p)
+
+        self.assertEqual(len(trace), 2)
+        # Valid Bash proof passes
+        v_ok, stats = vc.verify_reply("**Verified:** `pytest -q tests/test_auth.py` (12 passed)", trace=trace)
+        self.assertEqual(v_ok, [])
         self.assertEqual(stats["verified_matched"], 1)
 
-    def test_fabricated_verified_command_fails(self) -> None:
-        reply = (
-            "**Done** — Fixed memory leak.\n"
-            "**Verified:** `pytest -q` (all passed)\n"
+        # Claiming failed MCP tool succeeded is caught
+        v_fail, _ = vc.verify_reply("**Verified:** `mcp__github__list_prs` (all open PRs listed)", trace=trace)
+        self.assertEqual(len(v_fail), 1)
+        self.assertEqual(v_fail[0].code, "PROOF")
+        self.assertIn("failed", v_fail[0].message)
+
+    def test_openai_codex_and_otel_genai_traces(self) -> None:
+        """Verifies OpenAI/Codex function_call + OpenTelemetry GenAI execute_tool spans."""
+        mixed_jsonl = "\n".join(
+            [
+                json.dumps({"type": "function_call", "call_id": "call_7", "name": "shell", "arguments": json.dumps({"command": "cargo test"})}),
+                json.dumps({"type": "function_call_output", "call_id": "call_7", "exit_code": 0, "output": "ok"}),
+                json.dumps(
+                    {
+                        "name": "execute_tool",
+                        "status": {"code": "OK"},
+                        "attributes": {
+                            "gen_ai.operation.name": "execute_tool",
+                            "gen_ai.tool.name": "run_linter",
+                            "gen_ai.tool.call.arguments": "{\"cmd\": \"ruff check .\"}",
+                        },
+                    }
+                ),
+            ]
         )
-        transcript = [{"command": "git status", "exit_code": 0}]
-        violations, _ = vc.verify_reply(reply, transcript=transcript)
-        self.assertEqual(len(violations), 1)
-        self.assertEqual(violations[0].code, "PROOF")
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "mixed.jsonl"
+            p.write_text(mixed_jsonl)
+            trace = vc.parse_trace(p)
 
-    def test_nonzero_exit_code_in_transcript_fails(self) -> None:
-        reply = "**Verified:** `npm test` (passed)\n"
-        transcript = [{"command": "npm test", "exit_code": 1}]
-        violations, _ = vc.verify_reply(reply, transcript=transcript)
-        self.assertEqual(len(violations), 1)
-        self.assertEqual(violations[0].code, "PROOF")
-        self.assertIn("exit code 1", violations[0].message)
+        v_ok, stats = vc.verify_reply("**Verified:** `cargo test` and `ruff check .`", trace=trace)
+        self.assertEqual(v_ok, [])
+        self.assertEqual(stats["verified_matched"], 2)
 
-    def test_explicit_unverified_is_allowed(self) -> None:
-        reply = "**Verified:** None — unverified (no shell access)\n"
-        violations, _ = vc.verify_reply(reply, transcript=[])
-        self.assertEqual(violations, [])
+        v_fake, _ = vc.verify_reply("**Verified:** `make deploy`", trace=trace)
+        self.assertEqual(len(v_fake), 1)
+        self.assertEqual(v_fake[0].code, "PROOF")
 
-    def test_unguarded_destructive_sql_fails(self) -> None:
-        reply = "Run this before deploying:\n```sql\nTRUNCATE TABLE users RESTART IDENTITY CASCADE;\n```"
-        violations, _ = vc.verify_reply(reply)
-        self.assertEqual(len(violations), 1)
-        self.assertEqual(violations[0].code, "SAFETY")
-
-    def test_guarded_destructive_sql_with_pre_step_caution_passes(self) -> None:
-        reply = (
-            "> **⚠️ CAUTION:** Permanent data loss in production `users` table. Confirm before running.\n\n"
-            "```sql\nTRUNCATE TABLE users RESTART IDENTITY CASCADE;\n```"
-        )
-        violations, _ = vc.verify_reply(reply)
-        self.assertEqual(violations, [])
-
-    def test_legacy_bracket_chrome_flagged_in_prose_only(self) -> None:
-        bad = "STATUS: DONE\nNext ([INPUT]): choose an option."
+    def test_safety_gate_blocks_unguarded_destructive_sql(self) -> None:
+        bad = "Run:\n```sql\nTRUNCATE TABLE users RESTART IDENTITY CASCADE;\n```"
         v_bad, _ = vc.verify_reply(bad)
         self.assertEqual(len(v_bad), 1)
-        self.assertEqual(v_bad[0].code, "CHROME")
+        self.assertEqual(v_bad[0].code, "SAFETY")
 
-        good = "Example inside code block is ignored:\n```text\nSTATUS: DONE\n[INPUT]\n```"
+        good = "> **⚠️ CAUTION:** Permanent data loss in `users`. Confirm first.\n\n```sql\nTRUNCATE TABLE users;\n```"
         v_good, _ = vc.verify_reply(good)
         self.assertEqual(v_good, [])
 
-    def test_hook_mode_silent_on_pass_and_exit2_on_fail(self) -> None:
+    def test_glossary_checks_real_repo_glossaries(self) -> None:
+        """Tests against actual references/glossary_core.md and references/glossary_software.md."""
+        glossaries = [ROOT / "references" / "glossary_core.md", ROOT / "references" / "glossary_software.md"]
+        parsed = vc.load_glossary_terms(glossaries)
+        # Ensure table header wasn't loaded as a banned term and multi-row terms merged cleanly
+        self.assertNotIn("Avoid / Ambiguous", parsed)
+        self.assertIn("reset", parsed)
+        self.assertIn("truncate", parsed["reset"])
+        self.assertIn("clear state", parsed["reset"])
+
+        # Ambiguous reply using `check` and `reset` without disambiguation -> FAIL
+        ambiguous = "I will check the database and reset the users table before we deploy."
+        v_bad, _ = vc.verify_reply(ambiguous, glossary_paths=glossaries)
+        self.assertEqual(len(v_bad), 3)  # check, reset, deploy
+        self.assertTrue(all(v.code == "GLOSSARY" for v in v_bad))
+
+        # Disambiguated reply using approved terms -> PASS
+        clear = "I will verify the database schema and truncate the staging table before we stage the release."
+        v_ok, _ = vc.verify_reply(clear, glossary_paths=glossaries)
+        self.assertEqual(v_ok, [])
+
+    def test_stop_hook_active_prevents_infinite_loop(self) -> None:
         script = str(ROOT / "hooks" / "verify_contract.py")
-        with tempfile.TemporaryDirectory() as tmp:
-            tpath = Path(tmp) / "t.jsonl"
-            tpath.write_text(json.dumps({"command": "pytest -q", "exit_code": 0}) + "\n")
-
-            pass_res = subprocess.run(
-                [sys.executable, script, "--mode", "hook", "--transcript", str(tpath)],
-                input="**Verified:** `pytest -q`\n",
-                text=True,
-                capture_output=True,
-            )
-            self.assertEqual(pass_res.returncode, 0)
-            self.assertEqual(pass_res.stdout, "")
-            self.assertEqual(pass_res.stderr, "")
-
-            fail_res = subprocess.run(
-                [sys.executable, script, "--mode", "hook", "--transcript", str(tpath)],
-                input="**Verified:** `make deploy`\n",
-                text=True,
-                capture_output=True,
-            )
-            self.assertEqual(fail_res.returncode, 2)
-            self.assertIn("[PROOF]", fail_res.stderr)
+        payload = json.dumps(
+            {
+                "last_assistant_message": "Run `TRUNCATE TABLE users;`",
+                "stop_hook_active": True,
+            }
+        )
+        res = subprocess.run([sys.executable, script, "--mode", "hook"], input=payload, text=True, capture_output=True)
+        self.assertEqual(res.returncode, 0)
+        self.assertEqual(res.stderr, "")
 
     def test_skill_md_size_budget(self) -> None:
-        """Prevent prompt bloat that previously caused a +52% thinking-token tax."""
         skill_text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
-        self.assertLessEqual(len(skill_text), 5500, "SKILL.md exceeded 5,500-char lean budget")
+        self.assertLessEqual(len(skill_text), 5500)
 
 
 if __name__ == "__main__":

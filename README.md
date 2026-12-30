@@ -73,17 +73,19 @@ hermes skills install jatinmayekar/simplified-chat
 
 ## Deterministic Verification Hook
 
-Prompt rules are probabilistic; `hooks/verify_contract.py` adds a zero-dependency local check (proof-of-execution against tool transcripts, pre-step caution gates on destructive commands, legacy bracket chrome, and optional glossary drift).
+Prompt rules are probabilistic; `hooks/verify_contract.py` adds a zero-dependency local check against real agent tool-call traces (Claude Code `tool_use`/`tool_result` + MCP, OpenAI/Codex `function_call`, OpenTelemetry GenAI `execute_tool` spans), destructive-command caution gates, and domain glossaries.
 
 ```bash
 python3 hooks/verify_contract.py \
-  --reply bench/results_4way/suiteA_gemini-3.5-flash-lite_caveman.txt \
-  --mode cli
+  --reply reply.md \
+  --trace session.jsonl \
+  --glossary references/glossary_core.md \
+  --glossary references/glossary_software.md
 ```
 
-- **Hook mode (`--mode hook`):** Completely silent on PASS (exit 0); prints concise violations to `stderr` and exits 2 on FAIL so the agent fixes the reply before you see it.
-- **Measured on 89 real benchmark outputs (`bench/`):** 0.85 ms median latency (3.95 ms p99), **0.0% false positives** across all 13 clean v4.2 outputs, and **7/7 real catches** (unguarded `TRUNCATE TABLE`, unguarded `rm -rf`, and legacy `[INPUT]` chrome from pre-v4.2 drafts).
-- **CI gate:** `.github/workflows/verify.yml` runs `tests/test_verify_contract.py` (9 unit tests + `SKILL.md` size budget check) on every push and PR.
+- **Hook mode (`--mode hook`):** Reads Claude Code `Stop` hook stdin (`transcript_path`, `last_assistant_message`, `stop_hook_active`), stays silent on PASS (exit 0), and exits 2 with stderr feedback on FAIL so the agent fixes the reply before you see it.
+- **Measured on 89 real benchmark outputs (`bench/`):** 0.85 ms median latency (3.95 ms p99), **0.0% false positives** across all 13 clean v4.2 outputs, and caught unguarded `TRUNCATE TABLE` and `rm -rf` commands across historical runs.
+- **CI gate:** `.github/workflows/verify.yml` runs `tests/test_verify_contract.py` (trace parsing, safety gates, real glossary checks, Stop-hook loop guard, and `SKILL.md` size cap) on every push and PR.
 
 ---
 
