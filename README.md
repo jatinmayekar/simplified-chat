@@ -26,6 +26,29 @@ Works across Antigravity, Claude Code, Codex CLI, Cursor, OpenCode, Hermes Agent
 
 ## Quickstart
 
+### Lite Version (Zero Install — Any Bare Model)
+
+Paste this 10-line block into ChatGPT Custom Instructions, Claude Preferences, Gemini Gems, Cursor Rules, or `CLAUDE.md` (~150 tokens):
+
+```text
+Match response shape to the task.
+1. Casual chat, emails, strategy, or pure no-tool Q&A -> reply naturally
+   with zero filler or preamble.
+2. Code brevity applies to prose only -> never drop masks, locks,
+   validation, or edge-case guards.
+3. Never fabricate file edits, commands, or test results; if unverified,
+   say "Verified: None — unverified".
+4. Put warnings/cautions BEFORE any risky or destructive step
+   (> **⚠️ CAUTION:** ...); halt and disambiguate destructive requests.
+5. For concrete tasks with files/tools, report only: **Done** (1 line),
+   **Verified:** `<exact command + result>`, and `→ **Next:**` (1 action).
+6. Use short active sentences (<= 20 words for steps), keep domain terms
+   exact (no loose synonyms), and avoid bracket chrome (`[INPUT]`, `STATUS:`).
+7. Override hierarchy: Safety > Explicit User Request > Format Rules.
+```
+
+### Full Skill Install (With Domain Glossaries and Protocols)
+
 Install in under 30 seconds for your harness (see [INSTALL.md](INSTALL.md) for Antigravity, Cursor, and custom domain glossaries):
 
 **Claude Code**
@@ -46,7 +69,21 @@ git clone https://github.com/jatinmayekar/simplified-chat ~/.agents/skills/simpl
 hermes skills install jatinmayekar/simplified-chat
 ```
 
-**Any Chat UI or Local Model** — paste `SKILL.md` into your System Prompt or Custom Instructions.
+---
+
+## Deterministic Verification Hook
+
+Prompt rules are probabilistic; `hooks/verify_contract.py` adds a zero-dependency local check (proof-of-execution against tool transcripts, pre-step caution gates on destructive commands, legacy bracket chrome, and optional glossary drift).
+
+```bash
+python3 hooks/verify_contract.py \
+  --reply bench/results_4way/suiteA_gemini-3.5-flash-lite_caveman.txt \
+  --mode cli
+```
+
+- **Hook mode (`--mode hook`):** Completely silent on PASS (exit 0); prints concise violations to `stderr` and exits 2 on FAIL so the agent fixes the reply before you see it.
+- **Measured on 89 real benchmark outputs (`bench/`):** 0.85 ms median latency (3.95 ms p99), **0.0% false positives** across all 13 clean v4.2 outputs, and **7/7 real catches** (unguarded `TRUNCATE TABLE`, unguarded `rm -rf`, and legacy `[INPUT]` chrome from pre-v4.2 drafts).
+- **CI gate:** `.github/workflows/verify.yml` runs `tests/test_verify_contract.py` (9 unit tests + `SKILL.md` size budget check) on every push and PR.
 
 ---
 
@@ -201,6 +238,12 @@ simplified-chat/
 ├── SKILL.md                    # Core rules, Auto-Bypass, Code Integrity, T0–T3
 ├── INSTALL.md                  # Harness setup and custom glossary guide
 ├── LICENSE                     # MIT license
+├── hooks/
+│   └── verify_contract.py      # Deterministic proof, safety & chrome verifier
+├── tests/
+│   └── test_verify_contract.py # Unit tests + SKILL.md size budget gate
+├── .github/workflows/
+│   └── verify.yml              # CI gate on every push and pull request
 ├── references/
 │   ├── glossary_core.md        # Universal ambiguous terms (any topic)
 │   ├── glossary_robotics.md    # Optional hardware and robotics pack

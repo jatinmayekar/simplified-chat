@@ -1,0 +1,27 @@
+name: Verify Contract & Skill Budget
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run contract hook & skill budget unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Verify real corpus benchmark smoke check
+        run: |
+          python3 hooks/verify_contract.py \
+            --reply bench/results_4way/suiteA_gemini-3.5-flash-lite_caveman.txt \
+            --mode cli && exit 1 || echo "Expected FAIL caught on unguarded caveman SQL"
