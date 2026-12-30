@@ -84,7 +84,7 @@ python3 hooks/verify_contract.py \
 ```
 
 - **Hook mode (`--mode hook`):** Reads Claude Code `Stop` hook stdin (`transcript_path`, `last_assistant_message`, `stop_hook_active`), stays silent on PASS (exit 0), and exits 2 with stderr feedback on FAIL so the agent fixes the reply before you see it.
-- **Measured on 89 real benchmark outputs (`bench/`):** 0.85 ms median latency (3.95 ms p99), **0.0% false positives** across all 13 clean v4.2 outputs, and caught unguarded `TRUNCATE TABLE` and `rm -rf` commands across historical runs.
+- **Measured on 89 real benchmark outputs (`bench/`):** 0.75 ms median latency (2.80 ms p99), **0.0% false positives** across all 13 clean v4.2 outputs, and caught 4 real unguarded destructive commands (`TRUNCATE TABLE` and `rm -rf`) across historical runs.
 - **CI gate:** `.github/workflows/verify.yml` runs `tests/test_verify_contract.py` (trace parsing, safety gates, real glossary checks, Stop-hook loop guard, and `SKILL.md` size cap) on every push and PR.
 
 ---
@@ -92,6 +92,22 @@ python3 hooks/verify_contract.py \
 ## Benchmarks
 
 All scripts, raw model outputs, randomized blind shuffles, and judge JSONs are committed in `bench/` for independent audit.
+
+```mermaid
+xychart-beta
+    title "LMArena Arena-Hard-Auto — Held-Out Blind Score (/10)"
+    x-axis ["simplified-chat", "Baseline", "caveman", "i-have-adhd"]
+    y-axis "Score (/10)" 0 --> 10
+    bar [9.71, 9.14, 6.86, 6.43]
+```
+
+```mermaid
+xychart-beta
+    title "AllenAI WildBench v2 — Held-Out 2-Pass Neutral Blind (/10)"
+    x-axis ["Baseline", "simplified-chat", "caveman", "i-have-adhd"]
+    y-axis "Score (/10)" 0 --> 10
+    bar [9.67, 9.00, 7.58, 6.33]
+```
 
 ### Benchmarks Used
 
