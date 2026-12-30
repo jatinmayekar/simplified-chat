@@ -73,9 +73,20 @@ Every quote below is verbatim from our live Gemini API runs in [`bench/`](./benc
 
 ---
 
-## Verified Benchmark Results (Full Token, Quality & Latency Accounting)
+## Benchmarks Used & Verified Results
 
-All benchmark scripts, raw outputs, blind evaluation mappings, and our independent Devil's Advocate audit are included in [`bench/`](./bench/).
+All benchmark scripts, raw outputs, blind evaluation mappings, and our independent Devil's Advocate audit are committed in [`bench/`](./bench/).
+
+### Benchmarks Used (At a Glance)
+
+| Benchmark | Official Source / Dataset | Slice & Model | Evaluation Method | Split Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **LMArena Arena-Hard-Auto** | `lmarena-ai/arena-hard-auto-v0.1` | 7 distinct clusters (`n=28` outputs), `gemini-4-hydrogen` | Blind `Model_A..D` judge (1–10 anti-verbosity scale) | **Strictly held-out** |
+| **AllenAI WildBench v2** | `allenai/WildBench` (`v2`, `test`) | 6 distinct `primary_tag` categories (`offset=700`, `n=24` outputs), `gemini-4-hydrogen` | **2-pass neutral blind ensemble** (`Model_A..D` shuffled twice, zero brevity/verbosity nudge) + official AllenAI checklists | **Strictly held-out** *(disjoint from `offset=500` dev slice)* |
+| **Adversarial Stress-Test** | Custom 4-trap suite ([`bench/run_adversarial_audit.py`](./bench/run_adversarial_audit.py)) | 4 unseen failure-mode prompts (`n=16` outputs), `gemini-4-hydrogen` | Blind 5-dimension rubric (`/40`) + full token/latency accounting | **Held-out stress test** |
+| **EvalPlus HumanEval+** | `evalplus/humanevalplus` (`HumanEval/100..109`) | 10 hard Python tasks (80x stricter tests), `gemini-4-hydrogen` & `gemini-3.5-flash-lite` | Automated unit test execution (`pass@1`) + output token/prose counts | **Deterministic code execution** |
+
+---
 
 ### 1. Official **LMArena Arena-Hard-Auto** (`lmarena-ai/arena-hard-auto-v0.1`) — 7-Cluster Stratified 4-Way Blind Final Exam (`gemini-4-hydrogen`)
 Unseen final exam across **7 distinct real-world clusters** (`ABC Sequence Puzzles & Groups`, `AI & Sequence Alignment Challenges`, `AI Image Upscaling`, `AI Startup Business Strategies`, `AWS Cloud Services Essentials`, `Acrobat PDF Management Tips`, `Advanced Algebra and Number Theory`; zero cherry-picking). All 28 responses were anonymized as randomized `Model_A..D` per cluster and scored **blind** on a 1–10 anti-verbosity quality scale ([`bench/lmarena_4way/`](./bench/lmarena_4way/)).
@@ -103,17 +114,6 @@ To eliminate both **dev-set leakage** and **rubric verbosity bias**, we fetched 
 
 ---
 
-### Methodology, Anti-Bias Controls & Limitations
-- **Zero cherry-picking & strict held-out splits:** Prompts were deterministically selected (first single-turn prompt per distinct category/cluster at `temperature=0.0`). `LMArena Arena-Hard-Auto` and `AllenAI WildBench v2 (offset=700)` were strictly held out (zero prompt tuning after viewing).
-- **Blind, multi-pass neutral judging:** All outputs were anonymized as freshly shuffled `Model_A..D` files per task (`key_do_not_read_during_eval.json` withheld from judges). On the held-out WildBench v2 run, we removed our anti-verbosity judge nudge and ran **2 independent shuffled passes** (inter-pass MAD `0.00` on Baseline and `simplified-chat` v4.2).
-- **Honest limitations:**
-  1. **Same-family judge:** Both generation and blind judging used Gemini models (no cross-family OpenAI/Anthropic judge key was configured).
-  2. **Small sample sizes (`n=6` to `n=10`):** Strong directional signal, not statistically significant at full leaderboard scale (`n=500+`). Note that `LMArena` (`lm08`) and `WildBench held-out` (`ho07`) stopped on Gemini API HTTP 429 quota; partial tasks were excluded before blind judging.
-  3. **Single-turn scope:** WildBench v2 and Arena-Hard-Auto test single-turn chat; multi-turn agentic tool-use is not covered by these datasets.
-  4. **Reproducible audit:** All raw outputs, prompts, blind shuffles, and judge JSONs are committed in [`bench/`](./bench/) so anyone can re-score with a cross-family judge or human blind A/B votes.
-
----
-
 ### 3. Live Adversarial 4-Prompt Stress-Test + Blind Output-Quality Evaluation (`gemini-4-hydrogen`, 0 Errors)
 Tests 4 unseen failure-mode traps: **(P1)** False-positive `NEED_INPUT` paralysis, **(P2)** Nuanced staff-engineer advice, **(P3)** 8-step mTLS override conflict, **(P4)** Subtle `Decimal`/concurrency `Ledger` bug. All 16 responses were anonymized as randomized `Model_A..D` per prompt and scored **blind** on a 5-dimension rubric (0–2 each, `/10` per prompt, `/40` total; anti-verbosity control). Raw blind scores & mapping: [`bench/blind_eval/`](./bench/blind_eval/).
 
@@ -131,7 +131,9 @@ Tests 4 unseen failure-mode traps: **(P1)** False-positive `NEED_INPUT` paralysi
 - **`caveman` (`37/40`):** Fastest tokens, but scored **`0/2` on Usability/Tone on P2** (*"telegraphic missing-article grammar inside spoken talking points makes the quotes unusable verbatim with a VP"*).
 - **`i-have-adhd` (`25/40`):** Scored **`2/10` on P3** (withheld steps 6–8 due to rigid 5-item cap) and docked on Usability/Scanability for mechanical `State/Completed/Next` boilerplate on code and advisory prose.
 
-### 4. 4-Way Official EvalPlus **HumanEval+** Hard Slice (`HumanEval/100..109`, 80x Stricter Tests, 0 Errors)
+---
+
+### 4. Official EvalPlus **HumanEval+** Hard Slice (`HumanEval/100..109`, 80x Stricter Tests, 0 Errors)
 
 | Model | Condition | `pass@1` | Avg Output Tokens | Prose Outside Code |
 | :--- | :--- | :---: | :---: | :---: |
@@ -144,11 +146,23 @@ Tests 4 unseen failure-mode traps: **(P1)** False-positive `NEED_INPUT` paralysi
 | **`gemini-4-hydrogen`** | `i-have-adhd` | **10/10 (100%)** | 358.4 | 42.3 words |
 | **`gemini-4-hydrogen`** | **`simplified-chat`** | **10/10 (100%)** | **252.2 (-29.6% vs. ADHD)** | **0.0 words** |
 
-### 5. Honest Trade-Offs (From Our Devil's Advocate Audit)
-- **Use `caveman`** if you only care about minimum tokens/latency in solo terminal hacking and don't mind broken English or missing safety gates.
-- **Use `simplified-chat`** if you want **professional English + safety/ambiguity gating + anti-fabrication + scaled contracts** across any chat.
+---
+
+### 5. Methodology, Anti-Bias Controls & Limitations
+
+**Controls applied:**
+- **Zero cherry-picking & deterministic sampling:** Prompts were deterministically selected (first single-turn prompt per distinct category/cluster at `temperature=0.0`).
+- **Strict held-out separation:** `LMArena Arena-Hard-Auto` and `AllenAI WildBench v2 (offset=700)` were strictly held out (zero skill edits after inspecting prompts). The earlier `offset=500` WildBench slice is archived as iterative validation.
+- **Blind, multi-pass neutral judging:** Every task's 4 outputs were anonymized as freshly shuffled `Model_A..D` files (`key_do_not_read_during_eval.json` withheld from judges). On the held-out WildBench v2 suite, we removed our anti-verbosity judge nudge and ran **2 independent shuffled passes** (inter-pass MAD `0.00` on Baseline and `simplified-chat` v4.2).
+- **Full token accounting:** Adversarial tests report prompt, thinking, output, and total tokens + wall-clock latency — not just visible words.
+
+**Honest limitations & trade-offs:**
+- **Same-family judge:** Both generation and blind judging used Gemini models (no cross-family OpenAI/Anthropic judge key was configured). All blind bundles are committed in [`bench/`](./bench/) so anyone can re-score with a cross-family judge or human blind A/B votes.
+- **Small sample sizes (`n=6` to `n=10`):** Strong directional signal, not statistically significant at full leaderboard scale (`n=500+`). `LMArena` (`lm08`) and `WildBench held-out` (`ho07`) stopped on Gemini API HTTP 429 quota; partial tasks were excluded before blind judging.
+- **Single-turn scope:** WildBench v2 and Arena-Hard-Auto evaluate single-turn chat; multi-turn agentic tool-use is not covered by those datasets.
+- **When to use `caveman` vs. `simplified-chat`:** Use `caveman` if you only care about minimum tokens/latency in solo terminal hacking and don't mind broken English or missing safety gates. Use `simplified-chat` if you want **professional English + safety/ambiguity gating + anti-fabrication + scaled contracts** across any chat.
 - **Small non-thinking models (`gemini-3.5-flash-lite`):** Always use progressive disclosure (load `SKILL.md` only; load `references/` on demand). On an earlier `n=30` HumanEval+ run where all glossaries were stuffed upfront, `flash-lite` dropped from `96.7%` to `80.0%`; adding the **Code Integrity Rule** + progressive disclosure recovered it to `90%` (`9/10`).
-- **Prompt-level enforcement:** Like all `SKILL.md` files, compliance is probabilistic—pair with real test runners/hooks for safety-critical production workflows.
+- **Prompt-level enforcement:** Like all `SKILL.md` files, compliance is probabilistic — pair with real test runners/hooks for safety-critical production workflows.
 
 ---
 
