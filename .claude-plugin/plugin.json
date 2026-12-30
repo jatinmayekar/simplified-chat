@@ -1,0 +1,20 @@
+{
+  "name": "simplified-chat",
+  "version": "4.2.0",
+  "description": "ASD-STE100 aerospace technical English + locked domain glossaries + verified contracts to reduce cognitive debt in AI chats and long coding/agent runs. Auto-bypasses on casual chat.",
+  "author": {
+    "name": "Jatin Mayekar",
+    "url": "https://github.com/jatinmayekar"
+  },
+  "repository": "https://github.com/jatinmayekar/simplified-chat",
+  "license": "MIT",
+  "keywords": [
+    "simplified-technical-english",
+    "asd-ste100",
+    "concise",
+    "verification",
+    "cognitive-debt",
+    "glossary",
+    "agents"
+  ]
+}

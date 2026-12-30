@@ -138,6 +138,17 @@ class TestVerifyContract(unittest.TestCase):
         skill_text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
         self.assertLessEqual(len(skill_text), 5500)
 
+    def test_plugin_manifests_and_skill_sync(self) -> None:
+        for rel in ("plugin.json", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
+            data = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+            self.assertEqual(data["name"], "simplified-chat")
+            self.assertEqual(data["version"], "4.2.0")
+        self.assertEqual(
+            (ROOT / "SKILL.md").read_text(encoding="utf-8"),
+            (ROOT / "skills" / "simplified-chat" / "SKILL.md").read_text(encoding="utf-8"),
+            "skills/simplified-chat/SKILL.md drifted from root SKILL.md",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

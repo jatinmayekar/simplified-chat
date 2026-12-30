@@ -1,0 +1,9 @@
+{
+  "name": "simplified-chat",
+  "version": "4.2.0",
+  "description": "Reduce cognitive debt in ChatGPT and Codex conversations using ASD-STE100 aerospace technical English, locked domain glossaries, pre-step hazard callouts, and verified contracts.",
+  "homepage": "https://github.com/jatinmayekar/simplified-chat",
+  "repository": "https://github.com/jatinmayekar/simplified-chat",
+  "license": "MIT",
+  "skills": "skills"
+}
