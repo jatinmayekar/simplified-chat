@@ -1,0 +1,5 @@
+{"name": "execute_tool", "status": {"code": "OK"}, "attributes": {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "cd", "gen_ai.tool.call.id": "toolu_1", "gen_ai.tool.call.arguments": "cd(folder='tmp')"}}
+{"name": "execute_tool", "status": {"code": "OK"}, "attributes": {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "ls", "gen_ai.tool.call.id": "toolu_2", "gen_ai.tool.call.arguments": "ls(a=True)"}}
+{"name": "execute_tool", "status": {"code": "OK"}, "attributes": {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "cat", "gen_ai.tool.call.id": "toolu_3", "gen_ai.tool.call.arguments": "cat(file_name='file3.txt')"}}
+{"name": "execute_tool", "status": {"code": "OK"}, "attributes": {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "touch", "gen_ai.tool.call.id": "toolu_4", "gen_ai.tool.call.arguments": "touch(file_name='file3.docx')"}}
+{"name": "execute_tool", "status": {"code": "OK"}, "attributes": {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "echo", "gen_ai.tool.call.id": "toolu_5", "gen_ai.tool.call.arguments": "echo(content='Nothing important here. Yet another line.',file_name='file3.docx')"}}

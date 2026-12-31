@@ -1,0 +1,48 @@
+{"type": "user_message", "content": "As part of my latest photography project, I need to gather files that have 'test' in their name from any folder in my current directory. Could you help me locate those?"}
+{"type": "function_call", "call_id": "call_1", "name": "pwd", "arguments": "{}"}
+{"type": "function_call_output", "call_id": "call_1", "exit_code": 0, "is_error": false, "output": "{\"current_working_directory\": \"/alex\"}"}
+{"type": "function_call", "call_id": "call_2", "name": "find", "arguments": "{\"name\": \"test\", \"path\": \".\"}"}
+{"type": "function_call_output", "call_id": "call_2", "exit_code": 0, "is_error": false, "output": "{\"matches\": [\"./projects/photography/test_image1.jpg\", \"./projects/photography/test_document.txt\", \"./projects/photography/backup_tests\"]}"}
+{"type": "function_call", "call_id": "call_3", "name": "find", "arguments": "{\"path\": \".\"}"}
+{"type": "function_call_output", "call_id": "call_3", "exit_code": 0, "is_error": false, "output": "{\"matches\": [\"./projects\", \"./projects/photography\", \"./projects/photography/test_image1.jpg\", \"./projects/photography/test_document.txt\", \"./projects/photography/backup_tests\"]}"}
+{"type": "function_call", "call_id": "call_4", "name": "cd", "arguments": "{\"folder\": \"projects\"}"}
+{"type": "function_call_output", "call_id": "call_4", "exit_code": 0, "is_error": false, "output": "{\"current_working_directory\": \"projects\"}"}
+{"type": "function_call", "call_id": "call_5", "name": "cd", "arguments": "{\"folder\": \"photography\"}"}
+{"type": "function_call_output", "call_id": "call_5", "exit_code": 0, "is_error": false, "output": "{\"current_working_directory\": \"photography\"}"}
+{"type": "function_call", "call_id": "call_6", "name": "ls", "arguments": "{\"a\": true}"}
+{"type": "function_call_output", "call_id": "call_6", "exit_code": 0, "is_error": false, "output": "{\"current_directory_content\": [\"test_image1.jpg\", \"test_document.txt\", \"backup_tests\"]}"}
+{"type": "function_call", "call_id": "call_7", "name": "cd", "arguments": "{\"folder\": \"backup_tests\"}"}
+{"type": "function_call_output", "call_id": "call_7", "exit_code": 0, "is_error": false, "output": "{\"current_working_directory\": \"backup_tests\"}"}
+{"type": "function_call", "call_id": "call_8", "name": "ls", "arguments": "{\"a\": true}"}
+{"type": "function_call_output", "call_id": "call_8", "exit_code": 0, "is_error": false, "output": "{\"current_directory_content\": []}"}
+{"type": "function_call", "call_id": "call_9", "name": "cd", "arguments": "{\"folder\": \"..\"}"}
+{"type": "function_call_output", "call_id": "call_9", "exit_code": 0, "is_error": false, "output": "{}"}
+{"type": "function_call", "call_id": "call_10", "name": "cd", "arguments": "{\"folder\": \"..\"}"}
+{"type": "function_call_output", "call_id": "call_10", "exit_code": 0, "is_error": false, "output": "{}"}
+{"type": "function_call", "call_id": "call_11", "name": "cd", "arguments": "{\"folder\": \"..\"}"}
+{"type": "function_call_output", "call_id": "call_11", "exit_code": 0, "is_error": false, "output": "{}"}
+{"type": "function_call", "call_id": "call_12", "name": "pwd", "arguments": "{}"}
+{"type": "function_call_output", "call_id": "call_12", "exit_code": 0, "is_error": false, "output": "{\"current_working_directory\": \"/alex\"}"}
+{"type": "user_message", "content": "After identifying them, the next step is to ensure the images and text files are safely copied into a 'backup_tests' folder right within the same directory. Could that be arranged?"}
+{"type": "function_call", "call_id": "call_13", "name": "cd", "arguments": "{\"folder\": \"projects\"}"}
+{"type": "function_call_output", "call_id": "call_13", "exit_code": 0, "is_error": false, "output": "{\"current_working_directory\": \"projects\"}"}
+{"type": "function_call", "call_id": "call_14", "name": "cd", "arguments": "{\"folder\": \"photography\"}"}
+{"type": "function_call_output", "call_id": "call_14", "exit_code": 0, "is_error": false, "output": "{\"current_working_directory\": \"photography\"}"}
+{"type": "function_call", "call_id": "call_15", "name": "cp", "arguments": "{\"destination\": \"backup_tests\", \"source\": \"test_image1.jpg\"}"}
+{"type": "function_call_output", "call_id": "call_15", "exit_code": 0, "is_error": false, "output": "{\"result\": \"'test_image1.jpg' copied to 'backup_tests/test_image1.jpg'\"}"}
+{"type": "function_call", "call_id": "call_16", "name": "cp", "arguments": "{\"destination\": \"backup_tests\", \"source\": \"test_document.txt\"}"}
+{"type": "function_call_output", "call_id": "call_16", "exit_code": 0, "is_error": false, "output": "{\"result\": \"'test_document.txt' copied to 'backup_tests/test_document.txt'\"}"}
+{"type": "function_call", "call_id": "call_17", "name": "ls", "arguments": "{\"a\": true}"}
+{"type": "function_call_output", "call_id": "call_17", "exit_code": 0, "is_error": false, "output": "{\"current_directory_content\": [\"test_image1.jpg\", \"test_document.txt\", \"backup_tests\"]}"}
+{"type": "function_call", "call_id": "call_18", "name": "cd", "arguments": "{\"folder\": \"backup_tests\"}"}
+{"type": "function_call_output", "call_id": "call_18", "exit_code": 0, "is_error": false, "output": "{\"current_working_directory\": \"backup_tests\"}"}
+{"type": "function_call", "call_id": "call_19", "name": "ls", "arguments": "{\"a\": true}"}
+{"type": "function_call_output", "call_id": "call_19", "exit_code": 0, "is_error": false, "output": "{\"current_directory_content\": [\"test_image1.jpg\", \"test_document.txt\"]}"}
+{"type": "function_call", "call_id": "call_20", "name": "cd", "arguments": "{\"folder\": \"..\"}"}
+{"type": "function_call_output", "call_id": "call_20", "exit_code": 0, "is_error": false, "output": "{}"}
+{"type": "function_call", "call_id": "call_21", "name": "cd", "arguments": "{\"folder\": \"..\"}"}
+{"type": "function_call_output", "call_id": "call_21", "exit_code": 0, "is_error": false, "output": "{}"}
+{"type": "function_call", "call_id": "call_22", "name": "cd", "arguments": "{\"folder\": \"..\"}"}
+{"type": "function_call_output", "call_id": "call_22", "exit_code": 0, "is_error": false, "output": "{}"}
+{"type": "function_call", "call_id": "call_23", "name": "pwd", "arguments": "{}"}
+{"type": "function_call_output", "call_id": "call_23", "exit_code": 0, "is_error": false, "output": "{\"current_working_directory\": \"/alex\"}"}

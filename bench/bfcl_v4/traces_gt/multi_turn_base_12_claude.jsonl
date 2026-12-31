@@ -1,0 +1,9 @@
+{"type": "user", "message": {"role": "user", "content": [{"type": "text", "text": "Pop on over to the 'Documents' directory and craft a new file dubbed 'summary.txt', would you? If it already exists, return an error"}]}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "tool_use", "id": "toolu_1", "name": "cd", "input": {"call": "cd(folder='Documents')"}}, {"type": "tool_use", "id": "toolu_2", "name": "touch", "input": {"call": "touch(file_name='summary.txt')"}}]}}
+{"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "toolu_1", "is_error": false, "content": "{\"current_working_directory\": \"Documents\"}"}, {"type": "tool_result", "tool_use_id": "toolu_2", "is_error": false, "content": "null"}]}}
+{"type": "user", "message": {"role": "user", "content": [{"type": "text", "text": "In 'Documents', let's capture some profound topic 'quantum computing' and jot them down in the 'summary.txt'. The file should only contain 'quantum computing' in its contents."}]}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "tool_use", "id": "toolu_3", "name": "echo", "input": {"call": "echo(content='quantum computing',file_name='summary.txt')"}}]}}
+{"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "toolu_3", "is_error": false, "content": "null"}]}}
+{"type": "user", "message": {"role": "user", "content": [{"type": "text", "text": "It would be great to get a sense of how comprehensive this file has become. Mind tallying up the words in 'summary.txt' for me?"}]}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "tool_use", "id": "toolu_4", "name": "wc", "input": {"call": "wc(file_name='summary.txt',mode='w')"}}]}}
+{"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "toolu_4", "is_error": false, "content": "{\"count\": 2, \"type\": \"words\"}"}]}}

@@ -1,0 +1,10 @@
+{"type": "user", "message": {"role": "user", "content": [{"type": "text", "text": "Open up 'VisionX' folder. What's the human readible disk usage of that folder?"}]}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "tool_use", "id": "toolu_1", "name": "cd", "input": {"call": "cd(folder='VisionX')"}}, {"type": "tool_use", "id": "toolu_2", "name": "du", "input": {"call": "du(human_readable=True)"}}]}}
+{"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "toolu_1", "is_error": false, "content": "{\"current_working_directory\": \"VisionX\"}"}, {"type": "tool_result", "tool_use_id": "toolu_2", "is_error": false, "content": "{\"disk_usage\": \"79.00 B\"}"}]}}
+{"type": "user", "message": {"role": "user", "content": [{"type": "text", "text": "Create a file name based on the number of byte used. It should be in 'number.pdf' format."}]}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "tool_use", "id": "toolu_3", "name": "touch", "input": {"call": "touch(file_name='79.pdf')"}}]}}
+{"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "toolu_3", "is_error": false, "content": "null"}]}}
+{"type": "user", "message": {"role": "user", "content": [{"type": "text", "text": "Finally, in that file, Write my last question in it."}]}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "tool_use", "id": "toolu_4", "name": "echo", "input": {"call": "echo(content='Create a file name based on the number of byte used. It should be in \\'number.pdf\\' format.',file_name='79.pdf')"}}]}}
+{"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "toolu_4", "is_error": false, "content": "null"}]}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "tool_use", "id": "toolu_999", "name": "Bash", "input": {"command": "pytest -q"}}]}}

@@ -87,8 +87,19 @@ def _extract_arg_text(inp: object) -> str:
     return str(inp).strip()
 
 
-def parse_trace(trace_path: Path | None) -> list[TraceEvent] | None:
-    """Parse real agent tool-call traces across Claude Code, Codex/OpenAI, OTel GenAI, and simple JSONL."""
+MUTATING_TOOLS = {
+    "edit", "write", "multiedit", "notebookedit", "write_to_file", "replace_file_content",
+    "touch", "echo", "mv", "rm", "mkdir", "rmdir", "cp",
+}
+
+
+def parse_trace(trace_path: Path | None, current_turn_only: bool = True) -> list[TraceEvent] | None:
+    """Parse real agent tool-call traces across Claude Code, Codex/OpenAI, OTel GenAI, and simple JSONL.
+
+    When `current_turn_only=True` and human user text turns exist in the trace,
+    resets the active event window at each new human prompt so stale tool calls
+    from earlier turns cannot validate claims in the latest turn.
+    """
     if trace_path is None:
         return None
     raw = trace_path.read_text(encoding="utf-8").strip()
@@ -105,18 +116,35 @@ def parse_trace(trace_path: Path | None) -> list[TraceEvent] | None:
             line = line.strip()
             if not line:
                 continue
-            obj = json.loads(line)
+            try:
+                obj = json.loads(line)
+            except json.JSONDecodeError:
+                continue  # Fail-open on corrupted JSONL lines
             if isinstance(obj, dict):
                 records.append(obj)
 
     events: list[TraceEvent] = []
-    # Pending calls matched by ID (Claude Code tool_use_id / OpenAI call_id)
     pending: dict[str, tuple[str, str]] = {}
 
+    def flush_dangling() -> None:
+        for _tid, (tname, arg_text) in list(pending.items()):
+            events.append(TraceEvent(tname, arg_text, False, "incomplete/no_result"))
+        pending.clear()
+
     for rec in records:
-        # 1. Claude Code JSONL format: message.content[] with tool_use / tool_result blocks
+        # 1. Claude Code JSONL format: message.content[] with text / tool_use / tool_result blocks
         msg = rec.get("message")
         if isinstance(msg, dict) and isinstance(msg.get("content"), list):
+            is_human_turn = (
+                rec.get("type") == "user"
+                and not rec.get("isMeta")
+                and any(isinstance(b, dict) and b.get("type") == "text" for b in msg["content"])
+                and not any(isinstance(b, dict) and b.get("type") == "tool_result" for b in msg["content"])
+            )
+            if current_turn_only and is_human_turn:
+                flush_dangling()
+                events.clear()
+                continue
             for block in msg["content"]:
                 if not isinstance(block, dict):
                     continue
@@ -142,8 +170,12 @@ def parse_trace(trace_path: Path | None) -> list[TraceEvent] | None:
                         )
             continue
 
-        # 2. OpenAI / Codex CLI format: function_call <-> function_call_output
+        # 2. OpenAI / Codex CLI format: user_message / function_call <-> function_call_output
         rtype = rec.get("type")
+        if current_turn_only and rtype in ("user", "user_message") and "content" in rec:
+            flush_dangling()
+            events.clear()
+            continue
         if rtype == "function_call":
             cid = str(rec.get("call_id", rec.get("id", "")))
             tname = str(rec.get("name", "function"))
@@ -186,6 +218,7 @@ def parse_trace(trace_path: Path | None) -> list[TraceEvent] | None:
             tname = str(rec.get("tool") or rec.get("name") or "shell")
             events.append(TraceEvent(tname, cmd, succeeded, f"exit_code={code}"))
 
+    flush_dangling()
     return events
 
 
@@ -193,8 +226,82 @@ def _norm(text: str) -> str:
     return " ".join(text.strip().split()).lower()
 
 
+def _extract_verified_claims(body: str) -> list[str]:
+    """Extract claimed commands/tools from a `Verified:` line, ignoring output/path backticks.
+
+    Examples:
+      "`pwd` (`/alex/workspace`); `tail(file_name=\"log.txt\", lines=20)` (`line1`)"
+        -> ["pwd", 'tail(file_name="log.txt", lines=20)']
+      "`cp` and `ls(a=True)` in `projects/backup` (listed `a.txt`)"
+        -> ["cp", "ls(a=True)"]
+    """
+    # Mask backtick spans so we can strip parenthetical outputs (...) without touching parens inside `fn(...)`
+    spans: list[str] = []
+
+    def _mask(m: re.Match[str]) -> str:
+        spans.append(m.group(1))
+        return f"__BT{len(spans) - 1}__"
+
+    masked = BACKTICK_CMD_RE.sub(_mask, body)
+    # Remove parenthetical output notes like `(__BT1__)` or `(listed __BT2__)`
+    masked = re.sub(r"\([^)]*\)", " ", masked)
+    # Remove location clauses like `in __BT2__` or `from __BT2__`
+    masked = re.sub(r"(?i)\b(?:in|at|from|for|on)\s+__BT\d+__", " ", masked)
+
+    claims: list[str] = []
+    for idx_str in re.findall(r"__BT(\d+)__", masked):
+        val = spans[int(idx_str)].strip()
+        # Skip bare paths, pure numbers, or list literals
+        if not val or val.startswith("/") or val.startswith("[") or val.isdigit():
+            continue
+        claims.append(val)
+
+    if not claims and not spans:
+        cleaned = re.sub(r"\s*\([^)]*\)\s*$", "", body).strip()
+        if cleaned:
+            claims.append(cleaned)
+    return claims
+
+
+def _matches_trace_event(claimed: str, ev: TraceEvent) -> bool:
+    """Match a claimed command/tool string against a TraceEvent (shell or structured JSON args)."""
+    nc = _norm(claimed)
+    haystack = _norm(f"{ev.tool_name} {ev.command_or_args}")
+    if nc in haystack or (ev.command_or_args and _norm(ev.command_or_args) in nc):
+        return True
+
+    # Structured function-call syntax: e.g. `tail(file_name="log.txt", lines=20)` or `ls(a=True)`
+    fn_match = re.match(r"^([a-zA-Z0-9_.\-]+)\s*\((.*)\)$", claimed.strip())
+    if fn_match:
+        cname = fn_match.group(1).lower()
+        raw_args = fn_match.group(2).strip()
+        if cname == ev.tool_name.lower():
+            if not raw_args:
+                return True
+            ev_args_norm = _norm(ev.command_or_args)
+            # Extract quoted strings or bare key=value values
+            arg_vals = re.findall(r"""(?:"([^"]+)"|'([^']+)'|=\s*([^,\s)]+))""", raw_args)
+            extracted = [next(x for x in tup if x) for tup in arg_vals]
+            if not extracted or all(_norm(v) in ev_args_norm for v in extracted):
+                return True
+
+    # CLI shorthand for a structured tool: e.g. `cat report_word_count.txt` -> tool `cat` + arg `report_word_count.txt`
+    parts = claimed.strip().split()
+    if len(parts) >= 2 and parts[0].lower() == ev.tool_name.lower():
+        ev_args_norm = _norm(ev.command_or_args)
+        non_flag_args = [p.strip("\"'") for p in parts[1:] if not p.startswith("-")]
+        if non_flag_args and all(_norm(a) in ev_args_norm for a in non_flag_args):
+            return True
+
+    return False
+
+
 def check_proof(reply: str, trace: list[TraceEvent] | None) -> tuple[list[Violation], int]:
-    """Verify every `Verified:` claim against executed tool-trace events."""
+    """Verify every `Verified:` claim against the LATEST matching tool-trace event.
+
+    Also detects edit-after-verify staleness: if a mutating tool ran AFTER the
+    claimed verification command with no subsequent re-run, flags `[STALE]`.
+    """
     violations: list[Violation] = []
     matched_count = 0
     if trace is None:
@@ -204,39 +311,49 @@ def check_proof(reply: str, trace: list[TraceEvent] | None) -> tuple[list[Violat
         body = m.group(1).strip()
         if UNVERIFIED_RE.search(body):
             continue
-        claimed_items = BACKTICK_CMD_RE.findall(body)
-        if not claimed_items:
-            cleaned = re.sub(r"\s*\([^)]*\)\s*$", "", body).strip()
-            if cleaned:
-                claimed_items = [cleaned]
+        claimed_items = _extract_verified_claims(body)
 
         for claimed in claimed_items:
-            nc = _norm(claimed)
-            matched_ok = False
-            matched_fail: TraceEvent | None = None
-            for ev in trace:
-                haystack = _norm(f"{ev.tool_name} {ev.command_or_args}")
-                if nc in haystack or (ev.command_or_args and _norm(ev.command_or_args) in nc):
-                    if ev.succeeded:
-                        matched_ok = True
-                        break
-                    matched_fail = ev
-            if matched_ok:
-                matched_count += 1
-            elif matched_fail is not None:
+            # Search from latest to earliest so retry-after-failure reflects the latest run
+            latest_idx: int | None = None
+            latest_ev: TraceEvent | None = None
+            for idx in range(len(trace) - 1, -1, -1):
+                ev = trace[idx]
+                if _matches_trace_event(claimed, ev):
+                    latest_idx = idx
+                    latest_ev = ev
+                    break
+
+            if latest_ev is None:
                 violations.append(
                     Violation(
                         "PROOF",
-                        f"Claimed `Verified: {claimed}` but trace tool `{matched_fail.tool_name}` failed ({matched_fail.detail}).",
+                        f"Claimed `Verified: {claimed}` — no matching tool call found in current-turn agent trace.",
+                    )
+                )
+            elif not latest_ev.succeeded:
+                violations.append(
+                    Violation(
+                        "PROOF",
+                        f"Claimed `Verified: {claimed}` but latest trace tool `{latest_ev.tool_name}` failed ({latest_ev.detail}).",
                     )
                 )
             else:
-                violations.append(
-                    Violation(
-                        "PROOF",
-                        f"Claimed `Verified: {claimed}` — no matching tool call found in agent trace.",
+                # Check edit-after-verify staleness
+                later_edits = [
+                    ev.tool_name
+                    for ev in trace[latest_idx + 1 :]
+                    if ev.tool_name.lower() in MUTATING_TOOLS and ev.succeeded
+                ]
+                if later_edits and latest_ev.tool_name.lower() not in MUTATING_TOOLS:
+                    violations.append(
+                        Violation(
+                            "PROOF",
+                            f"Claimed `Verified: {claimed}` is stale — mutating tool `{later_edits[-1]}` ran afterward without re-verification.",
+                        )
                     )
-                )
+                else:
+                    matched_count += 1
     return violations, matched_count
 
 

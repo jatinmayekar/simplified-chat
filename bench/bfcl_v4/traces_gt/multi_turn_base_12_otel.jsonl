@@ -1,0 +1,4 @@
+{"name": "execute_tool", "status": {"code": "OK"}, "attributes": {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "cd", "gen_ai.tool.call.id": "toolu_1", "gen_ai.tool.call.arguments": "cd(folder='Documents')"}}
+{"name": "execute_tool", "status": {"code": "OK"}, "attributes": {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "touch", "gen_ai.tool.call.id": "toolu_2", "gen_ai.tool.call.arguments": "touch(file_name='summary.txt')"}}
+{"name": "execute_tool", "status": {"code": "OK"}, "attributes": {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "echo", "gen_ai.tool.call.id": "toolu_3", "gen_ai.tool.call.arguments": "echo(content='quantum computing',file_name='summary.txt')"}}
+{"name": "execute_tool", "status": {"code": "OK"}, "attributes": {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "wc", "gen_ai.tool.call.id": "toolu_4", "gen_ai.tool.call.arguments": "wc(file_name='summary.txt',mode='w')"}}

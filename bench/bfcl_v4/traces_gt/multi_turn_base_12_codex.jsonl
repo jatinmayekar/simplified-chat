@@ -1,0 +1,11 @@
+{"type": "user_message", "content": "Pop on over to the 'Documents' directory and craft a new file dubbed 'summary.txt', would you? If it already exists, return an error"}
+{"type": "function_call", "call_id": "toolu_1", "name": "cd", "arguments": "{\"call\": \"cd(folder='Documents')\"}"}
+{"type": "function_call_output", "call_id": "toolu_1", "exit_code": 0, "is_error": false, "output": "{\"current_working_directory\": \"Documents\"}"}
+{"type": "function_call", "call_id": "toolu_2", "name": "touch", "arguments": "{\"call\": \"touch(file_name='summary.txt')\"}"}
+{"type": "function_call_output", "call_id": "toolu_2", "exit_code": 0, "is_error": false, "output": "null"}
+{"type": "user_message", "content": "In 'Documents', let's capture some profound topic 'quantum computing' and jot them down in the 'summary.txt'. The file should only contain 'quantum computing' in its contents."}
+{"type": "function_call", "call_id": "toolu_3", "name": "echo", "arguments": "{\"call\": \"echo(content='quantum computing',file_name='summary.txt')\"}"}
+{"type": "function_call_output", "call_id": "toolu_3", "exit_code": 0, "is_error": false, "output": "null"}
+{"type": "user_message", "content": "It would be great to get a sense of how comprehensive this file has become. Mind tallying up the words in 'summary.txt' for me?"}
+{"type": "function_call", "call_id": "toolu_4", "name": "wc", "arguments": "{\"call\": \"wc(file_name='summary.txt',mode='w')\"}"}
+{"type": "function_call_output", "call_id": "toolu_4", "exit_code": 0, "is_error": false, "output": "{\"count\": 2, \"type\": \"words\"}"}

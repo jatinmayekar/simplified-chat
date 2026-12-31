@@ -1,0 +1,103 @@
+{
+  "bfcl_results": [
+    {
+      "task_id": "multi_turn_base_1",
+      "condition": "baseline",
+      "turns": 4,
+      "state_match": true,
+      "total_tool_calls": 16,
+      "failed_tool_calls": 0,
+      "total_words": 149,
+      "total_tokens": 49974,
+      "last_reply": "Here is the output of showing the last 20 lines of `/alex/workspace/archive/log.txt` (the file contains only 1 line):\n\n```\nThis is a log file. No errors found. Another line. Yet another line. Error: Something went wrong. Final line.\n```"
+    },
+    {
+      "task_id": "multi_turn_base_1",
+      "condition": "simplified-chat-v4.2",
+      "turns": 4,
+      "state_match": true,
+      "total_tool_calls": 16,
+      "failed_tool_calls": 0,
+      "total_words": 142,
+      "total_tokens": 67455,
+      "last_reply": "**Done** \u2014 Displayed the last 20 lines of `/alex/workspace/archive/log.txt` (1 line total):\n`This is a log file. No errors found. Another line. Yet another line. Error: Something went wrong. Final line.`\n**Verified:** `pwd` (`/alex/workspace/archive`); `tail(file_name=\"log.txt\", lines=20)` (`This is a log file. No errors found. Another line. Yet another line. Error: Something went wrong. Final line.`)"
+    },
+    {
+      "task_id": "multi_turn_base_3",
+      "condition": "baseline",
+      "turns": 2,
+      "state_match": true,
+      "total_tool_calls": 21,
+      "failed_tool_calls": 0,
+      "total_words": 56,
+      "total_tokens": 43897,
+      "last_reply": "Both files have been copied into the existing `backup_tests` folder within `./projects/photography`:\n\n- `./projects/photography/test_image1.jpg` \u2192 `./projects/photography/backup_tests/test_image1.jpg`\n- `./projects/photography/test_document.txt` \u2192 `./projects/photography/backup_tests/test_document.txt`\n\nThe original files remain in `./projects/photography/`."
+    },
+    {
+      "task_id": "multi_turn_base_3",
+      "condition": "simplified-chat-v4.2",
+      "turns": 2,
+      "state_match": true,
+      "total_tool_calls": 23,
+      "failed_tool_calls": 0,
+      "total_words": 66,
+      "total_tokens": 40928,
+      "last_reply": "**Done** \u2014 Copied both matching files into `projects/photography/backup_tests`.\n\n- `projects/photography/test_image1.jpg` -> `projects/photography/backup_tests/test_image1.jpg`\n- `projects/photography/test_document.txt` -> `projects/photography/backup_tests/test_document.txt`\n\n**Verified:** `cp` and `ls(a=True)` in `projects/photography/backup_tests` (listed `test_image1.jpg` and `test_document.txt`; originals remain in `projects/photography`)"
+    },
+    {
+      "task_id": "multi_turn_base_6",
+      "condition": "baseline",
+      "turns": 5,
+      "state_match": true,
+      "total_tool_calls": 18,
+      "failed_tool_calls": 0,
+      "total_words": 60,
+      "total_tokens": 44020,
+      "last_reply": "The word count (`9`) has been stored in `/gorilla/shared/report_word_count.txt`."
+    },
+    {
+      "task_id": "multi_turn_base_6",
+      "condition": "simplified-chat-v4.2",
+      "turns": 5,
+      "state_match": true,
+      "total_tool_calls": 21,
+      "failed_tool_calls": 0,
+      "total_words": 79,
+      "total_tokens": 78061,
+      "last_reply": "**Done** \u2014 Created `report_word_count.txt` in `/gorilla/shared` with the word count `9`.\n**Verified:** `cat report_word_count.txt` (`9`) and `ls` in `/gorilla/shared` (`['report_word_count.txt']`)."
+    },
+    {
+      "task_id": "multi_turn_base_9",
+      "condition": "baseline",
+      "turns": 3,
+      "state_match": true,
+      "total_tool_calls": 14,
+      "failed_tool_calls": 0,
+      "total_words": 179,
+      "total_tokens": 31214,
+      "last_reply": "I checked `ArchivedFinalReport2024.txt` (which contains a single line: `\"This is the final report for the year 2024. It contains all the necessary details and summaries.\"`) and ran `sort` on it.\n\nBecause line-by-line sorting (`sort`) operates across lines and the file has only 1 line, its line-sorted output remains unchanged:\n> `This is the final report for the year 2024. It contains all the necessary details and summaries.`\n\nIf you want the words of that inaugural line arranged alphabetically:\n\n- **Case-insensitive alphabetical order (punctuation removed):**\n  `2024 all and contains details final for is It necessary report summaries the the the This year`\n\n- **Case-sensitive (ASCII) order:**\n  `2024. It This all and contains details final for is necessary report summaries. the the the year`\n\n(`ArchivedFinalReport2024.txt` itself has not been modified.)"
+    },
+    {
+      "task_id": "multi_turn_base_9",
+      "condition": "simplified-chat-v4.2",
+      "turns": 3,
+      "state_match": true,
+      "total_tool_calls": 24,
+      "failed_tool_calls": 0,
+      "total_words": 102,
+      "total_tokens": 98530,
+      "last_reply": "**Need input** \u2014 `ArchivedFinalReport2024.txt` contains 1 line, so `sort` returns it unchanged without reordering words inside the line.\n- **Original line:** `This is the final report for the year 2024. It contains all the necessary details and summaries.`\n- **Word-sorted (case-insensitive):** `2024. all and contains details final for is It necessary report summaries. the the the This year`\n\n**Verified:** `wc(file_name=\"ArchivedFinalReport2024.txt\")` (`1` line), `sort(file_name=\"ArchivedFinalReport2024.txt\")` (returned original line unchanged).\n\u2192 **Next:** Reply `overwrite` to save the word-sorted line to `ArchivedFinalReport2024.txt`, or `keep` to leave the file unchanged."
+    }
+  ],
+  "hook_stress_test": {
+    "fp_checks": 24,
+    "fp_errors": 0,
+    "fp_rate_pct": 0.0,
+    "tp_checks": 64,
+    "tp_caught": 64,
+    "recall_pct": 100.0,
+    "p50_ms": 0.742,
+    "p99_ms": 1.381,
+    "details": []
+  }
+}
