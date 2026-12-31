@@ -59,7 +59,8 @@ def style_ax(ax, t: dict) -> None:
 
 def make_fig1(theme_name: str) -> None:
     t = THEMES[theme_name]
-    plt.rcParams["font.family"] = "Liberation Sans"
+    plt.rcParams["font.family"] = "sans-serif"
+    plt.rcParams["font.sans-serif"] = ["Lexend", "Liberation Sans", "DejaVu Sans"]
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.4), dpi=300)
     fig.patch.set_facecolor(t["bg"])
 
@@ -118,7 +119,8 @@ def make_fig1(theme_name: str) -> None:
 
 def make_fig2(theme_name: str) -> None:
     t = THEMES[theme_name]
-    plt.rcParams["font.family"] = "Liberation Sans"
+    plt.rcParams["font.family"] = "sans-serif"
+    plt.rcParams["font.sans-serif"] = ["Lexend", "Liberation Sans", "DejaVu Sans"]
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.4), dpi=300)
     fig.patch.set_facecolor(t["bg"])
 

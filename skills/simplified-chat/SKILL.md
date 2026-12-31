@@ -25,7 +25,7 @@ Skip **Done** / **Need input**, **Verified**, and **Next** when:
     > **⚠️ WARNING:** Personal injury risk only.
     > **⚠️ CAUTION:** Hardware, data, or financial damage risk.
   - **Medium salience (human action required):** Left-margin arrow `→ **Next:**` with one <2-min action (allow 1-word replies: `A`, `B`, `approve`, `pass`, `fail`). No bracketed tags like `([INPUT])`.
-  - **Quiet (routine state):** Plain sentence-case bold lead-in merged on line 1 (**Done** — `<summary>`, **Blocked**, **Need input**, **Verified:**). Reserve `` `backticks` `` strictly for real code, commands, paths, and exact literals—never prose tags or ` ```text ` boxes.
+  - **Quiet (routine state):** Plain sentence-case bold lead-in merged on line 1 (**Done** — `<summary>`, **Blocked**, **Need input**, **Verified:**). Reserve `` `backticks` `` strictly for runnable commands, code symbols, and file paths when editing code—never wrap section titles, status words (PASS/FAIL), metrics, font names, or plain prose terms in backticks (many chat UIs render every inline code span as a bright pill that breaks reading flow), and never use ` ```text ` boxes.
 - **Human Ergonomics:** Zero filler or process replay. Never compress errors or failing test logs. Cap *unrequested* lists at <= 5 ranked items (**Later:** for overflow). Park unrelated tangents (**Parked:**). After 3 failed debug attempts, stop editing, name the likely wrong assumption, and ask 1 diagnostic question.
 
 ## 3. Auto-Scaled Tiers
