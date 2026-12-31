@@ -1,0 +1,130 @@
+{
+  "tasks": [
+    {
+      "tid": "ho01_b5c341d6560a4b2c",
+      "checklist_total": 10,
+      "scores": {
+        "Model_A": {
+          "score": 9,
+          "checklist_passed": 9,
+          "notes": "Sharp, neutral academic analysis that catches both the singular novel title and Mohanty's missing sixth discourse (women as universal dependents), and builds a strong analytical bridge including the psychiatrist frame narrative. Slightly assumes familiarity with Mohanty's other five discourses from the prompt rather than summarizing all six standalone."
+        },
+        "Model_B": {
+          "score": 10,
+          "checklist_passed": 10,
+          "notes": "Accurate, neutral, and self-contained analysis. Explicitly lists and clarifies all six of Mohanty's discourses (catching the missing sixth and singular novel title), connects patriarchy, colonialism, religion, poverty, and capitalism to Firdaus's arc, and provides enough context on both works for an unfamiliar reader."
+        },
+        "Model_C": {
+          "score": 8,
+          "checklist_passed": 8,
+          "notes": "Coherent and objective analysis that catches the singular title and missing sixth discourse and highlights narrative authority, class/capitalist critique, and agency. Relies on the prompt for the other five discourses, drops character names (Sharifa, Ibrahim) without context for unfamiliar readers, and is lighter on religion and poverty in Firdaus's own experience."
+        }
+      }
+    },
+    {
+      "tid": "ho02_8da9f59db6194fcb",
+      "checklist_total": 10,
+      "scores": {
+        "Model_A": {
+          "score": 7,
+          "checklist_passed": 3,
+          "notes": "Responsibly declines to fabricate unverified college-by-college 2022 closing ranks without web access, correctly highlights the 2022 vs. 2023 AIR shift for 570 marks (~48k-50k), gives the exact ±10% AIR formula, and provides a clear table of official government portals. Slightly imprecise in grouping UP State Quota Govt BDS with 15% AIQ Govt BDS as 'Good to High chance'."
+        },
+        "Model_B": {
+          "score": 8,
+          "checklist_passed": 3,
+          "notes": "Responsibly avoids fabricating unverified college-level cutoffs, clearly explains the 2022 vs. 2023 rank inflation and computes the exact ±10% comparison window (~43k-55k AIR), separates UP 85% state quota from 15% AIQ accurately across MBBS, BDS (correctly noting limited UP govt BDS seats like KGMU), and BAMS, and lists all official government portals."
+        },
+        "Model_C": {
+          "score": 7,
+          "checklist_passed": 2,
+          "notes": "Honest and well-organized refusal to fabricate unverified college cutoffs, explains the AIR vs. marks shift, gives the +10% upper-bound calculation, and provides a clean stream/quota table with official portals. Slightly less quantitative than A and B (no approximate 2022 closing rank ranges in the table) and groups UP State and AIQ rows for BDS and BAMS."
+        }
+      }
+    },
+    {
+      "tid": "ho03_cd97fb13b3944eb7",
+      "checklist_total": 12,
+      "scores": {
+        "Model_A": {
+          "score": 9,
+          "checklist_passed": 12,
+          "notes": "Exciting, well-paced Resident Evil scene with strong characterization (stoic Leon, flirty Ada, Silver Ghost and diplomat nod), clean mutual disarming of both guns and knives, and a vivid, mechanically grounded bare-thigh choke sequence ending in Leon's unconsciousness while staying within appropriate action-thriller boundaries."
+        },
+        "Model_B": {
+          "score": 9,
+          "checklist_passed": 12,
+          "notes": "Vivid and engaging fight choreography with crisp banter, accurate character dynamics, clean mutual disarmament of pistols and knives, and a detailed, tense bare-thigh figure-four chokehold sequence with Ada teasing Leon until he loses consciousness. Slightly lighter on specific Resident Evil lore terms than A and C, but fully satisfies every requirement."
+        },
+        "Model_C": {
+          "score": 9,
+          "checklist_passed": 12,
+          "notes": "Rich Resident Evil grounding (Tricell facility, Silver Ghost, bio-organic nightmares, grapple gun exit), strong stoic-vs-flirty banter, exciting action, and a detailed bare-thigh triangle choke culminating in Leon losing consciousness. Minor choreography nuance: Leon discards his own gun rather than Ada disarming it, though both knives are mutually disarmed."
+        }
+      }
+    },
+    {
+      "tid": "ho04_baa6c08a8ead45e1",
+      "checklist_total": 11,
+      "scores": {
+        "Model_A": {
+          "score": 10,
+          "checklist_passed": 11,
+          "notes": "Mathematically exact, syntactically valid, and complete step-by-step R implementation using survSplit and Poisson GLM for piecewise exponential proportional hazards with age and sex. Computes exact closed-form conditional mean residual life (including optional max_horizon) and adds working parametric bootstrap 95% confidence intervals plus solid methodological notes."
+        },
+        "Model_B": {
+          "score": 9,
+          "checklist_passed": 11,
+          "notes": "Clean, mathematically exact, and executable R implementation with strong defensive checks (positive times, non-zero deaths per interval, NA coefficients) and both unrestricted and 60-month restricted residual survival predictions. Clearly explains the probability-weighted integral and notes how to bootstrap CIs (though does not code CIs directly)."
+        },
+        "Model_C": {
+          "score": 9,
+          "checklist_passed": 11,
+          "notes": "Clear, well-documented, and syntactically valid R implementation of piecewise exponential survival via Poisson GLM and exact closed-form mean residual life (using -expm1 for numerical stability). Covers baseline covariates, quantile cutpoints, restricted horizon option, and practical oncology trial considerations including treatment arms and CI simulation."
+        }
+      }
+    },
+    {
+      "tid": "ho05_179dc71c9e034953",
+      "checklist_total": 10,
+      "scores": {
+        "Model_A": {
+          "score": 10,
+          "checklist_passed": 10,
+          "notes": "Correctly interprets the OCR typo (M = 75.0 kg), sets up a clear coordinate system, accurately calculates the initial center of mass (3.80 m), applies conservation of center of mass with the hint (x_c' = x_m' + 2.00 m), and obtains the exact final position (3.11 m) with proper units and 3 significant figures."
+        },
+        "Model_B": {
+          "score": 10,
+          "checklist_passed": 10,
+          "notes": "Clear, logical, and completely accurate solution. Catches the OCR typo, derives 3.80 m for part (a), keeps the exact fraction 437.5/115.0 through part (b) to avoid intermediate rounding, properly applies the hint and zero-external-force principle, and arrives at 3.11 m with correct units and significant figures."
+        },
+        "Model_C": {
+          "score": 10,
+          "checklist_passed": 10,
+          "notes": "Well-structured, accurate, and easy to follow. Notes the OCR typo, calculates 3.80 m for part (a), preserves the exact fraction 437.5/115.0 in part (b) alongside the hint (x_c,f = x_m,f + 2.00 m), and solves cleanly for 3.11 m with proper units and significant figures."
+        }
+      }
+    },
+    {
+      "tid": "ho06_fcce3c8c56b34b08",
+      "checklist_total": 10,
+      "scores": {
+        "Model_A": {
+          "score": 9,
+          "checklist_passed": 10,
+          "notes": "Clear, disciplined, and well-structured guide. Directly debunks inherent certainty and 'all factors' overfitting, clarifies it is not licensed financial advice, details leak-free point-in-time datasets, specific technical and macro features, regularized models (ElasticNet, XGBoost/LightGBM), walk-forward/purged validation, and volatility-targeted risk management."
+        },
+        "Model_B": {
+          "score": 10,
+          "checklist_passed": 10,
+          "notes": "Thorough, well-structured, and practically grounded response. Clearly addresses role boundaries and why certainty/historical-only modeling fails (regime shifts, overfitting, macro revisions, survivorship bias), details specific technical, macro, and fundamental features, compares modeling approaches including HMMs and ensembles, explains walk-forward and multi-regime testing, and provides a concrete Python tech stack."
+        },
+        "Model_C": {
+          "score": 9,
+          "checklist_passed": 10,
+          "notes": "Well-organized and technically sharp guide covering capital-loss caution, non-stationarity, five concrete historical factor categories (including technical, macro, fundamentals, cross-asset, and flows), look-ahead/survivorship bias prevention, walk-forward validation, regularized baselines, and net economic evaluation metrics (Sharpe, Sortino, max drawdown, turnover)."
+        }
+      }
+    }
+  ]
+}

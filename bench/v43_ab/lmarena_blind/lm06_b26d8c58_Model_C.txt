@@ -1,0 +1,143 @@
+Your hunch is right, and there are actually **two** reasons `AriaPark.pdf` will not open:
+
+1. **No authentication:** `requests.get()` has no Microsoft login cookies or access token. Power BI returns an HTML sign-in page instead of a PDF, and your script writes that HTML into `AriaPark.pdf`.
+2. **Web UI URL vs. download endpoint:** `https://app.powerbi.com/groups/me/rdlreports/...` loads a JavaScript web app, not a raw PDF file. In Edge, the web app signs you in, runs JavaScript, and then triggers the PDF export. Calling that URL with `requests` returns HTML even if you pass a token.
+
+You can confirm this by opening `AriaPark.pdf` in Notepad—you will see HTML (`<!DOCTYPE html>...`) instead of `%PDF-1.x`.
+
+---
+
+### Option 1: Automate Edge with Playwright (Best for `groups/me` and exact URLs)
+
+This works with any Power BI license (including Free/Pro in `My Workspace`) and handles Microsoft MFA/SSO. A persistent browser profile saves your login after the first run.
+
+Install Playwright first (`pip install playwright`).
+
+```python
+from pathlib import Path
+from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
+
+FULL_URL = (
+    "https://app.powerbi.com/groups/me/rdlreports/"
+    "1bdef01c-30a3-4150-aff2-b3ec4c9edf86"
+    "?rp:AdviceDeathScriptMERGEDMonthStartDate=6/1/2023"
+    "&rp:AdviceDeathScriptMERGEDIncomingcall=Aria%20Park"
+    "&rdl:format=PDF"
+)
+
+PROFILE_DIR = Path("./edge_pbi_profile")
+OUTPUT_FILE = Path("./AriaPark.pdf")
+
+with sync_playwright() as p:
+    context = p.chromium.launch_persistent_context(
+        user_data_dir=str(PROFILE_DIR),
+        channel="msedge",
+        headless=False,  # Needed so you can complete Microsoft login/MFA on first run
+        accept_downloads=True,
+    )
+    page = context.new_page()
+
+    try:
+        # Wait up to 3 minutes in case you need to sign in or the report renders slowly
+        with page.expect_download(timeout=180_000) as download_info:
+            page.goto(FULL_URL, wait_until="domcontentloaded")
+
+        download = download_info.value
+        download.save_as(str(OUTPUT_FILE))
+
+        if not OUTPUT_FILE.exists() or OUTPUT_FILE.read_bytes()[:4] != b"%PDF":
+            raise RuntimeError("Downloaded file is not a valid PDF.")
+
+        print(f"Saved valid PDF to {OUTPUT_FILE.resolve()}")
+    except PlaywrightTimeout:
+        print("Timed out waiting for Power BI login or PDF download.")
+    finally:
+        context.close()
+```
+
+---
+
+### Option 2: Power BI REST API (`ExportTo`) — Fully Headless
+
+Use this if you want a pure API script without a browser.
+
+**Requirements:**
+- The workspace must be in a **Power BI Premium, Premium Per User (PPU), or Fabric capacity** (standard Pro/Free `My Workspace` cannot use the REST `ExportTo` API for paginated reports).
+- An Azure / Microsoft Entra ID app registration with `Report.Read.All` (or `Report.ReadWrite.All`) Power BI API permission.
+
+```python
+import time
+import msal
+import requests
+
+TENANT_ID = "your-tenant-id"
+CLIENT_ID = "your-app-client-id"
+REPORT_ID = "1bdef01c-30a3-4150-aff2-b3ec4c9edf86"
+OUTPUT_FILE = "AriaPark.pdf"
+
+# 1. Acquire Microsoft Entra ID token (interactive or device flow)
+app = msal.PublicClientApplication(
+    CLIENT_ID,
+    authority=f"https://login.microsoftonline.com/{TENANT_ID}",
+)
+scopes = ["https://analysis.windows.net/powerbi/api/.default"]
+
+accounts = app.get_accounts()
+result = app.acquire_token_silent(scopes, account=accounts[0]) if accounts else None
+if not result:
+    result = app.acquire_token_interactive(scopes=scopes)
+
+if "access_token" not in result:
+    raise RuntimeError(f"Authentication failed: {result.get('error_description')}")
+
+headers = {
+    "Authorization": f"Bearer {result['access_token']}",
+    "Content-Type": "application/json",
+}
+
+# For "My Workspace" (groups/me), the REST API base is /myorg
+base_url = f"https://api.powerbi.com/v1.0/myorg/reports/{REPORT_ID}"
+
+# 2. Start the PDF export job with your rp: parameters
+payload = {
+    "format": "PDF",
+    "paginatedReportConfiguration": {
+        "parameterValues": [
+            {"name": "AdviceDeathScriptMERGEDMonthStartDate", "value": "6/1/2023"},
+            {"name": "AdviceDeathScriptMERGEDIncomingcall", "value": "Aria Park"},
+        ]
+    },
+}
+
+start_resp = requests.post(f"{base_url}/ExportTo", headers=headers, json=payload, timeout=30)
+start_resp.raise_for_status()
+export_id = start_resp.json()["id"]
+
+# 3. Poll until the export completes
+status_url = f"{base_url}/exports/{export_id}"
+while True:
+    status_resp = requests.get(status_url, headers=headers, timeout=30)
+    status_resp.raise_for_status()
+    status_data = status_resp.json()
+    state = status_data["status"]
+
+    if state == "Succeeded":
+        break
+    if state == "Failed":
+        raise RuntimeError(f"Export failed: {status_data}")
+    time.sleep(3)
+
+# 4. Download the generated PDF
+file_resp = requests.get(f"{status_url}/file", headers=headers, timeout=60)
+file_resp.raise_for_status()
+
+if not file_resp.content.startswith(b"%PDF"):
+    raise RuntimeError("Response did not contain valid PDF bytes.")
+
+with open(OUTPUT_FILE, "wb") as f:
+    f.write(file_resp.content)
+
+print(f"Downloaded {OUTPUT_FILE} successfully.")
+```
+
+If you do not have Premium/PPU/Fabric capacity or an Entra app registration, use **Option 1**.

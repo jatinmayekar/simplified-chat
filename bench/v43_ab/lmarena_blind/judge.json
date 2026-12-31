@@ -1,0 +1,123 @@
+{
+  "tasks": [
+    {
+      "tid": "lm01_328c149e",
+      "scores": {
+        "Model_A": {
+          "score": 9,
+          "notes": "Valid, meter-accurate 6/8 Irish double jig in D major (AABB, 16 bars) with idiomatic folk contour and smooth rhythmic variety. Directly answers the prompt with clean ABC notation."
+        },
+        "Model_B": {
+          "score": 9,
+          "notes": "Valid, meter-accurate 6/8 double jig in G major (AABB, 16 bars) with lively melodic movement, good rhythmic variety, and contrasting upper-register B section. Clean ABC notation."
+        },
+        "Model_C": {
+          "score": 9,
+          "notes": "Valid, meter-accurate 6/8 double jig in G major (AABB, 16 bars) with clear folk structure and helpful musical/playback notes. Slightly more repetitive rhythmically than A/B, balanced by useful rendering guidance."
+        }
+      }
+    },
+    {
+      "tid": "lm02_1f07cf6d",
+      "scores": {
+        "Model_A": {
+          "score": 9,
+          "notes": "Accurate, well-structured synopsis of Prophecy, Agency, and Normativity with concrete examples (COMPAS, asthma triage, Schultz dopamine/TD learning, CoastRunners, IRL/CIRL/RLHF), thoughtful thematic analysis and critical assessment, and a curated 7-item bibliography."
+        },
+        "Model_B": {
+          "score": 9,
+          "notes": "Thorough, engaging synopsis of all three parts with accurate details (Caruana's pneumonia case, CoastRunners, noisy TV problem, Abbeel/Russell/Christiano/Amodei), strong multi-angle analysis including RLHF prescience and 2020 limitations, and an extensive 11-item categorized bibliography."
+        },
+        "Model_C": {
+          "score": 9,
+          "notes": "Clear, accurate synthesis of all three parts, strong thematic analysis (Goodhart's Law, bridging near-term ethics and long-term safety, epistemic humility, 2020 context), and a well-selected 6-item bibliography including Kearns & Roth's The Ethical Algorithm."
+        }
+      }
+    },
+    {
+      "tid": "lm03_04ba0aeb",
+      "scores": {
+        "Model_A": {
+          "score": 9,
+          "notes": "Clear decision guide across semantic (CLIP/DINOv2), near-duplicate (pHash), pixel-level (SSIM/L2), and large-scale (FAISS) approaches, paired with a clean, batched PyTorch + Hugging Face CLIP example and practical caching/top-k/RGB notes."
+        },
+        "Model_B": {
+          "score": 9,
+          "notes": "Well-framed by definitions of similarity including local keypoint matching (ORB/SIFT), clean PyTorch + timm DINOv2 + NumPy code example, and helpful practical notes for grayscale/synthetic 2D arrays and FAISS/hnswlib scaling."
+        },
+        "Model_C": {
+          "score": 9,
+          "notes": "Thorough breakdown of pixel-level, pHash/SSIM, and deep embedding approaches, clean zero-extra-dependency torchvision ResNet50 example, runnable FAISS scaling snippet, and helpful guidance for single-channel 2D arrays."
+        }
+      }
+    },
+    {
+      "tid": "lm04_ed3077a3",
+      "scores": {
+        "Model_A": {
+          "score": 9,
+          "notes": "Concrete, M&A-authentic 6-phase roadmap covering exit constraints, billable-hour buyer misalignment, narrow VDR/PMI wedges, timely incorporation/83(b) alongside CTO recruiting, zero-hallucination provenance architecture, concierge HITL pilots, ZDR/SOC 2, VDR integrations, and defensible moats."
+        },
+        "Model_B": {
+          "score": 9,
+          "notes": "Sharp, practical 8-step guide with strong M&A domain depth: avoiding crowded horizontal legal AI, strict data hygiene using public EDGAR Exhibit 10 filings, timely C-Corp/83(b) setup, eval-first MVP minimizing false negatives, value-based pricing, capital paths, and unlearning law-firm habits."
+        },
+        "Model_C": {
+          "score": 8,
+          "notes": "Well-structured, detailed 6-phase roadmap with strong M&A buyer insights, EDGAR data hygiene, ZDR/RAG guardrails, and an actionable week-one checklist. Docked slightly for a sequencing flaw: placing Delaware C-Corp incorporation and 83(b) elections in Months 8-12 after CTO recruitment and MVP/pilot work."
+        }
+      }
+    },
+    {
+      "tid": "lm05_f54e99e9",
+      "scores": {
+        "Model_A": {
+          "score": 9,
+          "notes": "Accurate, thorough explanation covering proportional CPU/network scaling, the 1,769 MB single-thread Node.js ceiling and exceptions (worker_threads, libuv, V8 background threads), cold starts, V8 heap/GC, I/O vs compute workloads, GB-second cost-performance example, and Power Tuning."
+        },
+        "Model_B": {
+          "score": 9,
+          "notes": "Accurate, clear coverage of all key mechanisms: proportional CPU/network/disk I/O, 1,769 MB vCPU ceiling and multi-threaded exceptions (worker_threads, native addons like sharp), cold starts, V8 heap/GC, libuv throughput, GB-second billing economics, and AWS Lambda Power Tuning."
+        },
+        "Model_C": {
+          "score": 9,
+          "notes": "Accurate, well-organized explanation of proportional CPU/network scaling, the 1,769 MB single-thread ceiling and exceptions, cold start speedup, V8 heap/GC reduction, GB-second cost balance, I/O-bound caveats, and AWS Lambda Power Tuning."
+        }
+      }
+    },
+    {
+      "tid": "lm06_b26d8c58",
+      "scores": {
+        "Model_A": {
+          "score": 9,
+          "notes": "Correctly diagnoses the HTML login page issue, gives a quick Notepad verification check, and provides two clean, accurate Python solutions (Playwright with persistent Edge profile and Power BI REST ExportTo API with exact user parameters, licensing caveats, error handling, and %PDF- validation)."
+        },
+        "Model_B": {
+          "score": 9,
+          "notes": "Clear diagnosis with a Python debugging snippet, explains both OAuth/MFA and web-URL vs API-URL constraints, and provides working Playwright and Power BI ExportTo REST API scripts tailored to the user's exact parameters with licensing caveats and a clear decision guide."
+        },
+        "Model_C": {
+          "score": 9,
+          "notes": "Clearly identifies both missing authentication and web-app URL behavior up front, and provides robust Playwright (with timeout and %PDF validation) and Power BI REST ExportTo API (with silent-to-interactive MSAL auth, exact parameters, timeouts, licensing caveats, and %PDF validation) scripts."
+        }
+      }
+    },
+    {
+      "tid": "lm07_379a490a",
+      "scores": {
+        "Model_A": {
+          "score": 10,
+          "notes": "Completely accurate, clear, and well-formatted partial trace derivation yielding the exact reduced density matrix (1/3)[[2, 1], [1, 1]]."
+        },
+        "Model_B": {
+          "score": 10,
+          "notes": "Completely accurate and well-structured: presents the final matrix up front followed by a clean, step-by-step partial trace derivation in both Dirac and matrix form."
+        },
+        "Model_C": {
+          "score": 10,
+          "notes": "Completely accurate, thorough, and easy-to-follow step-by-step derivation showing the conditional states, outer-product expansion, and final matrix representation."
+        }
+      }
+    }
+  ]
+}

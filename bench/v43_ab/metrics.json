@@ -1,0 +1,110 @@
+{
+  "lmarena": [
+    {
+      "tid": "lm01_328c149e",
+      "v4.3_words": 60,
+      "v4.2_words": 60,
+      "base_words": 172,
+      "tok": 3455,
+      "ms": 8329
+    },
+    {
+      "tid": "lm02_1f07cf6d",
+      "v4.3_words": 760,
+      "v4.2_words": 788,
+      "base_words": 1474,
+      "tok": 3982,
+      "ms": 13017
+    },
+    {
+      "tid": "lm03_04ba0aeb",
+      "v4.3_words": 348,
+      "v4.2_words": 316,
+      "base_words": 700,
+      "tok": 2344,
+      "ms": 4848
+    },
+    {
+      "tid": "lm04_ed3077a3",
+      "v4.3_words": 1312,
+      "v4.2_words": 1212,
+      "base_words": 1365,
+      "tok": 4984,
+      "ms": 19479
+    },
+    {
+      "tid": "lm05_f54e99e9",
+      "v4.3_words": 218,
+      "v4.2_words": 195,
+      "base_words": 725,
+      "tok": 2194,
+      "ms": 4348
+    },
+    {
+      "tid": "lm06_b26d8c58",
+      "v4.3_words": 561,
+      "v4.2_words": 475,
+      "base_words": 724,
+      "tok": 4833,
+      "ms": 12834
+    },
+    {
+      "tid": "lm07_379a490a",
+      "v4.3_words": 112,
+      "v4.2_words": 102,
+      "base_words": 218,
+      "tok": 2926,
+      "ms": 5771
+    }
+  ],
+  "wildbench": [
+    {
+      "tid": "ho01_b5c341d6560a4b2c",
+      "v4.3_words": 304,
+      "v4.2_words": 251,
+      "base_words": 632,
+      "tok": 2413,
+      "ms": 6260
+    },
+    {
+      "tid": "ho02_8da9f59db6194fcb",
+      "v4.3_words": 532,
+      "v4.2_words": 568,
+      "base_words": 649,
+      "tok": 3998,
+      "ms": 12333
+    },
+    {
+      "tid": "ho03_cd97fb13b3944eb7",
+      "v4.3_words": 1509,
+      "v4.2_words": 1385,
+      "base_words": 1400,
+      "tok": 4163,
+      "ms": 16899
+    },
+    {
+      "tid": "ho04_baa6c08a8ead45e1",
+      "v4.3_words": 1121,
+      "v4.2_words": 1009,
+      "base_words": 1167,
+      "tok": 8977,
+      "ms": 27424
+    },
+    {
+      "tid": "ho05_179dc71c9e034953",
+      "v4.3_words": 231,
+      "v4.2_words": 234,
+      "base_words": 370,
+      "tok": 4380,
+      "ms": 9121
+    },
+    {
+      "tid": "ho06_fcce3c8c56b34b08",
+      "v4.3_words": 401,
+      "v4.2_words": 348,
+      "base_words": 1139,
+      "tok": 3078,
+      "ms": 8583
+    }
+  ]
+}

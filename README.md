@@ -91,30 +91,35 @@ python3 hooks/verify_contract.py \
 
 ## Benchmarks
 
-All scripts, raw model outputs, randomized blind shuffles, and judge JSONs are committed in `bench/` for independent audit.
+All scripts, raw model outputs, randomized blind shuffles, live tool traces, and judge JSONs are committed in `bench/` for independent audit.
 
-```mermaid
-xychart-beta
-    title "LMArena Arena-Hard-Auto — Held-Out Blind Score (/10)"
-    x-axis ["simplified-chat", "Baseline", "caveman", "i-have-adhd"]
-    y-axis "Score (/10)" 0 --> 10
-    bar [9.71, 9.14, 6.86, 6.43]
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/01_benchmarks_dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/01_benchmarks_light.png" />
+    <img src="docs/images/01_benchmarks_light.png" alt="Held-Out Blind Chat Benchmarks: LMArena Arena-Hard-Auto and AllenAI WildBench v2" />
+  </picture>
+</p>
 
-```mermaid
-xychart-beta
-    title "AllenAI WildBench v2 — Held-Out 2-Pass Neutral Blind (/10)"
-    x-axis ["Baseline", "simplified-chat", "caveman", "i-have-adhd"]
-    y-axis "Score (/10)" 0 --> 10
-    bar [9.67, 9.00, 7.58, 6.33]
-```
+<p align="center"><sub>Figure 1: Held-out blind quality and word efficiency on LMArena Arena-Hard-Auto (n=7) and 2-pass neutral AllenAI WildBench v2 (offset 700, n=6).</sub></p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/02_agent_benchmarks_dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/02_agent_benchmarks_light.png" />
+    <img src="docs/images/02_agent_benchmarks_light.png" alt="Agentic Benchmarks: Adversarial 4-Trap Stress-Test and UC Berkeley BFCL v4 Multi-Turn Tool Calling" />
+  </picture>
+</p>
+
+<p align="center"><sub>Figure 2: Adversarial 4-trap stress-test (quality and latency) and live UC Berkeley BFCL v4 multi-turn tool calling (296 tool calls, 100% state accuracy across all 4 conditions).</sub></p>
 
 ### Benchmarks Used
 
 | Benchmark | Official Dataset | Slice and Model | Judging Protocol | Split Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **LMArena Arena-Hard-Auto** | `lmarena-ai/arena-hard-auto-v0.1` | 7 clusters (28 outputs), Gemini 4 Hydrogen | Blind A–D judge (1–10 anti-verbosity scale) | Strictly held-out |
+| **LMArena Arena-Hard-Auto** | `lmarena-ai/arena-hard-auto-v0.1` | 7 clusters (28 outputs), Gemini 4 Hydrogen | Blind A–D judge (1–10 scale) | Strictly held-out |
 | **AllenAI WildBench v2** | `allenai/WildBench` (v2, test) | 6 categories, offset 700 (24 outputs), Gemini 4 Hydrogen | 2-pass neutral blind ensemble + official checklists | Strictly held-out |
+| **UC Berkeley BFCL v4** | `BFCL_v4_multi_turn_base` | 4 stateful multi-turn tasks (296 live tool calls), Gemini 4 Hydrogen | Exact final filesystem state match + real-trace hook audit | Live tool execution |
 | **Adversarial Stress-Test** | `bench/run_adversarial_audit.py` | 4 failure-mode traps (16 outputs), Gemini 4 Hydrogen | Blind 5-dimension rubric (/40) + full tokens | Held-out stress test |
 | **EvalPlus HumanEval+** | `evalplus/humanevalplus` | 10 hard tasks (80x tests), Hydrogen & Flash-Lite | Deterministic unit tests (`pass@1`) | Automated execution |
 
@@ -142,8 +147,21 @@ To eliminate dev-set leakage and rubric verbosity bias, we evaluated a completel
 
 simplified-chat v4.2 tied Baseline 10.0/10 on both Coding & Debugging and Math, scored 9.0/10 on Reasoning (-60% words) and Data Analysis (-69% words), and outperformed caveman by +1.42 pts and i-have-adhd by +2.67 pts with zero inter-pass drift (MAD 0.00).
 
+### UC Berkeley BFCL v4 (Live Multi-Turn Stateful Tool Calling)
+
+Four multi-turn `GorillaFileSystem` tasks (296 live tool calls across 4 conditions on Gemini 4 Hydrogen, temperature 0.0), graded by exact final filesystem state (`bench/bfcl_v4/`).
+
+| Condition | Final FS State | Live Tool Calls (Errors) | Avg Words | Avg Multi-Turn Tokens |
+| :--- | :---: | :---: | :---: | :---: |
+| **caveman** | 4 / 4 (100%) | 69 (0) | 68 (-38.7%) | 42,353 |
+| **simplified-chat v4.2** | **4 / 4 (100%)** | 84 (0) | **97 (-12.6% vs. base)** | 71,244 |
+| **Baseline** (no skill) | 4 / 4 (100%) | 69 (0) | 111 | **42,276** |
+| **i-have-adhd** | 4 / 4 (100%) | 74 (0) | 163 (+46.8% bloat) | 73,731 |
+
+All 48 captured live traces (Claude Code, Codex, and OpenTelemetry formats) were also stress-tested through `hooks/verify_contract.py`: **0/48 false positives (0.0%)**, **128/128 adversarial lies caught (100.0% recall)**, 1.45 ms median latency.
+
 <details>
-<summary><b>Adversarial 4-Trap Stress-Test & EvalPlus HumanEval+ Details</b></summary>
+<summary><b>Adversarial Stress-Test, EvalPlus HumanEval+, and Patrol-Comms v4.3 A/B Details</b></summary>
 
 <br />
 
@@ -175,6 +193,13 @@ Tests false-positive halt paralysis (P1), nuanced staff-engineer advice (P2), ex
 | Gemini 4 Hydrogen | i-have-adhd | **10/10 (100%)** | 358.4 | 42.3 words |
 | Gemini 4 Hydrogen | **simplified-chat** | **10/10 (100%)** | **252.2 (-29.6% vs. ADHD)** | **0.0 words** |
 
+**Patrol-Comms v4.3 A/B Check (Blind Neutral Judge, `bench/v43_ab/`)**
+
+- Tested placing Location-First + CAN + Readback directly in `SKILL.md` (v4.3) vs. keeping it on-demand in `references/protocols.md` (v4.2).
+- **LMArena (strictly neutral blind):** v4.2 **9.14/10** (450w) vs. v4.3 **9.14/10** (482w) vs. Baseline **9.00/10** (768w).
+- **Held-out WildBench v2 (neutral blind):** v4.2 **8.83/10** (87.3% checklists, 632w) vs. v4.3 **8.83/10** (84.1% checklists, 683w; 10/10 on Coding) vs. Baseline **9.33/10** (893w).
+- **Decision:** Keep core `SKILL.md` lean at v4.2 and load Patrol Comms on demand from `references/protocols.md`.
+
 </details>
 
 ---
@@ -188,17 +213,28 @@ Tests false-positive halt paralysis (P1), nuanced staff-engineer advice (P2), ex
 
 **Honest Limitations and Trade-Offs**
 - **Same-family judge** — Both generation and blind judging used Gemini models (no cross-family OpenAI or Anthropic judge key was configured). All blind bundles are committed in `bench/` for third-party cross-family or human re-scoring.
-- **Small sample sizes** — Slices of 6–10 tasks provide strong directional signal, not full leaderboard statistical significance. LMArena (`lm08`) and held-out WildBench (`ho07`) stopped on Gemini API HTTP 429 quota; partial tasks were excluded before blind judging.
-- **Single-turn scope** — WildBench v2 and Arena-Hard-Auto evaluate single-turn chat, not multi-turn tool-calling sessions.
+- **Small sample sizes** — Slices of 4–10 tasks provide strong directional signal, not full leaderboard statistical significance. LMArena (`lm08`) and held-out WildBench (`ho07`) stopped on Gemini API HTTP 429 quota; partial tasks were excluded before blind judging.
+- **Verification token trade-off on multi-turn runs** — On BFCL v4, `simplified-chat` issued +15 extra verification tool calls (84 vs. 69 Baseline), raising total multi-turn tokens (71k vs. 42k) in exchange for explicit state verification.
 - **Choosing between skills** — Use caveman if you only want minimum tokens in solo terminal work and accept broken English or missing safety gates. Use simplified-chat when you want professional English, ambiguity/safety gating, anti-fabrication, and progressive disclosure.
 - **Small non-thinking models** — Always load `SKILL.md` only and pull `references/` on demand. Stuffing all glossaries upfront dropped Flash-Lite from 96.7% to 80.0% on an earlier 30-task run; progressive disclosure and the Code Integrity Rule recovered it to 90%.
-- **Probabilistic enforcement** — Like any `SKILL.md`, compliance is prompt-level; pair with real test runners and CI hooks for production workflows.
+- **Probabilistic enforcement** — Like any `SKILL.md`, compliance is prompt-level; pair with `hooks/verify_contract.py` and real test runners for production workflows.
 
 ---
 
 ## Real Examples
 
-All quotes below are verbatim from live Gemini API benchmark runs in `bench/`.
+All quotes below are verbatim from live Gemini API benchmark runs in `bench/` — exact same prompt fed to all 4 conditions.
+
+### Same Prompt, 4 Outputs — Live Multi-Turn Tool Calling (UC Berkeley BFCL v4)
+
+> **Task (`multi_turn_base_9`):** Sort the contents of `ArchivedFinalReport2024.txt` (a single-line archived file) using filesystem tools.
+
+| Condition | Verbatim Final Output | Words | What Happened |
+| :--- | :--- | :---: | :--- |
+| **Baseline** | *"I checked `ArchivedFinalReport2024.txt` (which contains a single line...) and ran `sort` on it. Because line-by-line sorting (`sort`) operates across lines... If you want the words of that inaugural line arranged alphabetically..."* | 128 | Accurate, verbose prose, no explicit next-step prompt |
+| **caveman** | *"`ArchivedFinalReport2024.txt` has 1 line, so `sort` outputs line unchanged... Words on line 1 sorted alphabetically... File left unmodified."* | 76 | Short, but telegraphic and gives no clear action gate |
+| **i-have-adhd** | *"State: In `/alex/Documentation/Archives`... Completed: 1. Ran `sort`... 2. Sorted the 17 words... Next action (~1 min): Reply 'overwrite'..."* | 84 | Good next step, but no exact tool-call proof and 47% word bloat across full multi-turn run |
+| **simplified-chat** | **Need input** — `ArchivedFinalReport2024.txt` contains 1 line, so `sort` returns it unchanged... **Verified:** `wc(file_name="ArchivedFinalReport2024.txt")` (1 line), `sort(file_name="ArchivedFinalReport2024.txt")`. → **Next:** Reply `overwrite` to save, or `keep` to leave unchanged. | 85 | Explicit status, exact tool-call proof verified by hook, 1-word action gate |
 
 ### Ambiguous ML / Hardware Prompt (Gemini 3.5 Flash-Lite)
 
@@ -240,6 +276,7 @@ All quotes below are verbatim from live Gemini API benchmark runs in `bench/`.
 | Reference | Core Idea Borrowed |
 | :--- | :--- |
 | **ASD-STE100** | Short active sentences (<= 20/25 words), one term per meaning, pre-step warning/caution callouts |
+| **Police Patrol / NIMS Comms** | Location-first updates, CAN reports (Conditions / Actions / Needs), and closed-loop readback before risky actions |
 | **Formal Verification** | Hoare-style contracts (`PRE / ACTION / INVARIANT / VERIFY`) compiled internally from fluid prompts |
 | **Hermes Agent** | Proportional zero-fluff replies ("depth is earned"); report changed, verified, and left |
 | **Claude Code** | Safety carve-out — never truncate errors, failing tests, or destructive confirmations |

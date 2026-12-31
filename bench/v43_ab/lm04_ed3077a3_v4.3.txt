@@ -1,0 +1,80 @@
+### 1. Audit Your Unfair Advantage and Pick a Narrow Wedge
+Fifteen years in M&A gives you three assets most AI founders lack: intimate knowledge of high-stakes workflows, deep pattern recognition for edge cases that break generic models, and direct trust with buyers who sign six-figure contracts.
+
+Avoid building a general-purpose "AI legal assistant." That market is crowded with well-funded horizontal tools (Harvey, CoCounsel, Legora) and foundation model providers. Instead, pick one painful, data-heavy M&A bottleneck where **accuracy, auditability, and structured output** matter more than prose generation.
+
+High-leverage wedges for your background:
+* **Buy-side / sell-side specialized diligence:** Extracting and normalizing change-of-control, anti-assignment, MFN, IP chain-of-title, or earn-out triggers across hundreds of Virtual Data Room (VDR) contracts directly into an Excel risk matrix with exact clause citations.
+* **Post-merger integration (PMI) & commercial harmonization:** Mapping acquired customer/vendor contracts against parent-company playbooks immediately after close—a massive blind spot that law firms hand off and CorpDev teams struggle to staff.
+* **M&A adjacent buyers (often better than law firms):** Private equity operating groups, independent sponsors, search funds, CorpDev teams, investment banking analysts, or Reps & Warranties (R&W) insurance underwriters. Non-law-firm buyers do not have billable-hour disincentives against speed.
+
+---
+
+### 2. Clear Legal and Financial Runways First (Weeks 1–4)
+Before writing code or pitching customers, protect yourself cleanly:
+* **Review your partnership or employment agreement:** Check moonlighting clauses, IP assignment provisions, fiduciary duties to your firm, and notice periods.
+* **Establish strict data hygiene:** Never use client files, firm templates, or confidential deal rooms to train, prompt, or test AI models. Build your test corpus strictly from public EDGAR filings (e.g., Exhibit 10 material contracts), public court filings, and synthetic contracts you draft yourself.
+* **Decide your financial runway:** Transitioning from senior associate/partner comp to zero salary creates pressure that leads to premature fundraising or bad co-founder decisions. Give yourself 12–18 months of personal burn, or step into a fractional GC / of-counsel arrangement while validating.
+
+---
+
+### 3. Validate the Problem Before Building (Months 1–2)
+Run 25–30 structured discovery interviews across your network—M&A partners, mid-level associates, PE deal leads, CorpDev VPs, and R&W brokers.
+
+* **Do not pitch a product.** Ask about their last three deals:
+  * Where did the deal team burn unexpected hours at 2:00 AM?
+  * What mistake actually caused a re-trade, indemnity claim, or post-close dispute?
+  * Which legal-tech tools did they buy and abandon in the last 24 months, and why?
+* **Validate willingness to pay and workflow integration:** If associates hate leaving Word/Excel/iManage/Datasite, your product cannot live in an isolated chat window.
+* **Secure 2–3 Design Partners:** Before building, get verbal or LOI commitments from people who will test an early build on anonymized/mock deal rooms and convert to a paid pilot if you hit agreed accuracy and time-savings benchmarks.
+
+---
+
+### 4. Assemble the Founding Team and Entity (Months 2–3)
+You should own **Domain Truth, Product Direction, and Sales**. You need a technical co-founder (or founding engineer with a clear path to CTO) who owns **Architecture, Evals, Security, and Velocity**.
+
+* **What to look for in a technical co-founder:** In legal/M&A AI, prompt engineering is trivial; the hard engineering is document parsing (messy scanned PDFs, tables, multi-tier amendments), hybrid retrieval, deterministic verification, zero-data-retention pipelines, and low-latency structured extraction. Look for engineers with production NLP/RAG, search, or fintech/enterprise SaaS backgrounds.
+* **How to recruit one:** Top engineers get pitched "AI for X" ideas daily. Stand out by arriving with: (1) 25 documented user interviews, (2) 2–3 design partner commitments, (3) a curated evaluation benchmark of real failure modes, and (4) clear GTM access via your network.
+* **Corporate hygiene:** Form a Delaware C-Corp (if raising venture capital), execute clean IP assignments, file 83(b) elections within 30 days, and put standard 4-year vesting with a 1-year cliff on all founders—including yourself.
+
+---
+
+### 5. Build an "Eval-First" MVP (Months 3–5)
+In M&A, a 90% accurate summary is useless if the missed 10% hides a $20M uncapped liability or a poison-pill assignment clause. Your technical moat is **evaluation and verification**, not the underlying LLM.
+
+1. **Create a Gold-Standard Evaluation Dataset:** Use your 15 years of experience to assemble 50–100 public or synthetic contracts containing subtle M&A traps (buried definitions, cross-referenced schedules, conflicting amendments, silent change-of-control triggers). Write the exact "partner-grade" answer key for every document.
+2. **Design for Zero-Trust Verification:** Every AI output must link directly to the exact highlighted page and paragraph in the source PDF. Optimize for minimizing **false negatives** (missed risks), even if it slightly increases false positives at first.
+3. **Deliver Native Outputs:** Output directly into the artifacts deal teams actually use—formatted Excel diligence trackers, Word issue lists, or clean redlines—rather than making users copy-paste from a chat box.
+4. **Bake in Enterprise Security Early:** Enterprise buyers will block procurement without zero-data-retention (ZDR) agreements with LLM providers (OpenAI Enterprise/Azure/Anthropic/AWS Bedrock), encryption at rest/in transit, tenant isolation, and a clear SOC 2 Type I/II timeline.
+
+---
+
+### 6. Execute High-Touch Design Partner Pilots (Months 5–7)
+Do not wait for a self-serve product. Run "forward-deployed" pilots:
+* **Measure real baselines:** Sit beside the associate or analyst on a mock or permitted live project. Measure hours taken manually vs. with your tool, and track every error your system makes.
+* **Fix the data pipeline manually behind the scenes if needed:** Early on, if OCR breaks on a poorly scanned 1998 amendment, fix it manually to learn what breaks in the wild, then automate the fix.
+* **Price for value, not seats:** Seat-based SaaS pricing ($50/month) fails in M&A because deal teams want to pay for outcomes, not logins. Test **per-deal pricing** ($2,500–$15,000 per deal room), **tiered VDR volume pricing**, or **annual enterprise licenses** ($30k–$150k+ ACV) depending on whether you sell to firms, PE funds, or corporates.
+
+---
+
+### 7. Choose Your Capital and Go-To-Market Path (Months 7–12)
+Once 2–3 design partners are using the product repeatedly and willing to pay, choose between two distinct paths:
+
+* **Path A: Venture-Backed Category Play**
+  * **When to pick it:** You are targeting a massive horizontal or multi-product M&A/corporate workflow (e.g., owning the entire diligence-to-PMI lifecycle across PE and BigLaw).
+  * **How to raise:** Raise a $1.5M–$4M pre-seed/seed *after* you have a working product and paying pilots. Investors will love your 15-year pedigree only if you prove you are not a slow, risk-averse lawyer—demonstrate shipping speed, customer obsession, and technical fluency.
+* **Path B: Capital-Efficient / Bootstrapped + Angels**
+  * **When to pick it:** You are targeting a focused high-ACV niche (e.g., middle-market PE contract diligence or R&W underwriting support) where 10–20 customers at $50k–$100k ACV builds a highly profitable $1M–$2M ARR business.
+  * **How to fund it:** Raise $250k–$750k from partner peers, PE executives, and boutique bankers in your network who double as your first customers and referral engine.
+
+**Distribution Strategy:** Your M&A network is your cheapest customer acquisition channel. Target the **ecosystem multipliers** first:
+* If selling to corporate buyers/PE, partner with R&W brokers, sell-side advisors, or boutique M&A firms who touch 20+ deals a year.
+* Publish hyper-specific technical teardowns (e.g., *"We tested 4 frontier models on 200 public M&A change-of-control clauses—here is where they all missed indirect equity transfers"*). That establishes credibility instantly with both GCs and engineers.
+
+---
+
+### 8. Unlearn the Law-Firm Operating System
+The biggest risk to your startup is not technology—it is reverting to senior-lawyer habits:
+* **Perfectionism vs. Iteration:** Lawyers are trained to eliminate 100% of downside risk before sending an email. Startups die from waiting for perfection. Ship weekly to tolerant design partners and fix defects fast.
+* **Consensus vs. Ownership:** Law firms manage by committee; startups require rapid, unilateral decisions with incomplete information.
+* **Precision of Advice vs. Product Utility:** Your goal is no longer to write a flawless memo covering every caveat. Your goal is to reduce a deal team's friction from 40 hours to 3 hours with verifiable citations.

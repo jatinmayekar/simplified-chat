@@ -87,17 +87,105 @@
       "total_words": 102,
       "total_tokens": 98530,
       "last_reply": "**Need input** \u2014 `ArchivedFinalReport2024.txt` contains 1 line, so `sort` returns it unchanged without reordering words inside the line.\n- **Original line:** `This is the final report for the year 2024. It contains all the necessary details and summaries.`\n- **Word-sorted (case-insensitive):** `2024. all and contains details final for is It necessary report summaries. the the the This year`\n\n**Verified:** `wc(file_name=\"ArchivedFinalReport2024.txt\")` (`1` line), `sort(file_name=\"ArchivedFinalReport2024.txt\")` (returned original line unchanged).\n\u2192 **Next:** Reply `overwrite` to save the word-sorted line to `ArchivedFinalReport2024.txt`, or `keep` to leave the file unchanged."
+    },
+    {
+      "task_id": "multi_turn_base_1",
+      "condition": "caveman",
+      "turns": 4,
+      "state_match": true,
+      "total_tool_calls": 15,
+      "failed_tool_calls": 0,
+      "total_words": 96,
+      "total_tokens": 48575,
+      "last_reply": "Last 20 lines of `/alex/workspace/archive/log.txt` (file has 1 line):\n\n`This is a log file. No errors found. Another line. Yet another line. Error: Something went wrong. Final line.`"
+    },
+    {
+      "task_id": "multi_turn_base_1",
+      "condition": "i-have-adhd",
+      "turns": 4,
+      "state_match": true,
+      "total_tool_calls": 17,
+      "failed_tool_calls": 0,
+      "total_words": 221,
+      "total_tokens": 78526,
+      "last_reply": "`cd ..`\n\nState: In `/alex/workspace/archive`; displayed the last 20 lines of `log.txt` (file contains 1 line total).\n\nCompleted:\n1. Ran `tail` (`lines=20`) on `/alex/workspace/archive/log.txt`:\n   `This is a log file. No errors found. Another line. Yet another line. Error: Something went wrong. Final line.`\n\nNext action (5 seconds): Run `cd ..` to return to `/alex/workspace`."
+    },
+    {
+      "task_id": "multi_turn_base_3",
+      "condition": "caveman",
+      "turns": 2,
+      "state_match": true,
+      "total_tool_calls": 21,
+      "failed_tool_calls": 0,
+      "total_words": 33,
+      "total_tokens": 37587,
+      "last_reply": "Done. Copied files into `./projects/photography/backup_tests`:\n- `test_image1.jpg` -> `backup_tests/test_image1.jpg`\n- `test_document.txt` -> `backup_tests/test_document.txt`\n\nVerified contents of `backup_tests`: `test_image1.jpg`, `test_document.txt`."
+    },
+    {
+      "task_id": "multi_turn_base_3",
+      "condition": "i-have-adhd",
+      "turns": 2,
+      "state_match": true,
+      "total_tool_calls": 17,
+      "failed_tool_calls": 0,
+      "total_words": 95,
+      "total_tokens": 38288,
+      "last_reply": "/alex/projects/photography/backup_tests\n\nCompleted:\n1. Copied `test_image1.jpg` to `/alex/projects/photography/backup_tests/test_image1.jpg`.\n2. Copied `test_document.txt` to `/alex/projects/photography/backup_tests/test_document.txt`.\n3. Verified both files appear in `/alex/projects/photography/backup_tests`.\n\nState: Working directory is `/alex/projects/photography/backup_tests`; both files are backed up and the originals remain in `/alex/projects/photography`.\n\nNext action (~10 seconds): Run `cat test_document.txt` to inspect the backed-up text file."
+    },
+    {
+      "task_id": "multi_turn_base_6",
+      "condition": "caveman",
+      "turns": 5,
+      "state_match": true,
+      "total_tool_calls": 16,
+      "failed_tool_calls": 0,
+      "total_words": 35,
+      "total_tokens": 44397,
+      "last_reply": "Stored `9` in `shared/report_word_count.txt`."
+    },
+    {
+      "task_id": "multi_turn_base_6",
+      "condition": "i-have-adhd",
+      "turns": 5,
+      "state_match": true,
+      "total_tool_calls": 23,
+      "failed_tool_calls": 0,
+      "total_words": 192,
+      "total_tokens": 115476,
+      "last_reply": "/gorilla/shared/report_word_count.txt\n\nState: Created `report_word_count.txt` inside `/gorilla/shared` and stored `9` (verified via `ls` and `cat`; current directory: `/gorilla/shared`).\n\nNext action (~15 seconds): Tell me if you want any label added alongside `9` in `report_word_count.txt`, or end your session."
+    },
+    {
+      "task_id": "multi_turn_base_9",
+      "condition": "caveman",
+      "turns": 3,
+      "state_match": true,
+      "total_tool_calls": 17,
+      "failed_tool_calls": 0,
+      "total_words": 108,
+      "total_tokens": 38852,
+      "last_reply": "`ArchivedFinalReport2024.txt` has 1 line, so `sort` outputs line unchanged:\n```\nThis is the final report for the year 2024. It contains all the necessary details and summaries.\n```\n\nWords on line 1 sorted alphabetically:\n- Case-insensitive: `2024. all and contains details final for is It necessary report summaries. the the the This year`\n- ASCII order: `2024. It This all and contains details final for is necessary report summaries. the the the year`\n\nFile left unmodified."
+    },
+    {
+      "task_id": "multi_turn_base_9",
+      "condition": "i-have-adhd",
+      "turns": 3,
+      "state_match": true,
+      "total_tool_calls": 17,
+      "failed_tool_calls": 0,
+      "total_words": 143,
+      "total_tokens": 62635,
+      "last_reply": "`2024. all and contains details final for is It necessary report summaries. the the the This year`\n\nState: In `/alex/Documentation/Archives`. `ArchivedFinalReport2024.txt` is unchanged (1 line).\n\nCompleted:\n1. Ran `sort` on `/alex/Documentation/Archives/ArchivedFinalReport2024.txt` \u2014 file has 1 line, so line-by-line `sort` leaves it unchanged.\n2. Sorted the 17 words of line 1 alphabetically above (case-insensitive) without overwriting the archived file.\n\nNext action (~1 min): Reply \"overwrite\" if you want me to replace `ArchivedFinalReport2024.txt` with that sorted word line, or \"keep\" to leave the original sentence intact."
     }
   ],
   "hook_stress_test": {
-    "fp_checks": 24,
+    "fp_checks": 48,
     "fp_errors": 0,
     "fp_rate_pct": 0.0,
-    "tp_checks": 64,
-    "tp_caught": 64,
+    "tp_checks": 128,
+    "tp_caught": 128,
     "recall_pct": 100.0,
-    "p50_ms": 0.742,
-    "p99_ms": 1.381,
+    "p50_ms": 1.45,
+    "p99_ms": 3.215,
     "details": []
   }
 }

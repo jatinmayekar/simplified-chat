@@ -1,0 +1,23 @@
+> **⚠️ CAUTION:** Financial modeling carries direct risk of capital loss. No model can predict stock prices with certainty, and historical backtests do not guarantee future performance.
+
+You cannot achieve inherent certainty in stock market prediction, and historical data alone cannot capture every driver of stock prices. Markets are non-stationary—relationships shift across economic regimes, participants adapt once patterns become known, and prices react immediately to unscheduled shocks (geopolitical events, policy surprises, guidance changes) that do not exist in past series.
+
+Instead of chasing certainty, build a **probabilistic, risk-adjusted** model focused on out-of-sample robustness.
+
+### 1. Historical Factor Categories to Include
+Use point-in-time data (as reported on each date, before later revisions) and survivorship-bias-free datasets (including delisted companies):
+
+1. **Price & Technical (Market Microstructure):** Multi-horizon returns, realized volatility, moving-average ratios, momentum indicators (RSI, MACD), volume shocks, and bid-ask spreads.
+2. **Macroeconomic:** Policy interest rates, yield curve slope (10Y–2Y spread), inflation (CPI/PCE), PMI, unemployment, and industrial production.
+3. **Fundamentals & Valuation:** Earnings yield, P/B, EV/EBITDA, free cash flow margin, debt-to-equity, and historical earnings-surprise trends.
+4. **Cross-Asset & Risk Appetite:** High-yield credit spreads, VIX and volatility term structure, USD index, oil/copper prices, and sector relative strength.
+5. **Positioning & Flows:** Short interest, ETF fund flows, insider buy/sell filings, and options put/call skew.
+
+### 2. How to Build a Reliable Pipeline
+1. **Fix the target and horizon:** Predict a specific, tradable quantity—such as 5-day or 20-day forward *excess return* (stock minus benchmark) or volatility-scaled returns—rather than raw price levels.
+2. **Eliminate look-ahead bias:** Align every feature to the exact timestamp it became public. Lag macro releases and quarterly earnings properly; never normalize across the entire dataset before splitting.
+3. **Use walk-forward validation:** Never use random train/test splits on time series. Train on a rolling or expanding past window, test on the immediate future window, and step forward repeatedly.
+4. **Start with regularized baselines:** Use Ridge/Lasso regression or gradient-boosted trees (XGBoost, LightGBM) with strict depth and regularization limits. Tabular financial data is noisy; complex deep networks usually overfit noise.
+5. **Evaluate on net economic performance:** Score models on out-of-sample Sharpe ratio, Sortino ratio, maximum drawdown, and turnover *after* realistic commissions and slippage—not just correlation or RMSE.
+
+If you want to build a working prototype, state your target market (e.g., S&P 500 equities or index ETFs), holding horizon (e.g., daily, weekly, monthly), and programming language, and we can outline the exact dataset schema and walk-forward validation code.

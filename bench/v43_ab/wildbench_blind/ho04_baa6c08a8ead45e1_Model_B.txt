@@ -1,0 +1,172 @@
+To predict the expected additional survival time for patients still alive at their current follow-up time $t_0$, use a **piecewise exponential proportional hazards model**.
+
+### Mathematical Basis
+
+For a patient with baseline covariates $X$ who is alive at $t_0$, the probability-weighted average of additional survival time $V = T - t_0$ equals the integral of the conditional survival function:
+
+$$\mathbb{E}[T - t_0 \mid T > t_0, X] = \int_{0}^{\infty} v \, f(v \mid T > t_0, X)\, dv = \int_{t_0}^{\infty} \frac{S(u \mid X)}{S(t_0 \mid X)} \, du$$
+
+Divide follow-up time into intervals $[\tau_{j-1}, \tau_j)$ with cutpoints $0 = \tau_0 < \tau_1 < \dots < \tau_K = \infty$. Within interval $j$, the patient hazard is constant:
+
+$$h_j(X) = \lambda_j \exp(\beta^\top X)$$
+
+On each active interval $[l_j, u_j)$ where $l_j = \max(t_0, \tau_{j-1})$, $u_j = \tau_j$, and width $\Delta_j = u_j - l_j$:
+
+1. For finite intervals ($\Delta_j < \infty$), add $S(l_j \mid T > t_0, X) \cdot \frac{1 - \exp(-h_j \Delta_j)}{h_j}$, then update $S(u_j \mid T > t_0, X) = S(l_j \mid T > t_0, X)\exp(-h_j \Delta_j)$.
+2. For the final interval ($\Delta_K = \infty$), add $S(l_K \mid T > t_0, X) / h_K$.
+
+---
+
+### Step-by-Step R Code
+
+1. **Prepare data**: Ensure `time > 0` and `status` is `1` (death) or `0` (alive/censored).
+2. **Split follow-up by interval**: Use `survival::survSplit()` to break each patient's record at your chosen time cutpoints (`cuts`), and compute interval exposure `py = time - tstart`.
+3. **Check interval events**: Verify every interval (especially the last interval) has at least 1 death; otherwise the estimated tail hazard approaches 0 and the unrestricted mean blows up.
+4. **Fit the piecewise hazard model**: Fit a Poisson GLM with `offset(log(py))` and no intercept (`- 1`) so each interval gets its own baseline log-hazard alongside `age` and `sex`.
+5. **Predict additional survival**: Select patients with `status == 0`, compute their interval hazards via `predict(..., type = "response")`, and sum the closed-form conditional survival integrals from $t_0$ onward.
+
+```r
+library(survival)
+
+# --- Step 1: Example clinical trial data (replace with your dataset) ---
+set.seed(42)
+n <- 300
+trial_df <- data.frame(
+  id  = seq_len(n),
+  age = rnorm(n, mean = 62, sd = 10),
+  sex = factor(sample(c("F", "M"), n, replace = TRUE))
+)
+
+# Simulate Weibull survival (time-varying hazard) + administrative censoring
+lin_pred    <- 0.03 * (trial_df$age - 60) + 0.35 * (trial_df$sex == "M")
+true_time   <- (-log(runif(n)) / (0.04 * exp(lin_pred)))^(1 / 1.2)
+censor_time <- runif(n, min = 3, max = 36)
+
+trial_df$time   <- pmin(true_time, censor_time)
+trial_df$status <- as.integer(true_time <= censor_time) # 1 = death, 0 = alive
+
+# Guard: follow-up time must be strictly positive
+if (any(trial_df$time <= 0)) {
+  stop("All patients must have time > 0 before splitting.")
+}
+
+# --- Step 2: Split follow-up into time intervals ---
+# Choose cutpoints (e.g., months) where death hazard changes
+cuts <- c(6, 12, 24)
+n_int <- length(cuts) + 1L
+
+split_df <- survSplit(
+  Surv(time, status) ~ id + age + sex,
+  data    = trial_df,
+  cut     = cuts,
+  episode = "interval"
+)
+split_df$py <- split_df$time - split_df$tstart
+split_df <- subset(split_df, py > 0)
+split_df$interval <- factor(split_df$interval, levels = seq_len(n_int))
+
+# --- Step 3: Verify every interval has >= 1 death ---
+events_by_int <- tapply(split_df$status, split_df$interval, sum)
+if (any(is.na(events_by_int) | events_by_int == 0)) {
+  stop("At least one interval has 0 deaths. Merge sparse intervals or adjust 'cuts'.")
+}
+
+# --- Step 4: Fit piecewise exponential proportional hazards model ---
+fit <- glm(
+  status ~ interval + age + sex - 1 + offset(log(py)),
+  family = poisson(link = "log"),
+  data   = split_df
+)
+
+# --- Step 5: Function to compute conditional expected additional time ---
+predict_residual_time <- function(fit, newdata, t0_col = "time", cuts, max_horizon = Inf) {
+  n_int <- length(cuts) + 1L
+  a <- c(0, cuts)
+  b <- c(cuts, Inf)
+
+  if (is.finite(max_horizon)) {
+    if (any(cuts >= max_horizon)) {
+      stop("All 'cuts' must be strictly less than 'max_horizon'.")
+    }
+    b[n_int] <- max_horizon
+  }
+
+  if (anyNA(coef(fit))) {
+    stop("Model contains NA coefficients. Simplify covariates or adjust 'cuts'.")
+  }
+
+  out <- numeric(nrow(newdata))
+  int_levels <- factor(seq_len(n_int), levels = seq_len(n_int))
+
+  for (i in seq_len(nrow(newdata))) {
+    t0 <- newdata[[t0_col]][i]
+    if (t0 >= max_horizon) {
+      out[i] <- 0
+      next
+    }
+
+    # Build 1-unit-exposure grid across all intervals for patient i
+    pat_grid <- newdata[rep(i, n_int), , drop = FALSE]
+    pat_grid$interval <- int_levels
+    pat_grid$py <- 1
+
+    # Patient-specific hazard h_j(X_i) = lambda_j * exp(beta^T X_i)
+    h <- as.numeric(predict(fit, newdata = pat_grid, type = "response"))
+
+    surv_cond <- 1.0
+    expected_add <- 0.0
+
+    for (j in seq_len(n_int)) {
+      if (b[j] <= t0) next
+
+      l_j <- max(t0, a[j])
+      u_j <- b[j]
+      delta <- u_j - l_j
+
+      if (is.infinite(delta)) {
+        if (h[j] <= 0) {
+          stop("Final interval hazard is 0; unrestricted mean is infinite. Set a finite 'max_horizon'.")
+        }
+        expected_add <- expected_add + surv_cond / h[j]
+      } else {
+        if (h[j] > 0) {
+          expected_add <- expected_add + surv_cond * (1 - exp(-h[j] * delta)) / h[j]
+          surv_cond <- surv_cond * exp(-h[j] * delta)
+        } else {
+          expected_add <- expected_add + surv_cond * delta
+        }
+      }
+    }
+    out[i] <- expected_add
+  }
+  out
+}
+
+# --- Run prediction for patients still alive (status == 0) ---
+alive_df <- subset(trial_df, status == 0)
+
+# Unrestricted expected additional survival time
+alive_df$pred_additional_time <- predict_residual_time(
+  fit     = fit,
+  newdata = alive_df,
+  t0_col  = "time",
+  cuts    = cuts
+)
+
+# Optional: Restricted expected additional time up to a clinical cap (e.g., 60 months)
+alive_df$pred_additional_60m <- predict_residual_time(
+  fit         = fit,
+  newdata     = alive_df,
+  t0_col      = "time",
+  cuts        = cuts,
+  max_horizon = 60
+)
+
+alive_df$pred_total_time <- alive_df$time + alive_df$pred_additional_time
+head(alive_df[, c("id", "age", "sex", "time", "pred_additional_time", "pred_total_time")])
+```
+
+### Practical Notes
+- **Tail extrapolation**: The unrestricted prediction assumes the hazard in the final interval $[\tau_{K-1}, \infty)$ stays constant forever. If follow-up is short, use `max_horizon` (for example, `60` months) to avoid extrapolating beyond observed clinical data.
+- **Interval selection**: Pick `cuts` based on clinical milestones and event counts so each interval contains enough deaths (typically $\ge 5$–$10$ deaths per interval for stable estimates).
+- **Uncertainty**: To get 95% confidence intervals around `pred_additional_time`, wrap steps 2–5 in a nonparametric bootstrap over patients (`trial_df`) and take the 2.5% and 97.5% quantiles.

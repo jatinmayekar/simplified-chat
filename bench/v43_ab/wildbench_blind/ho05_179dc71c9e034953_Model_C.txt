@@ -1,0 +1,27 @@
+*(Assuming `M 5 75.0 kg` is a typo for $M = 75.0\text{ kg}$, and taking $x = 0$ at the dock with $+x$ pointing away from the dock.)*
+
+**(a) Center of mass of the canoe–man system: $3.80\text{ m}$ from the dock**
+
+Initially, the uniform $5.00\text{ m}$ canoe extends from $x = 0$ to $x = 5.00\text{ m}$:
+* Canoe center of mass: $x_{c,i} = 2.50\text{ m}$ (mass $m_c = 40.0\text{ kg}$)
+* Man's initial position ($0.500\text{ m}$ from the outer end): $x_{m,i} = 5.00\text{ m} - 0.500\text{ m} = 4.50\text{ m}$ (mass $M = 75.0\text{ kg}$)
+
+$$x_{\text{CM}} = \frac{M x_{m,i} + m_c x_{c,i}}{M + m_c} = \frac{(75.0\text{ kg})(4.50\text{ m}) + (40.0\text{ kg})(2.50\text{ m})}{75.0\text{ kg} + 40.0\text{ kg}} = \frac{437.5\text{ kg}\cdot\text{m}}{115.0\text{ kg}} \approx 3.80\text{ m}$$
+
+---
+
+**(b) Man's final distance from the dock: $3.11\text{ m}$**
+
+With no external horizontal drag forces, the system's center of mass stays fixed at $x_{\text{CM}} = \frac{437.5}{115.0}\text{ m}$.
+
+Let $x_{m,f}$ be the man's final distance from the dock. Because he stops $0.500\text{ m}$ from the dock-side end and the canoe's center of mass is $2.50\text{ m}$ from that end, the canoe's final center of mass is:
+$$x_{c,f} = x_{m,f} + 2.00\text{ m}$$
+
+Substitute into the center-of-mass equation:
+$$\frac{M x_{m,f} + m_c (x_{m,f} + 2.00\text{ m})}{M + m_c} = x_{\text{CM}}$$
+
+$$75.0\,x_{m,f} + 40.0(x_{m,f} + 2.00) = 437.5$$
+
+$$115.0\,x_{m,f} + 80.0 = 437.5$$
+
+$$x_{m,f} = \frac{357.5}{115.0} \approx 3.11\text{ m}$$

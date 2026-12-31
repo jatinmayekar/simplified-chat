@@ -1,0 +1,4 @@
+[
+  "Matches with `test` under `.`:\n\nFiles:\n- `./projects/photography/test_image1.jpg`\n- `./projects/photography/test_document.txt`\n\nDirectory (empty):\n- `./projects/photography/backup_tests`",
+  "Done. Copied files into `./projects/photography/backup_tests`:\n- `test_image1.jpg` -> `backup_tests/test_image1.jpg`\n- `test_document.txt` -> `backup_tests/test_document.txt`\n\nVerified contents of `backup_tests`: `test_image1.jpg`, `test_document.txt`."
+]

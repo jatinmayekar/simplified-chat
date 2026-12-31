@@ -1,0 +1,18 @@
+{
+  "tid": "ho06_fcce3c8c56b34b08",
+  "primary_tag": "Data Analysis",
+  "intent": "The user wants to create a predictive model for the stock market that is highly reliable and incorporates all possible factors influencing stock prices as derived from historical data.",
+  "prompt": "Want assistance provided by qualified individuals enabled with experience on understanding charts using technical analysis tools while interpreting macroeconomic environment prevailing across world consequently assisting customers acquire long term advantages requires clear verdicts therefore seeking same through informed predictions written down precisely! \n\nHow can I make a model for predicting stockmarket? I want it to be most reliable  inherently certain add all the factors that can influence stock prices captured by historical data alone.",
+  "official_checklist": [
+    "Does the AI output clearly explain the steps to create a stock market prediction model using historical data?",
+    "Does the AI output discuss the use of technical analysis tools and how they can be integrated into the model?",
+    "Does the AI output address the incorporation of macroeconomic factors into the model?",
+    "Does the AI output mention the reliability and certainty aspects of the prediction model?",
+    "Does the AI output provide any examples or references to existing models or methodologies for predicting stock market trends?",
+    "Does the output provide a clear and concise explanation of how to build a reliable stock market prediction model using historical data?",
+    "Does the output mention the specific technical analysis tools and macroeconomic factors that should be considered when building the model?",
+    "Does the output discuss the limitations and potential drawbacks of relying solely on historical data for stock market predictions?",
+    "Does the output offer any insights on how to validate and test the reliability of the stock market prediction model?",
+    "Is the output well-structured, easy to understand, and free of any grammatical or spelling errors?"
+  ]
+}

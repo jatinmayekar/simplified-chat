@@ -1,0 +1,37 @@
+{
+  "lm01_328c149e": {
+    "Model_A": "v4.2",
+    "Model_B": "v4.3",
+    "Model_C": "baseline"
+  },
+  "lm02_1f07cf6d": {
+    "Model_A": "v4.2",
+    "Model_B": "baseline",
+    "Model_C": "v4.3"
+  },
+  "lm03_04ba0aeb": {
+    "Model_A": "v4.2",
+    "Model_B": "v4.3",
+    "Model_C": "baseline"
+  },
+  "lm04_ed3077a3": {
+    "Model_A": "v4.2",
+    "Model_B": "v4.3",
+    "Model_C": "baseline"
+  },
+  "lm05_f54e99e9": {
+    "Model_A": "baseline",
+    "Model_B": "v4.3",
+    "Model_C": "v4.2"
+  },
+  "lm06_b26d8c58": {
+    "Model_A": "v4.2",
+    "Model_B": "baseline",
+    "Model_C": "v4.3"
+  },
+  "lm07_379a490a": {
+    "Model_A": "v4.2",
+    "Model_B": "v4.3",
+    "Model_C": "baseline"
+  }
+}

@@ -1,0 +1,49 @@
+The best method depends on what "closest" means for your images:
+
+1. **Near-identical copies** (crops, recompression, slight color shifts): Use **perceptual hashing** (pHash / dHash via `imagehash`) and compare Hamming distance.
+2. **Same object or scene under different angles/lighting**: Use **local keypoint matching** (ORB or SIFT descriptors + FLANN/BFMatcher + Lowe's ratio test).
+3. **Visual or semantic similarity** (similar style, category, or content — best general default): Extract **embedding vectors** from a pretrained vision model (e.g., DINOv2, CLIP, or ResNet) and find the highest **cosine similarity**.
+
+### Standard Embedding Workflow
+
+1. **Preprocess** all dataset images (resize, normalize) and pass them through a pretrained model once to get $L_2$-normalized feature vectors.
+2. **Index** the vectors (NumPy matrix for $<50\text{k}$ images; `faiss` or `hnswlib` for larger sets).
+3. **Query** by embedding the new image with the same model and taking the `argmax` of the dot product (which equals cosine similarity for normalized vectors).
+
+### Minimal Example (PyTorch + `timm` + NumPy)
+
+```python
+import numpy as np
+import torch
+import timm
+from PIL import Image
+
+device = "cuda" if torch.cuda.is_available() else "cpu"
+model = timm.create_model("vit_small_patch14_dinov2.lvd142m", pretrained=True, num_classes=0).to(device).eval()
+data_cfg = timm.data.resolve_model_data_config(model)
+transform = timm.data.create_transform(**data_cfg, is_training=False)
+
+@torch.no_grad()
+def embed(img_path: str) -> np.ndarray:
+    img = Image.open(img_path).convert("RGB")
+    tensor = transform(img).unsqueeze(0).to(device)
+    feat = model(tensor)
+    feat = feat / feat.norm(dim=-1, keepdim=True)  # L2-normalize
+    return feat.cpu().numpy()[0]
+
+# 1. Precompute once for your dataset
+dataset_paths = ["img1.jpg", "img2.jpg", "img3.jpg"]
+db_vectors = np.vstack([embed(p) for p in dataset_paths])  # shape: (N, D)
+
+# 2. Query with a new image
+query_vec = embed("query.jpg")
+similarities = db_vectors @ query_vec  # cosine similarity
+best_idx = int(np.argmax(similarities))
+print(f"Closest: {dataset_paths[best_idx]} (score={similarities[best_idx]:.4f})")
+```
+
+### Practical Tips
+- **Grayscale / medical / synthetic 2D arrays** (not natural RGB photos): Pretrained RGB models still work if you stack the single channel to 3 channels, or use normalized pixel-space metrics (SSIM / MSE) if images are spatially aligned.
+- **Scale:** If you have $>100\text{k}$ images, swap `db_vectors @ query_vec` for a `faiss.IndexFlatIP` (exact) or `faiss.IndexHNSWFlat` (fast approximate) index.
+
+If you share your image type (photos, scans, sketches, UI screenshots) and dataset size, I can recommend the exact metric and index.

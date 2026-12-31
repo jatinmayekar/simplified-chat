@@ -1,0 +1,12 @@
+```abc
+X:1
+T:The Meadowlark's Jig
+R:Jig
+M:6/8
+L:1/8
+K:G
+|: GAB dBd | cAc BGB | ABA GFE | D2E G2A |
+   BAB dBd | ece gfe | dBG AFD | G3 G3 :|
+|: g2d B2d | e2c A2c | dBG E2G | FAD DEF |
+   g2d B2d | ece gfe | dBG AFD | G3 G3 :|
+```

@@ -1,0 +1,40 @@
+I cannot provide an exhaustive, college-by-college table of exact 2022 closing ranks **cross-verified from government portals and external websites**, because I do not have live internet access or access to the official 2022 round-wise allotment PDFs from MCC, AACCC, or state counselling authorities. Rather than estimating or inventing specific college closing ranks, here is what can be accurately evaluated along with the exact data gaps you will need to check on the official portals.
+
+---
+
+### 1. Crucial Correction Before Comparing 2022 vs. 2023 Data
+Counselling allotments are decided strictly by **All India Rank (AIR)**, not raw marks. Between NEET 2022 and NEET 2023, there was significant rank inflation:
+* **570 marks in NEET 2022** corresponded roughly to **~36,000–37,000 AIR**.
+* **570 marks in NEET 2023** corresponded roughly to **~48,000–50,000 AIR**.
+
+When checking 2022 cutoff data with a **±10% rank variation** around a NEET 2023 score of 570 (~48,000–50,000 AIR), your target comparison window in 2022 closing ranks is roughly **43,000 to 55,000 AIR** (not the 2022 marks of 570).
+
+---
+
+### 2. Stream-Wise Feasibility (General Category, UP Domicile, ~48k–50k AIR)
+
+| Stream | Quota / Seat Type | Typical 2022 Closing Range (UR / General) | Chance at ~48k–50k AIR (incl. 10% variation) | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| **MBBS (Govt)** | UP State Quota (85%) | ~21,000 – 23,000 AIR | **No** | Well outside the 10% rank variation window. |
+| **MBBS (Govt)** | AIQ (15%) | ~22,000 – 23,000 AIR (up to Stray) | **No** | General category AIQ govt MBBS seats closed much higher. |
+| **MBBS (Private / Deemed)** | UP State Private & Deemed (MCC) | ~50,000 to 2,00,000+ AIR (varies heavily by fees) | **High** | UP private colleges and Deemed universities (via MCC) are accessible depending on your fee budget. |
+| **BDS (Govt)** | UP State Quota (85%) | ~25,000 – 32,000 AIR (e.g., KGMU) | **Low / Unlikely** | UP has very limited govt BDS seats (mainly KGMU), which close early. |
+| **BDS (Govt)** | AIQ (15%) | ~27,000 – 55,000+ AIR (by Mop-up/Stray) | **Moderate (Borderline)** | Top dental colleges close earlier, while newer/remote govt dental colleges in AIQ often stretch toward ~45k–55k+ in later rounds. |
+| **BAMS (Govt)** | UP State AYUSH (85%) | ~35,000 – 75,000+ AIR (varies by college & round) | **High** | Top colleges (like State Ayurvedic College Lucknow) close earlier, while several UP govt Ayurvedic colleges fall within or beyond ~48k–50k AIR. |
+| **BAMS (Govt)** | AACCC AIQ (15%) & Central Univs | ~30,000 – 80,000+ AIR (by Mop-up/Stray) | **High** | Premier institutes (BHU, NIA Jaipur, etc.) generally close higher, but many state govt BAMS seats under 15% AIQ are within reach. |
+
+---
+
+### 3. Where to Cross-Verify Exact 2022 College-Wise Closing Ranks
+To get verified, college-specific 2022 closing ranks within your exact rank +10% margin, check the official round-wise allotment lists / cutoff archives directly on these government portals:
+
+1. **All India Quota (15% Govt MBBS/BDS & 100% Deemed Universities):**
+   * Authority: Medical Counselling Committee (MCC) — `mcc.nic.in` (UG Medical Counselling → Archive / Previous Year Allotment Results)
+2. **Uttar Pradesh State Quota (85% Govt MBBS/BDS & UP Private MBBS/BDS):**
+   * Authority: Directorate of Medical Education and Training (DMET/DGME UP) — `dgme.up.gov.in` and `upneet.gov.in`
+3. **All India Quota BAMS (15% Govt BAMS & Central/National Institutes like BHU, NIA, AIIA):**
+   * Authority: Ayush Admissions Central Counseling Committee (AACCC) — `aaccc.gov.in` (UG Counselling → Allotment / Cutoff Data)
+4. **Uttar Pradesh State AYUSH Quota (85% Govt & Private BAMS):**
+   * Authority: UP AYUSH Counselling Board — `upayushcounseling.upsdc.gov.in`
+
+If you share your **exact NEET 2023 All India Rank** and whether you are open to **private/deemed MBBS colleges** (along with an approximate fee limit), I can help you narrow down how to prioritize your choice-filling strategy across these counselling bodies.

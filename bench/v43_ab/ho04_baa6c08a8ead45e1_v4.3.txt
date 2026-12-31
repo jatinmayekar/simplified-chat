@@ -1,0 +1,198 @@
+To predict the probability-weighted average of **additional survival time** for a patient who is still alive at their current observed follow-up time $t_0$, you compute the **mean residual life**:
+
+$$E[T - t_0 \mid T > t_0, X_i] = \int_0^{\infty} u \, f(t_0 + u \mid T > t_0, X_i)\, du = \int_{t_0}^{\infty} \frac{S(t \mid X_i)}{S(t_0 \mid X_i)}\, dt$$
+
+Here, $X_i$ are the patient's baseline characteristics (such as age and sex), and $S(t \mid X_i)$ is the survival function.
+
+When time is partitioned into $K$ intervals $[\tau_{j-1}, \tau_j)$ with $0 = \tau_0 < \tau_1 < \dots < \tau_{K-1} < \tau_K = \infty$, the **piecewise exponential proportional hazards model** defines the hazard in interval $j$ as:
+
+$$h_j(X_i) = \lambda_{0j} \exp(X_i^\top \beta) = \exp(\alpha_j + X_i^\top \beta)$$
+
+Because the hazard is constant within each interval, the integral above has an **exact closed-form solution**.
+
+---
+
+### Step-by-Step R Code
+
+#### Step 1: Load packages and prepare trial data
+This example simulates an oncology trial with staggered enrollment, age, sex, and a hazard that changes over time. Replace `trial_df` with your real dataset.
+
+```r
+library(survival)
+library(MASS)
+
+set.seed(42)
+
+# Simulate example oncology trial data (N = 300 patients)
+# time: observed follow-up time in months (event or censoring)
+# status: 1 = death observed, 0 = still alive (censored at last follow-up)
+n <- 300
+trial_df <- data.frame(
+  id = seq_len(n),
+  age = rnorm(n, mean = 62, sd = 10),
+  sex = factor(sample(c("Female", "Male"), n, replace = TRUE))
+)
+
+# Simulate true survival times from a Weibull-like / time-varying hazard
+lin_pred <- 0.03 * (trial_df$age - 60) + 0.35 * (trial_df$sex == "Male")
+u <- runif(n)
+# Hazard increases early, then decreases after ~12 months (piecewise truth)
+true_time <- (-log(u) / (0.04 * exp(lin_pred)))^(1 / 1.2)
+
+# Simulate administrative censoring (staggered entry between 6 and 48 months)
+censor_time <- runif(n, min = 6, max = 48)
+
+trial_df$time <- pmin(true_time, censor_time)
+trial_df$status <- as.integer(true_time <= censor_time)
+```
+
+#### Step 2: Choose interval cutpoints using event-time quantiles
+Choose cutpoints based on **observed death times** (`status == 1`) so every interval—especially the final open-ended interval—contains enough events to estimate the hazard reliably.
+
+```r
+# Define K = 4 intervals using quartiles of observed death times
+event_times <- trial_df$time[trial_df$status == 1]
+cutpoints <- as.numeric(quantile(event_times, probs = c(0.25, 0.50, 0.75)))
+cutpoints <- sort(unique(cutpoints)) # ensure strictly increasing
+
+print(round(cutpoints, 2))
+```
+
+#### Step 3: Split patient follow-up into intervals
+Use `survival::survSplit()` to break each patient's observed time into person-time rows per interval. This converts the piecewise exponential survival model into an equivalent **Poisson regression**.
+
+```r
+df_split <- survSplit(
+  Surv(time, status) ~ id + age + sex,
+  data = trial_df,
+  cut = cutpoints,
+  episode = "interval"
+)
+
+df_split$pyears <- df_split$time - df_split$tstart
+df_split <- subset(df_split, pyears > 0) # guard against zero-length intervals
+df_split$interval <- factor(
+  df_split$interval,
+  levels = seq_len(length(cutpoints) + 1)
+)
+```
+
+#### Step 4: Fit the piecewise exponential proportional hazards model
+Using `0 + interval` estimates one baseline log-hazard ($\alpha_j$) per interval, while `offset(log(pyears))` accounts for person-time at risk.
+
+```r
+fit_pw <- glm(
+  status ~ 0 + interval + age + sex + offset(log(pyears)),
+  family = poisson(link = "log"),
+  data = df_split
+)
+
+summary(fit_pw)
+```
+
+#### Step 5: Compute expected additional survival time for living patients
+The function below computes the exact closed-form integral of $S(t \mid T > t_0, X_i)$ from $t_0$ to $t_0 + \text{max\_horizon}$ (default `Inf` for full expected remaining time). It also supports Monte Carlo 95% confidence intervals using the fitted parameter covariance matrix.
+
+```r
+# Exact closed-form integral of conditional survival from t0 onward
+calc_mean_residual <- function(h_vec, cutpoints, t0, max_horizon = Inf) {
+  k <- length(h_vec)
+  starts <- c(0, cutpoints)
+  ends <- c(cutpoints, Inf)
+  t_max <- t0 + max_horizon
+
+  surv_cond <- 1.0
+  expected_add_time <- 0.0
+
+  for (j in seq_len(k)) {
+    a <- max(starts[j], t0)
+    b <- min(ends[j], t_max)
+    if (b <= a) next
+
+    delta <- b - a
+    h <- h_vec[j]
+
+    if (is.infinite(delta)) {
+      if (h <= 0) {
+        warning("Zero hazard in final open-ended interval; expected time is infinite.")
+        return(Inf)
+      }
+      expected_add_time <- expected_add_time + surv_cond / h
+      surv_cond <- 0.0
+    } else {
+      if (h == 0) {
+        expected_add_time <- expected_add_time + surv_cond * delta
+      } else {
+        surv_step <- exp(-h * delta)
+        expected_add_time <- expected_add_time + surv_cond * (1 - surv_step) / h
+        surv_cond <- surv_cond * surv_step
+      }
+    }
+  }
+
+  expected_add_time
+}
+
+# Predict expected additional time + 95% CI for a single patient
+predict_residual_patient <- function(fit, cutpoints, patient_row,
+                                     max_horizon = Inf, n_sim = 1000) {
+  k <- length(cutpoints) + 1
+  interval_levels <- levels(fit$data$interval)
+
+  # Build K rows (one per time interval) with pyears = 1 so log(pyears) = 0
+  nd <- patient_row[rep(1, k), , drop = FALSE]
+  nd$interval <- factor(interval_levels, levels = interval_levels)
+  nd$pyears <- 1
+
+  # Point estimate of interval hazards h_j(X_i)
+  h_hat <- exp(as.numeric(predict(fit, newdata = nd, type = "link")))
+  est <- calc_mean_residual(h_hat, cutpoints, t0 = patient_row$time, max_horizon = max_horizon)
+
+  # Parametric bootstrap (Monte Carlo) for 95% confidence interval
+  beta_hat <- coef(fit)
+  v_mat <- vcov(fit)
+  x_mat <- model.matrix(delete.response(terms(fit)), data = nd)
+
+  theta_draws <- MASS::mvrnorm(n = n_sim, mu = beta_hat, Sigma = v_mat)
+  h_sim <- exp(x_mat %*% t(theta_draws)) # K x n_sim matrix
+
+  sim_vals <- apply(h_sim, 2, function(h_col) {
+    calc_mean_residual(h_col, cutpoints, t0 = patient_row$time, max_horizon = max_horizon)
+  })
+
+  ci <- as.numeric(quantile(sim_vals, probs = c(0.025, 0.975), na.rm = TRUE))
+
+  c(pred_add_time = est, ci_lower = ci[1], ci_upper = ci[2])
+}
+```
+
+#### Step 6: Run predictions on all patients still alive (`status == 0`)
+
+```r
+alive_patients <- subset(trial_df, status == 0)
+
+preds <- t(sapply(seq_len(nrow(alive_patients)), function(i) {
+  predict_residual_patient(
+    fit = fit_pw,
+    cutpoints = cutpoints,
+    patient_row = alive_patients[i, , drop = FALSE],
+    max_horizon = Inf, # change to e.g. 60 for 5-year restricted residual time
+    n_sim = 500
+  )
+}))
+
+result_df <- cbind(alive_patients, as.data.frame(preds))
+result_df$pred_total_survival <- result_df$time + result_df$pred_add_time
+
+head(result_df[, c("id", "age", "sex", "time", "pred_add_time",
+                   "ci_lower", "ci_upper", "pred_total_survival")])
+```
+
+---
+
+### Key Methodological Considerations
+
+1. **Tail Assumption ($\tau_{K-1}$ to $\infty$):** The full mean residual life assumes the constant hazard estimated in the final interval $[\tau_{K-1}, \infty)$ applies indefinitely. If follow-up is short, set `max_horizon` (for example, `60` months) to compute **restricted mean residual survival** instead of extrapolating to infinity.
+2. **Non-Zero Hazard in the Last Interval:** Always verify that the final interval contains enough observed deaths (`sum(df_split$status[df_split$interval == K]) >= 5`). If the last interval has zero events, the estimated hazard drops toward zero and the unlimited integral diverges.
+3. **Time-Varying Covariate Effects:** The `glm` formula above assumes proportional hazards (age and sex scale the hazard by the same factor in every interval). If a covariate's effect changes over time, replace `+ age` with `+ interval:age` in `glm()`.
+4. **Non-Informative Censoring:** This method assumes patients still alive at $t_0$ have the same future hazard (conditional on `age` and `sex`) as patients already observed past $t_0$.

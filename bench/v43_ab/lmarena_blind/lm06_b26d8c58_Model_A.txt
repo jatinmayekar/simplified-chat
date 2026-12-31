@@ -1,0 +1,130 @@
+Your suspicion is right. `requests.get(full_url)` does not send your Microsoft login credentials or session cookies, so Power BI returns an **HTML sign-in page** instead of a PDF. Your script saves that HTML text as `AriaPark.pdf`, which Adobe Acrobat Reader cannot open.
+
+You can confirm this by opening `AriaPark.pdf` in Notepad—you will see HTML code starting with `<!DOCTYPE html>` instead of `%PDF-`.
+
+Because `app.powerbi.com` uses interactive Microsoft Entra ID (Azure AD) login and JavaScript redirects, `requests.get()` alone cannot log in to that URL. You have two reliable ways to automate this in Python.
+
+---
+
+### Option 1: Browser automation with Playwright (Easiest, works with My Workspace & MFA)
+
+Because your report is in `groups/me` (My Workspace), the official REST API often requires a Premium/PPU/Fabric capacity. **Playwright** automates Microsoft Edge/Chromium directly, handles MFA via a saved browser profile, and captures the downloaded PDF.
+
+1. Install Playwright:
+   ```bash
+   pip install playwright
+   playwright install msedge
+   ```
+
+2. Run this script (first run opens Edge so you can sign in once; later runs reuse your saved session):
+   ```python
+   from pathlib import Path
+   from playwright.sync_api import sync_playwright
+
+   full_url = (
+       "https://app.powerbi.com/groups/me/rdlreports/"
+       "1bdef01c-30a3-4150-aff2-b3ec4c9edf86"
+       "?rp:AdviceDeathScriptMERGEDMonthStartDate=6/1/2023"
+       "&rp:AdviceDeathScriptMERGEDIncomingcall=Aria%20Park"
+       "&rdl:format=PDF"
+   )
+
+   profile_dir = str(Path("./edge_pbi_profile").resolve())
+   output_path = Path("AriaPark.pdf")
+
+   with sync_playwright() as p:
+       context = p.chromium.launch_persistent_context(
+           user_data_dir=profile_dir,
+           channel="msedge",
+           headless=False,  # Keep False on first run to complete sign-in/MFA
+           accept_downloads=True,
+       )
+       page = context.new_page()
+
+       with page.expect_download(timeout=120_000) as download_info:
+           page.goto(full_url, wait_until="commit")
+
+       download = download_info.value
+       download.save_as(output_path)
+       context.close()
+
+   if not output_path.read_bytes().startswith(b"%PDF-"):
+       raise ValueError("Downloaded file is not a valid PDF.")
+
+   print(f"Saved valid PDF to {output_path}")
+   ```
+
+---
+
+### Option 2: Power BI REST API (`ExportTo`)
+
+Use this if your workspace is on **Premium, PPU, or Fabric capacity** and you have (or can create) an Entra ID App Registration with `Report.Read.All` delegated permission.
+
+1. Install dependencies:
+   ```bash
+   pip install msal requests
+   ```
+
+2. Authenticate with `msal`, trigger `ExportTo`, poll until done, and verify the downloaded bytes:
+   ```python
+   import time
+   import msal
+   import requests
+
+   TENANT_ID = "your-tenant-id"
+   CLIENT_ID = "your-app-client-id"
+   REPORT_ID = "1bdef01c-30a3-4150-aff2-b3ec4c9edf86"
+
+   authority = f"https://login.microsoftonline.com/{TENANT_ID}"
+   scopes = ["https://analysis.windows.net/powerbi/api/Report.Read.All"]
+
+   app = msal.PublicClientApplication(CLIENT_ID, authority=authority)
+   result = app.acquire_token_interactive(scopes=scopes)
+   if "access_token" not in result:
+       raise RuntimeError(f"Login failed: {result.get('error_description')}")
+
+   headers = {
+       "Authorization": f"Bearer {result['access_token']}",
+       "Content-Type": "application/json",
+   }
+
+   base_url = f"https://api.powerbi.com/v1.0/myorg/reports/{REPORT_ID}"
+   payload = {
+       "format": "PDF",
+       "paginatedReportConfiguration": {
+           "parameterValues": [
+               {"name": "AdviceDeathScriptMERGEDMonthStartDate", "value": "6/1/2023"},
+               {"name": "AdviceDeathScriptMERGEDIncomingcall", "value": "Aria Park"},
+           ]
+       },
+   }
+
+   # 1. Start export job
+   start_resp = requests.post(f"{base_url}/ExportTo", headers=headers, json=payload, timeout=30)
+   start_resp.raise_for_status()
+   export_id = start_resp.json()["id"]
+
+   # 2. Poll until export finishes
+   while True:
+       status_resp = requests.get(f"{base_url}/exports/{export_id}", headers=headers, timeout=30)
+       status_resp.raise_for_status()
+       state = status_resp.json()
+       if state["status"] == "Succeeded":
+           break
+       if state["status"] == "Failed":
+           raise RuntimeError(f"Export failed: {state}")
+       time.sleep(2)
+
+   # 3. Download and validate PDF
+   file_resp = requests.get(f"{base_url}/exports/{export_id}/file", headers=headers, timeout=60)
+   file_resp.raise_for_status()
+   if not file_resp.content.startswith(b"%PDF-"):
+       raise ValueError("Response is not a valid PDF.")
+
+   with open("AriaPark.pdf", "wb") as f:
+       f.write(file_resp.content)
+
+   print("Report downloaded successfully.")
+   ```
+
+*(Tip: Always check `response.content.startswith(b"%PDF-")` or `response.headers.get("Content-Type")` before saving so your script fails early instead of writing an unreadable file.)*

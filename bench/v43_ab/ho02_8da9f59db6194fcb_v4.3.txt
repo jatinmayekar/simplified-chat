@@ -1,0 +1,26 @@
+I cannot produce a cross-verified, college-by-college 2022 cutoff table for two reasons:
+
+1. **No live data access:** I do not have internet or database access to pull and cross-verify official 2022 closing-rank PDFs from MCC (`mcc.nic.in`), UP DGME (`upneet.gov.in`), AACCC (`aaccc.gov.in`), state counselling portals, or third-party trackers. Any specific college closing ranks listed from memory would be unverified and unreliable.
+2. **Rank vs. marks shift (2022 vs. 2023):** Counselling and seat allotment use **All India Rank (AIR)**, not raw marks. A score of 570 in NEET 2023 corresponds to a noticeably lower (higher-number) AIR than 570 did in NEET 2022 due to score inflation, so matching 2023 marks directly against 2022 marks will give wrong college predictions.
+
+### What You Need to Filter Official 2022 Data
+
+1. Take your exact **NEET 2023 AIR** from your scorecard (for 570 marks in 2023, this is roughly in the ~48,000–50,000 range, *unverified without your scorecard*).
+2. Compute your **+10% rank upper bound**:
+   $$\text{Max Target Rank} = \text{Your 2023 AIR} \times 1.10$$
+   *(Example: if your AIR is 49,000, look at 2022 closing ranks up to ~53,900.)*
+3. Match that AIR range against **2022 final/mop-up/stray-vacancy closing ranks** (not marks) for the **General / UR** category.
+
+### Expected Stream & Quota Outlook (Unverified — Confirm via Official PDFs)
+
+| Stream | Quota / College Type | Realistic Outlook at ~570 Marks (NEET 2023, UR, UP) | Official Source to Cross-Verify 2022 Closing Ranks |
+| :--- | :--- | :--- | :--- |
+| **MBBS** | All India Quota (15% AIQ — Govt across India) | Very low / unlikely (AIQ UR Govt MBBS typically closes well ahead of ~48k–50k AIR) | `mcc.nic.in` → UG Medical → 2022 Round-wise/Stray Vacancy Closing Rank PDFs |
+| **MBBS** | UP State Quota (85% — UP Govt Medical Colleges) | Very low / unlikely for UR (UP Govt UR seats usually close tighter than or near AIQ UR limits) | `upneet.gov.in` / `dgme.up.gov.in` → UP NEET UG 2022 Allotment Lists |
+| **MBBS** | UP State Private Colleges & Deemed Universities | Strong chance in many UP private medical colleges and Deemed universities (Open/Management quota) | `upneet.gov.in` (UP Private 2022 Round 1/2/Mop-up) & `mcc.nic.in` (Deemed) |
+| **BDS** | 15% AIQ & UP 85% State Quota (Govt Dental Colleges) | Moderate to good chance in several Govt BDS colleges (especially later/mop-up rounds; verify exact 2022 AIR) | `mcc.nic.in` (15% AIQ BDS) & `upneet.gov.in` (UP State BDS) |
+| **BDS** | Private / Deemed Dental Colleges | Very high chance across India | `upneet.gov.in` & `mcc.nic.in` |
+| **BAMS** | 15% AIQ (AACCC) & UP 85% State AYUSH Quota (Govt BAMS) | Moderate to high chance depending on exact 2023 AIR and round (verify 2022 UP AYUSH & AACCC UR closing ranks) | `aaccc.gov.in` (15% AIQ AYUSH 2022) & `upayushcounseling.upsdc.gov.in` (UP State AYUSH 2022) |
+| **BAMS** | Private / Deemed BAMS Colleges | Very high chance across India | `aaccc.gov.in` & state AYUSH portals |
+
+If you share your **exact NEET 2023 AIR** and paste or upload the 2022 closing-rank tables/PDFs from those portals, I can filter and format the exact matching colleges within your ±10% rank window into a table.

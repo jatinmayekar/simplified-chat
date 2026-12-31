@@ -1,0 +1,48 @@
+*(Note: "M 5 75.0 kg" is a typographical/OCR error for $M = 75.0\text{ kg}$.)*
+
+### Coordinate System
+Let the end of the dock be the origin ($x = 0$), with the $+x$-axis pointing away from the dock along the length of the canoe.
+- Length of the canoe: $L = 5.00\text{ m}$
+- Mass of the man: $M = 75.0\text{ kg}$
+- Mass of the canoe: $m_c = 40.0\text{ kg}$
+
+Initially, the dock-side end of the canoe is at $x = 0$ and the outer end is at $x = 5.00\text{ m}$:
+- Assuming the canoe is uniform, its initial center of mass is at its midpoint:
+  $$x_c = \frac{5.00\text{ m}}{2} = 2.50\text{ m}$$
+- The man stands $0.500\text{ m}$ from the outer end of the canoe (consistent with the hint that he walks toward the dock-side end):
+  $$x_m = 5.00\text{ m} - 0.500\text{ m} = 4.50\text{ m}$$
+
+---
+
+### (a) Center of mass of the canoe–man system
+
+$$x_{\text{CM}} = \frac{M x_m + m_c x_c}{M + m_c}$$
+
+$$x_{\text{CM}} = \frac{(75.0\text{ kg})(4.50\text{ m}) + (40.0\text{ kg})(2.50\text{ m})}{75.0\text{ kg} + 40.0\text{ kg}}$$
+
+$$x_{\text{CM}} = \frac{337.5\text{ kg}\cdot\text{m} + 100.0\text{ kg}\cdot\text{m}}{115.0\text{ kg}} = \frac{437.5\text{ kg}\cdot\text{m}}{115.0\text{ kg}} \approx 3.80\text{ m}$$
+
+The center of mass of the system is **$3.80\text{ m}$** from the dock.
+
+---
+
+### (b) Man's final distance from the dock
+
+Neglecting drag, there are no external horizontal forces acting on the canoe–man system, so the position of the system's center of mass remains constant:
+$$x_{\text{CM}}' = x_{\text{CM}} = 3.804\text{ m}$$
+
+Let $x_m'$ be the man's final distance from the dock. Since he walks to a position $0.500\text{ m}$ from the dock-side end of the canoe and the canoe's center of mass is $2.50\text{ m}$ from that end, the canoe's final center of mass is at:
+$$x_c' = x_m' + 2.00\text{ m}$$
+
+Using the center-of-mass formula for the final positions:
+$$x_{\text{CM}}' = \frac{M x_m' + m_c x_c'}{M + m_c} = \frac{M x_m' + m_c (x_m' + 2.00\text{ m})}{M + m_c}$$
+
+$$3.804\text{ m} = \frac{(75.0\text{ kg})x_m' + (40.0\text{ kg})(x_m' + 2.00\text{ m})}{115.0\text{ kg}}$$
+
+$$(3.804\text{ m})(115.0\text{ kg}) = (115.0\text{ kg})x_m' + 80.0\text{ kg}\cdot\text{m}$$
+
+$$437.5\text{ kg}\cdot\text{m} = (115.0\text{ kg})x_m' + 80.0\text{ kg}\cdot\text{m}$$
+
+$$x_m' = \frac{357.5\text{ kg}\cdot\text{m}}{115.0\text{ kg}} \approx 3.11\text{ m}$$
+
+He is **$3.11\text{ m}$** from the dock.

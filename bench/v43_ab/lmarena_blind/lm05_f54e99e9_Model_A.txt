@@ -1,0 +1,58 @@
+In AWS Lambda, the **Memory** setting isn't just about RAM—it is the single configuration dial that controls **CPU power, network bandwidth, and V8 memory management**. 
+
+Because of how Node.js works under the hood, increasing memory affects performance in several distinct ways—with an important ceiling you should know about.
+
+---
+
+### 1. CPU Scaling (and the 1,769 MB Node.js "Ceiling")
+AWS Lambda allocates CPU power proportionally to the memory you configure:
+* **1,769 MB = 1 full vCPU**
+* Up to **10,240 MB = 6 vCPUs**
+
+**How this affects Node.js:**
+* **Below 1,769 MB:** Your Node.js function only gets a *fraction* of a vCPU. Moving from 128 MB to 512 MB or 1,024 MB gives the single JavaScript event loop dramatically more CPU time, speeding up execution almost linearly for CPU-heavy work.
+* **Above 1,769 MB:** Node.js executes JavaScript on a **single main thread**. Adding more vCPUs (e.g., going to 3,008 MB for ~1.7 vCPUs) **will not** speed up standard synchronous/async JS code, because a single thread can only saturate 1 vCPU at a time.
+* **When >1,769 MB *does* help Node.js:**
+  * You explicitly use `worker_threads` or child processes.
+  * You rely heavily on Node's `libuv` thread pool (default 4 threads) for `fs`, `crypto`, `zlib` compression, or `dns.lookup`.
+  * V8 uses background threads for JIT compilation and concurrent Garbage Collection.
+
+---
+
+### 2. Cold Start Speed
+Cold starts in Node.js involve spinning up the runtime, parsing/compiling JavaScript, loading `node_modules`, and running initialization code (like initializing AWS SDK clients or DB connections).
+* **This phase is heavily CPU-bound.**
+* Running a Node.js Lambda at **128 MB** often results in painful cold starts (e.g., 1–3+ seconds depending on bundle size).
+* Bumping memory to **512 MB – 1,769 MB** often cuts cold start duration in half or more because the V8 engine gets far more CPU to parse and compile your code.
+
+---
+
+### 3. V8 Heap Size & Garbage Collection (GC)
+Node.js runs on the V8 engine, which manages memory via Garbage Collection.
+* **Low memory (e.g., 128 MB – 256 MB):** Leaves a very small V8 heap. If your function parses large JSON payloads or processes streams, V8 has to pause execution frequently to run aggressive Garbage Collection cycles, slowing down your code—or crashing with an `Out of Memory` error.
+* **Higher memory:** Gives V8 more breathing room, reducing GC frequency and CPU overhead spent cleaning up memory. *(Note: AWS Lambda automatically configures V8's memory limits based on your Lambda memory setting, though very memory-intensive apps can still tune `--max-old-space-size` via `NODE_OPTIONS` if needed.)*
+
+---
+
+### 4. Network Bandwidth & I/O Workloads
+Higher memory tiers also receive proportionally higher network throughput.
+* **Purely I/O-bound functions** (e.g., waiting 500ms for a third-party API or DynamoDB query): Raising memory won't make the remote database respond faster. Once you have enough memory/CPU for fast TLS handshakes and JSON serialization (usually **256 MB – 512 MB**), adding more memory yields diminishing returns on latency.
+* **Data-heavy I/O** (e.g., downloading/uploading large S3 files, heavy JSON parsing): Benefits noticeably from higher memory due to increased network bandwidth and faster serialization.
+
+---
+
+### 5. The Cost-Performance Paradox
+AWS bills Lambda by **GB-seconds** (Memory × Duration). 
+
+Because higher memory gives you more CPU, **increasing memory often costs the same—or even less—while running faster**:
+* **Example:** A CPU-heavy function takes **1,000 ms** at **256 MB**, vs. **250 ms** at **1,024 MB** (4× memory, 4× CPU).
+* The cost for both invocations is virtually identical, except the 1,024 MB configuration finishes **4× faster**.
+
+---
+
+### Practical Rules of Thumb for Node.js Lambdas
+1. **Avoid 128 MB in production** for anything non-trivial; cold starts and GC pressure usually make it both slow and poor value.
+2. **Start at 512 MB – 1,024 MB** for typical REST APIs or event handlers.
+3. **Target ~1,769 MB** for CPU-intensive single-threaded tasks (SSR, heavy validation/transformation, crypto, large cold-start bundles). Only go higher if you need the RAM or use `worker_threads` / `libuv`-heavy operations.
+4. **Shrink your bundle first:** Using `esbuild` or Webpack to tree-shake dependencies (and using AWS SDK v3 modular imports) often speeds up Node.js cold starts more cheaply than throwing memory at a bloated `node_modules` folder.
+5. **Benchmark, don't guess:** Use an open-source tool like **[AWS Lambda Power Tuning](https://github.com/alexcasalboni/aws-lambda-power-tuning)** to automatically invoke your function across multiple memory tiers and graph the exact sweet spot between speed and cost.

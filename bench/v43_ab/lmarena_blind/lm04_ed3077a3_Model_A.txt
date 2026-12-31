@@ -1,0 +1,69 @@
+### Phase 1: Financial, Contractual, and Mental Reset (Weeks 1–4)
+
+1. **Audit your exit constraints.** Review your firm’s partnership or employment agreement for non-competes, non-solicitation clauses, garden leave, and IP assignment provisions. Do not build prototypes on firm hardware, firm email, or billable time.
+2. **Establish a 24-month personal runway.** Enterprise B2B sales cycles in legal and finance take 3–9 months. Ring-fence cash so you are not forced to take bad investor terms or pivot prematurely.
+3. **Shift from risk-elimination to risk-pricing.** As an M&A lawyer, you are trained to find every edge-case risk and kill bad variables. As a founder, your job is to ship an imperfect product fast, talk to users daily, and let real market friction kill bad hypotheses.
+4. **Target the right economic buyer.** Avoid selling efficiency tools to BigLaw partners whose business model relies on billable hours unless the tool directly helps them win pitches or write off less associate time. Focus instead on buyers who pay for *outcomes* and *speed*:
+   * Private equity deal and portfolio operations teams
+   * Corporate development teams at serial acquirers
+   * Representations & Warranties Insurance (RWI) underwriters and brokers
+   * Investment banks and accounting/QoE advisors
+
+---
+
+### Phase 2: Narrow Problem Discovery (Months 1–2)
+
+1. **Pick a specific, high-friction M&A bottleneck.** Skip generic "AI contract review" or "AI legal assistant"—those markets are crowded with well-funded incumbents (Harvey, Hebbia, Legora) and thin moats. Look at messy, multi-document, high-stakes workflows you lived through:
+   * **Pre-LOI / Diligence:** Turning unstructured VDR dumps into structured risk matrices mapped directly to SPA reps, warranties, and disclosure schedules.
+   * **Post-Merger Integration (PMI):** Extracting ongoing commercial obligations, change-of-control notice deadlines, earn-out triggers, and TSA milestones from signed deal sets into operational trackers.
+   * **Specialty Vertical Diligence:** Industry-specific diligence (e.g., healthcare regulatory, government contracts, SaaS IP/open-source compliance, environmental permits) where general LLMs fail without domain taxonomy.
+2. **Run 25–30 "Mom Test" interviews.** Reach out to former clients, opposing counsel, PE associates, and corp dev directors. Do not pitch a product. Ask:
+   * *"Walk me through the last deal that went sideways or blew its timeline. Where did the team spend 80 hours doing manual work?"*
+   * *"How much did you pay outside counsel or vendors for that part of the deal?"*
+   * *"What tools did you try, and why did your associates revert to Excel and Word?"*
+3. **Map the willingness to pay.** Look for a problem where teams already spend $25k–$150k per deal in human labor or external fees, or where missed details cause direct financial loss (e.g., missed earn-out notices, invalid assignments, broken customer contracts).
+
+---
+
+### Phase 3: Technical Co-Founder & MVP Architecture (Months 2–4)
+
+1. **Recruit a technical co-founder—do not outsource the MVP.** Agencies build brittle demos and leave you unable to iterate when enterprise buyers demand changes. Use your M&A network (tech founders you previously sold/bought, tech-sector PE contacts, or YC/South Park Commons founder networks) to find a senior/staff engineer experienced with production LLM systems, document parsing, and retrieval pipelines.
+2. **Keep the equity and governance simple.** Standard 4-year vesting with a 1-year cliff, 83(b) election filed immediately, Delaware C-Corp. Resist the urge to draft a 60-page bespoke shareholder agreement on day one; use standard YC/Clerky templates so your technical co-founder trusts you are acting as a peer, not opposing counsel.
+3. **Design for zero-hallucination verification from day one.** In M&A, an AI that is 95% right and silently invents the other 5% is unusable. Your core architecture must enforce:
+   * **Deterministic ingestion:** High-accuracy OCR and table/layout parsing for scanned PDFs, redlines, and multi-tab Excel files.
+   * **Strict provenance:** Every extracted risk, clause, or number must link to an exact page, paragraph, and bounding box in the source VDR document so a human can verify it in 2 seconds.
+   * **Evaluation harness:** Build a golden dataset of anonymized/synthetic deal documents (graded by you) to benchmark model accuracy every time you tweak prompts or swap models.
+
+---
+
+### Phase 4: Paid Design Partners & "Concierge" Validation (Months 4–6)
+
+1. **Sell before the software is automated.** Approach 3–5 warm contacts from Phase 2 and offer a paid pilot ($10k–$25k per deal or a 90-day flat fee) to solve their specific bottleneck on a live or recent deal.
+2. **Run a human-in-the-loop backend.** Behind a clean web interface, use your AI pipeline to do 70–80% of the extraction and synthesis, while you manually QA and correct the remaining 20–30% before delivering the output. This lets you ship value immediately while observing every single failure mode of the AI on real deal documents.
+3. **Solve enterprise data security immediately.** M&A data is crown-jewel MNPI. Even during pilots:
+   * Use enterprise LLM APIs with contractual Zero Data Retention (ZDR) and no training guarantees (e.g., AWS Bedrock, Azure OpenAI, Anthropic Enterprise).
+   * Isolate tenant data cleanly (encrypted at rest/in transit, automatic purge options post-deal).
+   * Draft a crisp, fair 2-page pilot DPA and NDA—do not stall a $15k pilot for 6 weeks arguing over uncapped indemnification.
+4. **Watch usage, not compliments.** A successful pilot ends with the customer asking to run the *next* deal on your platform and offering to sign an annual contract or per-deal commitment.
+
+---
+
+### Phase 5: Productization, Compliance, and Pre-Seed Capital (Months 6–10)
+
+1. **Automate the bottlenecks uncovered in the concierge phase.** Replace your manual QA steps with automated verification agents, multi-pass cross-checking (e.g., checking a contract against a disclosure schedule), and native export formats buyers actually use (clean Word redlines, Excel risk trackers, or Jira/Asana PMI tasks).
+2. **Integrate into the existing deal stack.** Buyers will not move their data room for you. Build direct connectors to Datasite, Intralinks, Box, SharePoint, and iManage so documents flow into your tool with minimal friction.
+3. **Start SOC 2 Type I/II immediately.** Use a compliance automation platform (Vanta, Drata) early. Mid-market PE firms and Fortune 500 corp dev teams will block procurement without SOC 2 and a clean security questionnaire.
+4. **Raise smart capital (only if needed).** With 2–3 paying design partners and clear per-deal ROI, you have two strong paths:
+   * **Strategic Angels / Seed:** Raise $750k–$2M from PE partners, GCs, and M&A founders in your network alongside one institutional B2B/AI seed fund. Strategic angels become your distribution channel.
+   * **Bootstrapped / Capital-Efficient:** If you charge $50k–$150k/year to 10 PE firms, you are near $1M ARR with minimal burn and full ownership.
+
+---
+
+### Phase 6: Repeatable Go-To-Market & Defensibility (Months 10–18)
+
+1. **Shift from personal favors to repeatable sales.** Hire or partner for top-of-funnel outbound only after *you* have closed 5–10 customers who didn't know you personally before the sales cycle.
+2. **Build channel distribution.** Partner with non-competing deal ecosystem players who touch every transaction: M&A boutiques, RWI brokers, quality-of-earnings (QoE) accounting firms, and VDR providers.
+3. **Build a real moat beyond prompts.** Foundation models will get smarter every 6 months. Your long-term defensibility comes from:
+   * **Proprietary workflow state:** Capturing how human deal teams edit, override, and resolve flagged issues (creating feedback data no foundation model has).
+   * **System of record lock-in:** Owning the post-close obligation tracker or the firm's institutional deal precedent library ("how did we negotiate this indemnity cap across our last 40 buyouts?").
+   * **Regulatory & audit trust:** Becoming the pre-approved, security-cleared vendor inside major PE funds and corporate legal departments.

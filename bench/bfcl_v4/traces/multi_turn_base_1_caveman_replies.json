@@ -1,0 +1,6 @@
+[
+  "Yes. Current directory `/alex`.\n\nContents (`ls -a`):\n- `workspace` (no hidden items)",
+  "In `/alex/workspace`.\n\nNote: `archive` directory already existed (empty), and only one `log.txt` found.\nMoved `log.txt` to `archive/log.txt`.",
+  "In `/alex/workspace/archive`, `grep` for `Error` in `log.txt` found 1 matching line:\n\n`This is a log file. No errors found. Another line. Yet another line. Error: Something went wrong. Final line.`\n\nExact match `Error` appears once (`Error: Something went wrong.`).",
+  "Last 20 lines of `/alex/workspace/archive/log.txt` (file has 1 line):\n\n`This is a log file. No errors found. Another line. Yet another line. Error: Something went wrong. Final line.`"
+]

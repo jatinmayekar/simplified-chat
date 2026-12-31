@@ -1,0 +1,5 @@
+{
+  "tid": "lm07_379a490a",
+  "cluster": "Advanced Algebra and Number Theory",
+  "prompt": "Consider the state:\n$$\\ket{\\psi} = \\frac{\\ket{00} + \\ket{01} + \\ket{10}}{\\sqrt{3}}$$\n\n(a). Calculate the reduced density matrix of the second qubit of $\\ket{\\psi}$."
+}
