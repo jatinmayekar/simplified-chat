@@ -59,7 +59,7 @@ def style_ax(ax, t: dict) -> None:
 
 def make_fig1(theme_name: str) -> None:
     t = THEMES[theme_name]
-    plt.rcParams["font.family"] = "DejaVu Sans"
+    plt.rcParams["font.family"] = "Liberation Sans"
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.4), dpi=300)
     fig.patch.set_facecolor(t["bg"])
 
@@ -118,7 +118,7 @@ def make_fig1(theme_name: str) -> None:
 
 def make_fig2(theme_name: str) -> None:
     t = THEMES[theme_name]
-    plt.rcParams["font.family"] = "DejaVu Sans"
+    plt.rcParams["font.family"] = "Liberation Sans"
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.4), dpi=300)
     fig.patch.set_facecolor(t["bg"])
 
@@ -169,9 +169,9 @@ def make_fig2(theme_name: str) -> None:
         "Adversarial Stress-Test & Live Multi-Turn Tool Calling (All BFCL v4 Conditions: 4/4 State Accuracy, 0 Tool Errors)",
         color=t["muted"],
         fontsize=9.5,
-        y=0.02,
+        y=0.04,
     )
-    plt.tight_layout(rect=[0, 0.05, 1, 1], w_pad=2.4)
+    plt.tight_layout(rect=[0, 0.09, 1, 1], w_pad=2.4)
     fig.savefig(OUT_DIR / f"02_agent_benchmarks_{theme_name}.png", dpi=300, facecolor=t["bg"])
     plt.close(fig)
 
