@@ -103,11 +103,42 @@ REPORT:
 
 ---
 
-## 5. `NEXT` Action Tags
+## 5. `→ Next:` Action Line (Tufte / ANSI Clean Format)
 
-End T1–T3 responses with at most one `NEXT` line when follow-up is needed:
-- `NEXT: [TEST]` — User must run hardware, HIL, or manual test.
-- `NEXT: [APPROVE]` — Waiting for user sign-off on `SPEC LOCK`, high-blast-radius `PLAN`, or destructive action.
-- `NEXT: [INPUT]` — Waiting for missing values or disambiguation.
-- `NEXT: [MERGE]` — Ready to merge or open PR.
-- `NEXT: [DEPLOY]` — Ready to flash firmware or deploy.
+End T1–T3 responses with at most one left-margin `→ **Next:**` line when follow-up is needed (zero bracket tags like `[INPUT]` or `[APPROVE]`):
+- **Test needed:** `→ **Next:** Run <exact manual/HIL test> and report pass/fail.`
+- **Approval needed:** `→ **Next:** Reply **approve** to start M1, or specify edits.`
+- **Input needed:** `→ **Next:** Provide <exact missing value or choice>.`
+- **Merge / Deploy:** `→ **Next:** Reply **merge** to land on main, or **diff** to inspect first.`
+
+---
+
+## 6. Tactical Status & Readback (Patrol Comms — Location-First + CAN + Readback)
+
+Inspired by police patrol / NIMS plain-language radio discipline (zero 10-code jargon, fixed slot order so the human's eye never hunts).
+
+### A. Mid-Run Status Update & Incident Report (Location-First + CAN)
+Use for mid-run status checks (`stat?`), bug reports, and subagent escalations. Always put **Location / Target** first (so even line 1 alone is actionable), followed by **Conditions → Actions → Verified → Needs**:
+
+```text
+> **⚠️ CAUTION:** <Only if hazard/data-loss/production risk exists — omit otherwise.>
+
+**Location:** `<branch>` · `<file:line or symbol>`
+- **Conditions:** <Current verified state, failing test, or observed defect.>
+- **Actions:** <Concrete step taken or currently executing.>
+- **Verified:** `<exact command>` (<pass/fail output>) *(or `None — in progress`)*
+- **Needs:** <Exact decision, input, or backup needed — or `None — standing by`.>
+
+→ **Next:** <1 concrete user action, only if user must act.>
+```
+
+### B. Closed-Loop Readback (Before High-Risk / Irreversible Actions)
+Before executing destructive DB/filesystem/deploy commands or acting on fluid high-stakes instructions, echo back the **exact locked target, operation, and untouched scope** in 2 lines and wait for confirmation:
+
+```text
+> **⚠️ CAUTION:** <Exact irreversible risk.>
+
+**Readback:** `<exact target & command>` (`<explicitly untouched prod/safe scope>`).
+
+→ **Next:** Reply **confirm** to execute.
+```
