@@ -269,6 +269,24 @@ All quotes below are verbatim from live Gemini API benchmark runs in `bench/` �
 
 ---
 
+## Optional: Display-Side Reading Comfort
+
+`simplified-chat` reduces cognitive debt at the **structure and wording layer** and intentionally keeps typography and formatting tricks out of LLM prompts (so you pay zero extra output tokens and never break copy-paste). If you also want calmer visual rendering on long AI threads, pair the skill with display-side tools in your browser or terminal:
+
+- **Readability fonts (open-source):** [Lexend](https://fonts.google.com/specimen/Lexend) (engineered to reduce visual crowding and improve reading fluency) or [Atkinson Hyperlegible Next](https://fonts.google.com/specimen/Atkinson+Hyperlegible+Next) (maximizes distinction between look-alike characters such as `I`/`l`/`1` and `0`/`O`).
+- **Bionic Reading (display-side bolding of leading letters):** Open-source tools that apply selective bolding in your browser or terminal without touching code blocks — [Gumball12/text-vide](https://github.com/Gumball12/text-vide) (MIT JS/TS library), [JiffyReader](https://github.com/jiffyreader) (browser extension, archived original at [ansh/jiffyreader-public-archive](https://github.com/ansh/jiffyreader-public-archive)), [qwerzl/OpenBionic](https://github.com/qwerzl/OpenBionic) (FOSS extension), and [abullard1/claude-bionify](https://github.com/abullard1/claude-bionify) (zero-dependency display filter for Claude Code).
+
+<details>
+<summary>Example &amp; peer-reviewed note on Bionic Reading</summary>
+
+- **Standard:** Done — Fixed the stale verification check and pushed commit ebc3004.
+- **Display-side Bionic:** **Do**ne — **Fi**xed **th**e **sta**le **verifi**cation **che**ck **an**d **pus**hed **com**mit ebc3004.
+- **Evidence note:** Controlled studies ([Snell, 2024](https://doi.org/10.1016/j.actpsy.2024.104304); [Beelders, 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12565662/); [Parker et al., 2026](https://royalsocietypublishing.org/rsos/article/13/9/rsos250177/483143/Does-the-selective-bolding-of-characters-within)) found no general reading-speed boost for fluent readers, though some readers find it helps keep their place on long pages. Keeping it strictly display-side lets anyone toggle it on or off at zero token cost.
+
+</details>
+
+---
+
 ## Repository Layout
 
 ```text
