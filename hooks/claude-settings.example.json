@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /path/to/simplified-chat/hooks/verify_contract.py --mode hook"
+          }
+        ]
+      }
+    ]
+  }
+}

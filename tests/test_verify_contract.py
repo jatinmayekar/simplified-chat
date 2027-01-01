@@ -1,6 +1,7 @@
 """Unit tests for hooks/verify_contract.py covering real agent traces, safety gates, and glossaries."""
 
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -148,6 +149,36 @@ class TestVerifyContract(unittest.TestCase):
             (ROOT / "skills" / "simplified-chat" / "SKILL.md").read_text(encoding="utf-8"),
             "skills/simplified-chat/SKILL.md drifted from root SKILL.md",
         )
+
+    def test_docs_links_and_example_hook_config(self) -> None:
+        hook_cfg_path = ROOT / "hooks" / "claude-settings.example.json"
+        hook_cfg_raw = hook_cfg_path.read_text(encoding="utf-8")
+        hook_cfg = json.loads(hook_cfg_raw)
+        self.assertIn("hooks", hook_cfg)
+        self.assertIn("Stop", hook_cfg["hooks"])
+        self.assertIn("verify_contract.py", hook_cfg_raw)
+
+        install_text = (ROOT / "INSTALL.md").read_text(encoding="utf-8")
+        self.assertNotIn("Section 6 of", install_text)
+
+        link_re = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+        for doc_name in ("README.md", "INSTALL.md"):
+            doc_path = ROOT / doc_name
+            doc_text = doc_path.read_text(encoding="utf-8")
+            # Ignore fenced code blocks so regex/code examples are not treated as links
+            prose = re.sub(r"```[\s\S]*?```", "", doc_text)
+            for raw_target in link_re.findall(prose):
+                target = raw_target.strip().split()[0].strip("<>")
+                if not target or target.startswith(("http://", "https://", "#", "mailto:")):
+                    continue
+                target_path = target.split("#", 1)[0]
+                if not target_path:
+                    continue
+                resolved = (doc_path.parent / target_path).resolve()
+                self.assertTrue(
+                    resolved.exists(),
+                    f"Broken relative link in {doc_name}: {target} -> {resolved}",
+                )
 
 
 if __name__ == "__main__":

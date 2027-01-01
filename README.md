@@ -293,9 +293,11 @@ All quotes below are verbatim from live Gemini API benchmark runs in `bench/` �
 simplified-chat/
 ├── SKILL.md                    # Core rules, Auto-Bypass, Code Integrity, T0–T3
 ├── INSTALL.md                  # Harness setup and custom glossary guide
+├── CHANGELOG.md                # Release notes for v4.2.0
 ├── LICENSE                     # MIT license
 ├── hooks/
-│   └── verify_contract.py      # Deterministic proof, safety & chrome verifier
+│   ├── verify_contract.py      # Deterministic proof, safety & chrome verifier
+│   └── claude-settings.example.json # Example Claude Code Stop hook config
 ├── tests/
 │   └── test_verify_contract.py # Unit tests + SKILL.md size budget gate
 ├── .github/workflows/
